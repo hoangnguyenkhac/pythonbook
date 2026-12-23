@@ -1,0 +1,459 @@
+{
+  "id": "8.2",
+  "chapterId": "chuong-08",
+  "chapterTitle": "Chương 8. Thuật toán cơ bản và ôn thi",
+  "order": 29,
+  "kind": "lesson",
+  "title": "Bài 8.2. Thuật toán sắp xếp",
+  "subtitle": "Sắp xếp nổi bọt (Bubble), chọn (Selection), chèn (Insertion) và dừng sớm",
+  "estimatedMinutes": 25,
+  "warmup": {
+    "story": "Cho dãy [5, 1, 4, 2, 8]. Ta thực hiện ĐÚNG 1 LƯỢT sắp xếp nổi bọt (so sánh từng cặp kề nhau, trái lớn hơn phải thì đổi chỗ).",
+    "question": "Sau lượt nổi bọt ĐẦU TIÊN, dãy trở thành gì?",
+    "options": [
+      "[1, 2, 4, 5, 8]",
+      "[1, 4, 2, 5, 8]",
+      "[5, 4, 2, 1, 8]",
+      "[1, 5, 4, 2, 8]"
+    ],
+    "answerIndex": 1,
+    "explanation": "(5,1)→đổi [1,5,4,2,8]; (5,4)→đổi [1,4,5,2,8]; (5,2)→đổi [1,4,2,5,8]; (5,8)→giữ. Sau lượt 1 được [1, 4, 2, 5, 8] và số lớn nhất (8) đã yên vị ở cuối!"
+  },
+  "theory": [
+    {
+      "heading": "Ba thuật toán sắp xếp nền tảng",
+      "paragraphs": [
+        "Tuy Python có sẵn sort(), học sinh THCS ôn thi cần hiểu rõ bản chất 3 thuật toán cơ bản: Nổi bọt (Bubble Sort — so cặp kề nhau, số lớn nổi về cuối), Chọn (Selection Sort — mỗi lượt tìm số nhỏ nhất đưa lên đầu), và Chèn (Insertion Sort — giống xếp bài tú lơ khơ, chèn từng lá vào đúng vị trí).",
+        "Mẹo tối ưu cho Nổi bọt: dùng cờ `da_doi = False`; nếu cả lượt không có cặp nào đổi chỗ nghĩa là dãy ĐÃ XONG → break dừng sớm ngay!"
+      ],
+      "syntax": {
+        "title": "Sắp xếp nổi bọt có dừng sớm",
+        "code": "for i in range(n - 1):\n    da_doi = False\n    for j in range(n - 1 - i):\n        if a[j] > a[j + 1]:\n            a[j], a[j + 1] = a[j + 1], a[j]\n            da_doi = True\n    if not da_doi:\n        break",
+        "caption": "Nhờ cờ da_doi, nếu dãy đã tăng dần sẵn thì nổi bọt chỉ chạy đúng 1 lượt!"
+      },
+      "remember": [
+        "Nổi bọt: so cặp kề a[j] > a[j+1] rồi đổi chỗ.",
+        "Chọn: tìm vị trí nhỏ nhất trong đoạn còn lại rồi đổi lên vị trí i.",
+        "Chèn: dịch các phần tử lớn hơn sang phải rồi chèn key vào chỗ trống."
+      ],
+      "understand": [
+        "Cả 3 thuật toán cơ bản đều dùng 2 vòng lặp lồng nhau (tốn khoảng n² bước), phù hợp cho n vài nghìn; khi n rất lớn ta dùng hàm sort() tích hợp (Timsort, O(n log n))."
+      ],
+      "commonMistakes": [
+        {
+          "wrong": "for j in range(n): if a[j] > a[j + 1]",
+          "right": "for j in range(n - 1 - i):",
+          "reason": "Khi j = n - 1 thì a[j + 1] sẽ vượt chỉ số gây IndexError!"
+        }
+      ],
+      "glossary": [
+        {
+          "term": "Bubble Sort",
+          "vietnamese": "Sắp xếp nổi bọt",
+          "note": "Đổi chỗ các cặp kề nhau sai thứ tự."
+        },
+        {
+          "term": "Selection Sort",
+          "vietnamese": "Sắp xếp chọn",
+          "note": "Chọn phần tử nhỏ nhất đưa dần về đầu."
+        },
+        {
+          "term": "Insertion Sort",
+          "vietnamese": "Sắp xếp chèn",
+          "note": "Chèn từng phần tử vào đoạn đã xếp phía trước."
+        }
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "id": "ex-82-1",
+      "title": "Sắp xếp chọn (Selection Sort)",
+      "description": "Mỗi lượt tìm vị trí nhỏ nhất min_idx rồi hoán đổi với a[i].",
+      "code": "a = [64, 25, 12, 22, 11]\nn = len(a)\nfor i in range(n - 1):\n    min_idx = i\n    for j in range(i + 1, n):\n        if a[j] < a[min_idx]:\n            min_idx = j\n    a[i], a[min_idx] = a[min_idx], a[i]\nprint(a)",
+      "lineExplanations": [
+        {
+          "line": 4,
+          "text": "Giả sử a[i] nhỏ nhất trong đoạn từ i về cuối."
+        },
+        {
+          "line": 8,
+          "text": "Đưa phần tử nhỏ nhất tìm được về đúng vị trí i."
+        }
+      ]
+    },
+    {
+      "id": "ex-82-2",
+      "title": "Sắp xếp chèn (Insertion Sort)",
+      "description": "Giống cách xếp từng lá bài trên tay cho tăng dần.",
+      "code": "a = [5, 2, 4, 6, 1, 3]\nfor i in range(1, len(a)):\n    key = a[i]\n    j = i - 1\n    while j >= 0 and a[j] > key:\n        a[j + 1] = a[j]\n        j -= 1\n    a[j + 1] = key\nprint(a)",
+      "lineExplanations": [
+        {
+          "line": 5,
+          "text": "Đẩy các phần tử lớn hơn key sang phải 1 ô."
+        },
+        {
+          "line": 8,
+          "text": "Đặt key vào vị trí trống vừa tạo."
+        }
+      ]
+    }
+  ],
+  "scene": {
+    "type": "arrayTape",
+    "variant": "sort",
+    "title": "Ống nghiệm và tia laser — Sắp xếp nổi bọt 3D",
+    "description": "Tia laser quét từng cặp ống nghiệm kề nhau và đổi chỗ cho đến khi cả dãy tăng dần!",
+    "syncedCode": "for i in range(n - 1):\n    for j in range(n - 1 - i):\n        if a[j] > a[j + 1]:\n            a[j], a[j + 1] = a[j + 1], a[j]\nprint(a)",
+    "customInput": {
+      "label": "Thử dãy ống nghiệm mới (3–7 số):",
+      "placeholder": "5 1 4 2 8",
+      "defaultValue": "5 1 4 2 8",
+      "hint": "Ví dụ: 9 3 7 1 5 rồi bấm Chạy xem tia laser sắp xếp!"
+    },
+    "params": {}
+  },
+  "applyExercises": [
+    {
+      "id": "ad-82-1",
+      "type": "predict",
+      "prompt": "Với dãy [4, 2, 5, 1], sau LƯỢT 1 của sắp xếp CHỌN (tìm min đưa lên đầu), dãy thành gì? (Viết 4 số cách nhau dấu cách)",
+      "acceptedAnswers": [
+        "1 2 5 4"
+      ],
+      "placeholder": "Ví dụ: 1 ...",
+      "hints": [
+        "Số nhỏ nhất là 1 (vị trí 3), đổi chỗ với phần tử đầu (4)."
+      ],
+      "explanation": "Đổi chỗ 4 và 1 được 1 2 5 4."
+    },
+    {
+      "id": "ad-82-2",
+      "type": "mcq",
+      "prompt": "Thuật toán nào giống cách em xếp bài trên tay: rút từng lá mới chèn vào đúng chỗ trong phần đã xếp?",
+      "options": [
+        "Nổi bọt",
+        "Chọn",
+        "Chèn (Insertion Sort)",
+        "Tìm nhị phân"
+      ],
+      "answerIndex": 2,
+      "hints": [
+        "Tên thuật toán có chữ 'chèn'."
+      ],
+      "explanation": "Insertion Sort chèn từng phần tử vào vị trí thích hợp."
+    },
+    {
+      "id": "ad-82-3",
+      "type": "mcq",
+      "prompt": "Khi thêm cờ dừng sớm cho nổi bọt, nếu dãy ban đầu ĐÃ tăng dần thì chạy mấy lượt vòng ngoài?",
+      "options": [
+        "1 lượt rồi dừng ngay",
+        "n lượt",
+        "n * n lượt",
+        "0 lượt"
+      ],
+      "answerIndex": 0,
+      "hints": [
+        "Lượt 1 kiểm tra thấy không đổi chỗ cặp nào → break!"
+      ],
+      "explanation": "Chỉ cần đúng 1 lượt kiểm tra để biết dãy đã sắp xếp xong."
+    },
+    {
+      "id": "ad-82-4",
+      "type": "predict",
+      "prompt": "Với dãy [3, 1, 2], sắp xếp nổi bọt cần ít nhất mấy lần đổi chỗ để thành [1, 2, 3]?",
+      "acceptedAnswers": [
+        "2"
+      ],
+      "placeholder": "Nhập số lần...",
+      "hints": [
+        "(3,1) -> [1,3,2], rồi (3,2) -> [1,2,3]."
+      ],
+      "explanation": "2 lần đổi chỗ."
+    },
+    {
+      "id": "ad-82-5",
+      "type": "mcq",
+      "prompt": "Nếu muốn sắp xếp danh sách học sinh theo điểm giảm dần trong Python bằng hàm có sẵn, viết sao?",
+      "options": [
+        "sorted(a, reverse=True)",
+        "sorted(a, down=True)",
+        "a.reverse()",
+        "min(a)"
+      ],
+      "answerIndex": 0,
+      "hints": [
+        "Tham số reverse=True."
+      ],
+      "explanation": "sorted(a, reverse=True)."
+    }
+  ],
+  "codingExercises": [
+    {
+      "id": "lt-82-1",
+      "level": "luyen-tap",
+      "title": "Cài đặt sắp xếp nổi bọt & đếm số lần đổi chỗ",
+      "prompt": "Nhập 1 dòng các số nguyên. Cài đặt sắp xếp nổi bọt (tăng dần). Dòng 1 in dãy đã sắp xếp (cách nhau dấu cách), dòng 2 in tổng số lần đổi chỗ đã thực hiện.",
+      "starterCode": "a = list(map(int, input().split()))\nn = len(a)\ndem = 0\n",
+      "sampleInput": "5 1 4 2 8",
+      "tests": [
+        {
+          "input": "5 1 4 2 8",
+          "expected": "1 2 4 5 8\n4",
+          "description": "Dãy mẫu cần 4 lần đổi"
+        },
+        {
+          "input": "1 2 3 4",
+          "expected": "1 2 3 4\n0",
+          "description": "Biên: đã tăng dần → 0 lần đổi"
+        },
+        {
+          "input": "3 2 1",
+          "expected": "1 2 3\n3",
+          "description": "Biên: giảm dần hoàn toàn → 3 lần đổi"
+        }
+      ],
+      "hints": [
+        "Mỗi khi a[j] > a[j + 1], hoán đổi và tăng dem += 1.",
+        "for i in range(n - 1):\n    for j in range(n - 1 - i):\n        if a[j] > a[j + 1]:\n            a[j], a[j + 1] = a[j + 1], a[j]\n            dem += 1\nprint(*a)\nprint(dem)",
+        "Số lần đổi chỗ của nổi bọt cũng chính là số cặp nghịch thế của dãy!"
+      ],
+      "solutionCode": "a = list(map(int, input().split()))\nn = len(a)\ndem = 0\nfor i in range(n - 1):\n    for j in range(n - 1 - i):\n        if a[j] > a[j + 1]:\n            a[j], a[j + 1] = a[j + 1], a[j]\n            dem += 1\nprint(*a)\nprint(dem)",
+      "solutionExplanation": "Đếm trực tiếp mỗi lần thực hiện phép hoán đổi."
+    },
+    {
+      "id": "lt-82-2",
+      "level": "luyen-tap",
+      "title": "Cài đặt sắp xếp chọn (Selection Sort)",
+      "prompt": "Nhập 1 dòng các số nguyên. Tự cài đặt sắp xếp chọn (không dùng sort/sorted) để xếp tăng dần và in dãy kết quả.",
+      "starterCode": "a = list(map(int, input().split()))\n",
+      "sampleInput": "9 4 7 2 5",
+      "tests": [
+        {
+          "input": "9 4 7 2 5",
+          "expected": "2 4 5 7 9",
+          "description": "Dãy 5 số"
+        },
+        {
+          "input": "5",
+          "expected": "5",
+          "description": "Biên: 1 số"
+        },
+        {
+          "input": "-3 0 -7 2",
+          "expected": "-7 -3 0 2",
+          "description": "Có số âm và 0"
+        }
+      ],
+      "hints": [
+        "Với mỗi i từ 0 đến n - 2, tìm chỉ số min_idx nhỏ nhất từ i đến n - 1 rồi đổi với i.",
+        "n = len(a)\nfor i in range(n - 1):\n    m = i\n    for j in range(i + 1, n):\n        if a[j] < a[m]: m = j\n    a[i], a[m] = a[m], a[i]\nprint(*a)",
+        "Đổi chỗ đúng 1 lần sau mỗi lượt vòng ngoài."
+      ],
+      "solutionCode": "a = list(map(int, input().split()))\nn = len(a)\nfor i in range(n - 1):\n    m = i\n    for j in range(i + 1, n):\n        if a[j] < a[m]:\n            m = j\n    a[i], a[m] = a[m], a[i]\nprint(*a)",
+      "solutionExplanation": "Selection Sort tìm min đoạn chưa xếp rồi hoán đổi lên đầu đoạn."
+    },
+    {
+      "id": "nc-82-1",
+      "level": "nang-cao",
+      "title": "Nổi bọt dừng sớm & đếm số lượt đã chạy",
+      "prompt": "Nhập 1 dòng các số nguyên (n >= 2). Cài đặt nổi bọt có cờ dừng sớm (break ngay khi một lượt không có lần đổi chỗ nào). Dòng 1 in dãy đã xếp, dòng 2 in số lượt vòng ngoài đã chạy.",
+      "starterCode": "a = list(map(int, input().split()))\n",
+      "sampleInput": "1 2 4 3 5",
+      "tests": [
+        {
+          "input": "1 2 3 4 5",
+          "expected": "1 2 3 4 5\n1",
+          "description": "Đã tăng sẵn → chỉ chạy đúng 1 lượt!"
+        },
+        {
+          "input": "1 2 4 3 5",
+          "expected": "1 2 3 4 5\n2",
+          "description": "Lượt 1 đổi (4,3), lượt 2 không đổi → dừng ở lượt 2"
+        },
+        {
+          "input": "3 2 1",
+          "expected": "1 2 3\n2",
+          "description": "3 phần tử tối đa n-1 = 2 lượt"
+        }
+      ],
+      "hints": [
+        "Tăng biến luot += 1 ở đầu mỗi vòng ngoài; cuối vòng ngoài nếu not da_doi thì break.",
+        "n = len(a)\nluot = 0\nfor i in range(n - 1):\n    luot += 1\n    da_doi = False\n    for j in range(n - 1 - i):\n        if a[j] > a[j + 1]:\n            a[j], a[j + 1] = a[j + 1], a[j]\n            da_doi = True\n    if not da_doi:\n        break\nprint(*a)\nprint(luot)",
+        "Dừng sớm tiết kiệm rất nhiều thời gian với dãy gần như đã xếp!"
+      ],
+      "solutionCode": "a = list(map(int, input().split()))\nn = len(a)\nluot = 0\nfor i in range(n - 1):\n    luot += 1\n    da_doi = False\n    for j in range(n - 1 - i):\n        if a[j] > a[j + 1]:\n            a[j], a[j + 1] = a[j + 1], a[j]\n            da_doi = True\n    if not da_doi:\n        break\nprint(*a)\nprint(luot)",
+      "solutionExplanation": "Cờ da_doi phát hiện ngay khi dãy đã hoàn chỉnh."
+    },
+    {
+      "id": "sl-82-1",
+      "level": "sua-loi",
+      "title": "Sửa lỗi IndexError ở vòng j trong nổi bọt",
+      "prompt": "Code sắp xếp nổi bọt dưới bị lỗi IndexError vì `range(n)` để j chạm n - 1 rồi đọc a[j + 1]! Hãy sửa lại để xếp tăng dần.",
+      "starterCode": "a = list(map(int, input().split()))\nn = len(a)\nfor i in range(n - 1):\n    for j in range(n):\n        if a[j] > a[j + 1]:\n            a[j], a[j + 1] = a[j + 1], a[j]\nprint(*a)\n",
+      "sampleInput": "4 2 5 1",
+      "tests": [
+        {
+          "input": "4 2 5 1",
+          "expected": "1 2 4 5",
+          "description": "4 số"
+        },
+        {
+          "input": "9",
+          "expected": "9",
+          "description": "Biên: 1 số"
+        },
+        {
+          "input": "3 3 1",
+          "expected": "1 3 3",
+          "description": "Có số trùng"
+        }
+      ],
+      "hints": [
+        "Đổi range(n) thành range(n - 1 - i).",
+        "for j in range(n - 1 - i):",
+        "j tối đa là n - 2 - i nên j + 1 luôn nằm trong mảng."
+      ],
+      "solutionCode": "a = list(map(int, input().split()))\nn = len(a)\nfor i in range(n - 1):\n    for j in range(n - 1 - i):\n        if a[j] > a[j + 1]:\n            a[j], a[j + 1] = a[j + 1], a[j]\nprint(*a)",
+      "solutionExplanation": "Sửa giới hạn vòng lặp trong tránh IndexError."
+    },
+    {
+      "id": "ht-82-1",
+      "level": "hoan-thien",
+      "title": "Hoàn thiện cài đặt Sắp xếp chèn (Insertion Sort)",
+      "prompt": "Nhập 1 dòng số nguyên. Hoàn thiện vòng while trong Insertion Sort để xếp tăng dần (không dùng sort/sorted).",
+      "starterCode": "a = list(map(int, input().split()))\nfor i in range(1, len(a)):\n    key = a[i]\n    j = i - 1\n    # TODO: dịch các phần tử > key sang phải rồi đặt key vào a[j + 1]\n\nprint(*a)\n",
+      "sampleInput": "5 2 4 6 1 3",
+      "tests": [
+        {
+          "input": "5 2 4 6 1 3",
+          "expected": "1 2 3 4 5 6",
+          "description": "6 số"
+        },
+        {
+          "input": "1 2 3",
+          "expected": "1 2 3",
+          "description": "Biên: đã xếp sẵn"
+        },
+        {
+          "input": "4 -1 0",
+          "expected": "-1 0 4",
+          "description": "Có số âm"
+        }
+      ],
+      "hints": [
+        "while j >= 0 and a[j] > key: a[j+1] = a[j]; j -= 1; sau đó a[j+1] = key.",
+        "while j >= 0 and a[j] > key:\n    a[j + 1] = a[j]\n    j -= 1\na[j + 1] = key",
+        "Giống xếp bài tú lơ khơ trên tay."
+      ],
+      "solutionCode": "a = list(map(int, input().split()))\nfor i in range(1, len(a)):\n    key = a[i]\n    j = i - 1\n    while j >= 0 and a[j] > key:\n        a[j + 1] = a[j]\n        j -= 1\n    a[j + 1] = key\nprint(*a)",
+      "solutionExplanation": "Hoàn thiện chuẩn thuật toán Insertion Sort."
+    },
+    {
+      "id": "tt-82-1",
+      "level": "nang-cao",
+      "title": "Thử thách: Sắp xếp chẵn tăng dần, lẻ giảm dần",
+      "prompt": "Nhập 1 dòng các số nguyên. In 1 dòng gồm tất cả các số CHẴN xếp tăng dần, theo sau bởi tất cả các số LẺ xếp giảm dần.",
+      "starterCode": "a = list(map(int, input().split()))\n",
+      "sampleInput": "5 2 8 1 4 7",
+      "tests": [
+        {
+          "input": "5 2 8 1 4 7",
+          "expected": "2 4 8 7 5 1",
+          "description": "Chẵn tăng, lẻ giảm"
+        },
+        {
+          "input": "3 1 5",
+          "expected": "5 3 1",
+          "description": "Biên: toàn lẻ"
+        },
+        {
+          "input": "6 2 4",
+          "expected": "2 4 6",
+          "description": "Biên: toàn chẵn"
+        }
+      ],
+      "hints": [
+        "Tách 2 list chan và le, sắp chan tăng, le giảm rồi nối lại.",
+        "chan = sorted([x for x in a if x % 2 == 0])\nle = sorted([x for x in a if x % 2 != 0], reverse=True)\nprint(*(chan + le))",
+        "Bài toán phân nhóm + sắp xếp rất hay ra thi HSG."
+      ],
+      "solutionCode": "a = list(map(int, input().split()))\nchan = sorted([x for x in a if x % 2 == 0])\nle = sorted([x for x in a if x % 2 != 0], reverse=True)\nprint(*(chan + le))",
+      "solutionExplanation": "Tách nhóm rồi sắp theo hai chiều khác nhau."
+    }
+  ],
+  "summary": {
+    "keyCards": [
+      {
+        "title": "Nổi bọt",
+        "content": "So từng cặp kề, thêm cờ dừng sớm cho tối ưu."
+      },
+      {
+        "title": "Chọn",
+        "content": "Tìm min đoạn sau đổi lên vị trí i."
+      },
+      {
+        "title": "Chèn",
+        "content": "Chèn từng phần tử vào đúng chỗ trong đoạn đã xếp."
+      }
+    ],
+    "selfCheck": [
+      {
+        "question": "Sau lượt nổi bọt đầu tiên (tăng dần), phần tử nào chắc chắn đứng cuối?",
+        "options": [
+          "Nhỏ nhất",
+          "Lớn nhất",
+          "Phần tử giữa",
+          "Ngẫu nhiên"
+        ],
+        "answerIndex": 1,
+        "explanation": "Phần tử lớn nhất nổi lên tận vị trí cuối cùng."
+      },
+      {
+        "question": "Ba thuật toán nổi bọt, chọn, chèn có tốc độ trung bình bậc mấy?",
+        "options": [
+          "O(1)",
+          "O(n)",
+          "O(n²)",
+          "O(log n)"
+        ],
+        "answerIndex": 2,
+        "explanation": "Đều dùng hai vòng lặp lồng nhau nên bậc O(n²)."
+      },
+      {
+        "question": "Khi dãy có 5 phần tử, vòng ngoài của nổi bọt chạy tối đa mấy lượt?",
+        "options": [
+          "3",
+          "4",
+          "5",
+          "25"
+        ],
+        "answerIndex": 1,
+        "explanation": "Tối đa n - 1 = 4 lượt (phần tử cuối tự đúng chỗ)."
+      },
+      {
+        "question": "Thuật toán nào đổi chỗ ít nhất (tối đa n - 1 lần)?",
+        "options": [
+          "Nổi bọt",
+          "Chọn (Selection Sort)",
+          "Cả hai như nhau",
+          "Không cái nào"
+        ],
+        "answerIndex": 1,
+        "explanation": "Selection Sort mỗi lượt chỉ đổi tối đa 1 lần."
+      },
+      {
+        "question": "Muốn sắp xếp giảm dần trong nổi bọt, đổi điều kiện a[j] > a[j+1] thành gì?",
+        "options": [
+          "a[j] < a[j+1]",
+          "a[j] == a[j+1]",
+          "a[j] != a[j+1]",
+          "Không đổi được"
+        ],
+        "answerIndex": 0,
+        "explanation": "Đổi dấu > thành < sẽ đẩy số nhỏ về cuối."
+      }
+    ]
+  }
+}

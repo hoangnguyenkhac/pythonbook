@@ -1,0 +1,456 @@
+{
+  "id": "4.2",
+  "chapterId": "chuong-04",
+  "chapterTitle": "Chương 4. Chuỗi",
+  "order": 15,
+  "kind": "lesson",
+  "title": "Bài 4.2. Phương thức chuỗi",
+  "subtitle": "upper, lower, strip, split, join, find, replace, count, isdigit và mật mã Caesar",
+  "estimatedMinutes": 25,
+  "warmup": {
+    "story": "Bạn An muốn đổi tên sang chữ in hoa nên viết:",
+    "code": "ten = \"an\"\nten.upper()\nprint(ten)",
+    "question": "Màn hình in ra chữ gì?",
+    "options": [
+      "AN",
+      "an",
+      "An",
+      "Báo lỗi"
+    ],
+    "answerIndex": 1,
+    "explanation": "Chuỗi bất biến! ten.upper() TRẢ VỀ một chuỗi mới 'AN' nhưng KHÔNG tự sửa biến ten. Muốn lưu lại phải viết: ten = ten.upper()!"
+  },
+  "theory": [
+    {
+      "heading": "Các phương thức chuỗi hay dùng nhất",
+      "paragraphs": [
+        "Python cung cấp sẵn rất nhiều phương thức (method) gắn sau dấu chấm để xử lý văn bản cực tiện: đổi hoa/thường (upper, lower), cắt khoảng trắng thừa hai đầu (strip), tách từ (split), ghép từ (join), tìm vị trí (find), thay thế (replace), đếm (count), kiểm tra toàn chữ số (isdigit).",
+        "Nhớ nguyên tắc vàng: mọi phương thức chuỗi đều TRẢ VỀ chuỗi mới chứ không sửa trực tiếp chuỗi gốc!"
+      ],
+      "syntax": {
+        "title": "Bộ công cụ xử lý chuỗi",
+        "code": "s = \"  hoc python vui  \"\ns = s.strip()             # \"hoc python vui\"\ntu = s.split()            # [\"hoc\", \"python\", \"vui\"]\nprint(\"-\".join(tu))       # \"hoc-python-vui\"\nprint(s.count(\"o\"))       # 2\nprint(\"123\".isdigit())    # True",
+        "caption": "split() không đối số sẽ tự bỏ mọi dấu cách thừa và tách thành danh sách từ."
+      },
+      "remember": [
+        "Phương thức chuỗi luôn trả về chuỗi mới (phải gán lại nếu muốn lưu).",
+        "strip() xóa dấu cách/xuống dòng thừa ở đầu và cuối.",
+        "split() tách chuỗi thành danh sách từ; ' '.join(ds) ghép lại.",
+        "find(x) trả về vị trí đầu tiên của x, hoặc -1 nếu không thấy."
+      ],
+      "understand": [
+        "Hàm ord('A') đổi ký tự sang mã số (65) và chr(65) đổi ngược lại thành 'A' — đó là chìa khóa viết mật mã Caesar!"
+      ],
+      "commonMistakes": [
+        {
+          "wrong": "s.strip()  # quên gán lại",
+          "right": "s = s.strip()",
+          "reason": "Không gán lại thì s vẫn còn nguyên dấu cách thừa."
+        }
+      ],
+      "glossary": [
+        {
+          "term": "Method",
+          "vietnamese": "Phương thức",
+          "note": "Hàm gắn liền với đối tượng, gọi qua dấu chấm (.)."
+        },
+        {
+          "term": "Caesar cipher",
+          "vietnamese": "Mật mã Caesar",
+          "note": "Dịch chuyển mỗi chữ cái tiến k vị trí trong bảng chữ cái."
+        }
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "id": "ex-42-1",
+      "title": "Làm sạch và đếm số từ",
+      "description": "Dùng strip() và split() để chuẩn hóa câu nhập vào.",
+      "code": "cau = \"   Chao   mung   den   voi   Python   \"\ntu = cau.split()\nprint(\"So tu:\", len(tu))\nprint(\"Chuan hoa:\", \" \".join(tu))",
+      "lineExplanations": [
+        {
+          "line": 2,
+          "text": "split() tự tách tất cả các từ bất kể nhiều dấu cách."
+        },
+        {
+          "line": 3,
+          "text": "Đếm số từ là 6."
+        },
+        {
+          "line": 4,
+          "text": "Ghép lại bằng đúng 1 dấu cách giữa các từ."
+        }
+      ]
+    },
+    {
+      "id": "ex-42-2",
+      "title": "Mã hóa Caesar cho chữ in hoa",
+      "description": "Dịch mỗi chữ cái A–Z thêm k bước vòng tròn 26 chữ cái.",
+      "code": "s = \"HELLO\"\nk = 3\nkq = \"\"\nfor ch in s:\n    if \"A\" <= ch <= \"Z\":\n        kq += chr((ord(ch) - 65 + k) % 26 + 65)\n    else:\n        kq += ch\nprint(kq)",
+      "lineExplanations": [
+        {
+          "line": 6,
+          "text": "Trừ 65 về 0..25, cộng k, lấy % 26 để vòng lại sau Z, rồi cộng 65."
+        }
+      ]
+    }
+  ],
+  "scene": {
+    "type": "arrayTape",
+    "variant": "caesar",
+    "title": "Vòng mã Caesar xoay được",
+    "description": "Quan sát từng chữ cái xoay tiến thêm k vị trí trên vòng tròn bảng chữ cái!",
+    "syncedCode": "s = \"HELLO\"\nk = 3\nfor ch in s:\n    ma = chr((ord(ch) - 65 + k) % 26 + 65)\n    print(ch, \"->\", ma)",
+    "customInput": {
+      "label": "Thử nhập: TỪ_KHÓA, bước_dịch_k:",
+      "placeholder": "HELLO, 3",
+      "defaultValue": "HELLO, 3",
+      "hint": "Ví dụ: PYTHON, 5 hoặc XYZ, 3."
+    },
+    "params": {
+      "text": "HELLO",
+      "shift": 3
+    }
+  },
+  "applyExercises": [
+    {
+      "id": "ad-42-1",
+      "type": "mcq",
+      "prompt": "Muốn bỏ dấu cách thừa ở đầu và cuối chuỗi \"  An  \", dùng phương thức nào?",
+      "options": [
+        "split()",
+        "strip()",
+        "find()",
+        "isdigit()"
+      ],
+      "answerIndex": 1,
+      "hints": [
+        "strip nghĩa là 'tỉa gọn hai đầu'."
+      ],
+      "explanation": "\"  An  \".strip() trả về \"An\"."
+    },
+    {
+      "id": "ad-42-2",
+      "type": "predict",
+      "prompt": "Kết quả của \"banana\".count(\"a\") là bao nhiêu?",
+      "acceptedAnswers": [
+        "3"
+      ],
+      "placeholder": "Nhập số...",
+      "hints": [
+        "Đếm số chữ 'a' trong từ banana."
+      ],
+      "explanation": "Có 3 chữ 'a' trong 'banana'."
+    },
+    {
+      "id": "ad-42-3",
+      "type": "predict",
+      "prompt": "Kết quả của \"python\".find(\"z\") là bao nhiêu?",
+      "acceptedAnswers": [
+        "-1"
+      ],
+      "placeholder": "Nhập số...",
+      "hints": [
+        "Khi không tìm thấy, find() trả về một số âm đặc biệt."
+      ],
+      "explanation": "find() trả về -1 khi không tìm thấy chuỗi con."
+    },
+    {
+      "id": "ad-42-4",
+      "type": "predict",
+      "prompt": "\"hoc python\".title() cho chuỗi nào?",
+      "acceptedAnswers": [
+        "Hoc Python"
+      ],
+      "placeholder": "Nhập chuỗi...",
+      "hints": [
+        "Viết hoa chữ cái đầu mỗi từ."
+      ],
+      "explanation": "\"Hoc Python\"."
+    },
+    {
+      "id": "ad-42-5",
+      "type": "mcq",
+      "prompt": "\"12a\".isdigit() trả về gì?",
+      "options": [
+        "True",
+        "False",
+        "12",
+        "Lỗi"
+      ],
+      "answerIndex": 1,
+      "hints": [
+        "Có chữ 'a' không phải chữ số."
+      ],
+      "explanation": "isdigit() chỉ True khi TẤT CẢ ký tự đều là chữ số."
+    }
+  ],
+  "codingExercises": [
+    {
+      "id": "lt-42-1",
+      "level": "luyen-tap",
+      "title": "Đếm số nguyên âm (a, e, i, o, u)",
+      "prompt": "Nhập một chuỗi tiếng Anh s (có thể lẫn chữ hoa và thường). Đếm và in số ký tự nguyên âm a, e, i, o, u (không phân biệt hoa thường).",
+      "starterCode": "s = input()\n",
+      "sampleInput": "Hello Python",
+      "tests": [
+        {
+          "input": "Hello Python",
+          "expected": "3",
+          "description": "e, o, o → 3"
+        },
+        {
+          "input": "AEIOU",
+          "expected": "5",
+          "description": "Tất cả chữ hoa"
+        },
+        {
+          "input": "rhythm",
+          "expected": "0",
+          "description": "Biên: không có nguyên âm nào"
+        }
+      ],
+      "hints": [
+        "Đổi s = s.lower(), duyệt từng ký tự ch trong s và kiểm tra ch in 'aeiou'.",
+        "dem = 0\nfor ch in s.lower():\n    if ch in \"aeiou\":\n        dem += 1\nprint(dem)",
+        "Toán tử in giúp kiểm tra nhanh ký tự có thuộc tập nguyên âm không."
+      ],
+      "solutionCode": "s = input()\ndem = 0\nfor ch in s.lower():\n    if ch in \"aeiou\":\n        dem += 1\nprint(dem)",
+      "solutionExplanation": "Đưa về chữ thường rồi đếm các ký tự thuộc 'aeiou'."
+    },
+    {
+      "id": "lt-42-2",
+      "level": "luyen-tap",
+      "title": "Đếm số từ trong câu",
+      "prompt": "Nhập một dòng văn bản (có thể có nhiều dấu cách thừa ở đầu, giữa, cuối). In ra số từ trong câu.",
+      "starterCode": "s = input()\n",
+      "sampleInput": "  Hoc   Python   that vui  ",
+      "tests": [
+        {
+          "input": "  Hoc   Python   that vui  ",
+          "expected": "4",
+          "description": "Nhiều dấu cách thừa"
+        },
+        {
+          "input": "Xin chao",
+          "expected": "2",
+          "description": "Câu bình thường"
+        },
+        {
+          "input": "     ",
+          "expected": "0",
+          "description": "Biên: chỉ có dấu cách"
+        }
+      ],
+      "hints": [
+        "s.split() không đối số tự tách chuẩn mọi khoảng trắng.",
+        "print(len(s.split()))",
+        "len(s.split()) trả về đúng 0 nếu câu chỉ toàn dấu cách!"
+      ],
+      "solutionCode": "s = input()\nprint(len(s.split()))",
+      "solutionExplanation": "split() bỏ mọi khoảng trắng thừa và trả về danh sách các từ."
+    },
+    {
+      "id": "nc-42-1",
+      "level": "nang-cao",
+      "title": "Mã hóa Caesar",
+      "prompt": "Dòng 1 nhập chuỗi s (gồm chữ in hoa A-Z và có thể có dấu cách). Dòng 2 nhập bước dịch nguyên k (0 <= k <= 25). Dịch mỗi chữ cái A-Z tiến k vị trí vòng tròn (giữ nguyên dấu cách) rồi in kết quả.",
+      "starterCode": "s = input()\nk = int(input())\n",
+      "sampleInput": "HELLO WORLD\n3",
+      "tests": [
+        {
+          "input": "HELLO WORLD\n3",
+          "expected": "KHOOR ZRUOG",
+          "description": "HELLO WORLD dịch 3"
+        },
+        {
+          "input": "XYZ\n3",
+          "expected": "ABC",
+          "description": "Biên: vòng tròn từ Z quay lại A"
+        },
+        {
+          "input": "PYTHON\n0",
+          "expected": "PYTHON",
+          "description": "Biên: k = 0 giữ nguyên"
+        }
+      ],
+      "hints": [
+        "Với mỗi ký tự ch: nếu 'A' <= ch <= 'Z' thì đổi thành chr((ord(ch) - 65 + k) % 26 + 65).",
+        "kq = \"\"\nfor ch in s:\n    if \"A\" <= ch <= \"Z\":\n        kq += chr((ord(ch) - 65 + k) % 26 + 65)\n    else:\n        kq += ch\nprint(kq)",
+        "Phép % 26 đảm bảo sau chữ Z (25) sẽ quay vòng về A (0)."
+      ],
+      "solutionCode": "s = input()\nk = int(input())\nkq = \"\"\nfor ch in s:\n    if \"A\" <= ch <= \"Z\":\n        kq += chr((ord(ch) - 65 + k) % 26 + 65)\n    else:\n        kq += ch\nprint(kq)",
+      "solutionExplanation": "Dùng ord(), chr() và phép chia dư % 26 để xoay vòng bảng chữ cái."
+    },
+    {
+      "id": "sl-42-1",
+      "level": "sua-loi",
+      "title": "Sửa lỗi quên gán lại kết quả phương thức chuỗi",
+      "prompt": "Code dưới gọi .strip() và .upper() nhưng không gán lại nên đầu ra không đổi! Hãy sửa để cắt khoảng trắng thừa hai đầu và đổi thành chữ in hoa.",
+      "starterCode": "s = input()\ns.strip()\ns.upper()\nprint(s)\n",
+      "sampleInput": "  python  ",
+      "tests": [
+        {
+          "input": "  python  ",
+          "expected": "PYTHON",
+          "description": "Cắt dấu cách & in hoa"
+        },
+        {
+          "input": "Tin Hoc",
+          "expected": "TIN HOC",
+          "description": "Giữ dấu cách giữa"
+        },
+        {
+          "input": "   a   ",
+          "expected": "A",
+          "description": "Biên: 1 chữ cái"
+        }
+      ],
+      "hints": [
+        "Gán lại: s = s.strip().upper().",
+        "s = s.strip().upper()\nprint(s)",
+        "Phương thức chuỗi luôn trả về chuỗi mới."
+      ],
+      "solutionCode": "s = input()\ns = s.strip().upper()\nprint(s)",
+      "solutionExplanation": "Chuỗi bất biến nên phải gán kết quả lại cho biến."
+    },
+    {
+      "id": "ht-42-1",
+      "level": "hoan-thien",
+      "title": "Hoàn thiện thay thế từ cấm bằng dấu ***",
+      "prompt": "Nhập một câu s. Hoàn thiện để thay mọi từ 'xau' (chữ thường) thành '***' bằng replace().",
+      "starterCode": "s = input()\n# TODO: dùng .replace()\n",
+      "sampleInput": "thoi tiet xau qua",
+      "tests": [
+        {
+          "input": "thoi tiet xau qua",
+          "expected": "thoi tiet *** qua",
+          "description": "Thay 1 lần"
+        },
+        {
+          "input": "xau va xau",
+          "expected": "*** va ***",
+          "description": "Thay nhiều lần"
+        },
+        {
+          "input": "dep qua",
+          "expected": "dep qua",
+          "description": "Biên: không có từ cần thay"
+        }
+      ],
+      "hints": [
+        "s.replace(\"xau\", \"***\").",
+        "print(s.replace(\"xau\", \"***\"))",
+        "replace() tự thay tất cả các chỗ khớp."
+      ],
+      "solutionCode": "s = input()\nprint(s.replace(\"xau\", \"***\"))",
+      "solutionExplanation": "Sử dụng phương thức replace()."
+    },
+    {
+      "id": "tt-42-1",
+      "level": "nang-cao",
+      "title": "Thử thách: Tạo chữ viết tắt tên (Acronym)",
+      "prompt": "Nhập một cụm từ gồm nhiều từ (có thể dư dấu cách, ví dụ '  hoc sinh   gioi  '). In ra chuỗi chữ cái đầu viết hoa của từng từ (ví dụ 'HSG').",
+      "starterCode": "s = input()\n",
+      "sampleInput": "  hoc sinh   gioi  ",
+      "tests": [
+        {
+          "input": "  hoc sinh   gioi  ",
+          "expected": "HSG",
+          "description": "HSG"
+        },
+        {
+          "input": "Ai Robotic Center",
+          "expected": "ARC",
+          "description": "ARC"
+        },
+        {
+          "input": "python",
+          "expected": "P",
+          "description": "Biên: 1 từ"
+        }
+      ],
+      "hints": [
+        "Tách từ bằng s.split(), lấy w[0].upper() của từng từ rồi ghép bằng ''.join(...).",
+        "print(\"\".join(w[0].upper() for w in s.split()))",
+        "Kết hợp split(), upper() và join() cực đẹp."
+      ],
+      "solutionCode": "s = input()\nprint(\"\".join(w[0].upper() for w in s.split()))",
+      "solutionExplanation": "Tách từ rồi lấy ký tự đầu in hoa."
+    }
+  ],
+  "summary": {
+    "keyCards": [
+      {
+        "title": "Đổi chữ & Cắt thừa",
+        "content": "upper(), lower(), strip() luôn trả về chuỗi mới."
+      },
+      {
+        "title": "Tách & Ghép",
+        "content": "split() tách thành list; sep.join(list) ghép thành chuỗi."
+      },
+      {
+        "title": "Tìm & Thay",
+        "content": "find(), replace(), count(), isdigit()."
+      }
+    ],
+    "selfCheck": [
+      {
+        "question": "\"2026\".isdigit() trả về gì?",
+        "options": [
+          "True",
+          "False",
+          "2026",
+          "4"
+        ],
+        "answerIndex": 0,
+        "explanation": "Tất cả ký tự đều là chữ số nên trả về True."
+      },
+      {
+        "question": "\"a-b-c\".split(\"-\") cho kết quả nào?",
+        "options": [
+          "[\"a\", \"b\", \"c\"]",
+          "\"abc\"",
+          "[\"a-b-c\"]",
+          "3"
+        ],
+        "answerIndex": 0,
+        "explanation": "Tách tại mỗi dấu gạch ngang."
+      },
+      {
+        "question": "\",\".join([\"1\", \"2\", \"3\"]) cho gì?",
+        "options": [
+          "\"1,2,3\"",
+          "[\"1,2,3\"]",
+          "\"123\"",
+          "Lỗi"
+        ],
+        "answerIndex": 0,
+        "explanation": "Nối các phần tử chuỗi bằng dấu phẩy."
+      },
+      {
+        "question": "Sau s = \"abc\"; s.replace(\"a\", \"z\"), giá trị của s là?",
+        "options": [
+          "\"zbc\"",
+          "\"abc\"",
+          "\"z\"",
+          "Lỗi"
+        ],
+        "answerIndex": 1,
+        "explanation": "Vì không gán s = s.replace(...) nên s vẫn là 'abc'."
+      },
+      {
+        "question": "ord('A') bằng bao nhiêu trong bảng mã ASCII?",
+        "options": [
+          "0",
+          "1",
+          "65",
+          "97"
+        ],
+        "answerIndex": 2,
+        "explanation": "Mã ASCII của 'A' là 65 (còn 'a' là 97)."
+      }
+    ]
+  }
+}

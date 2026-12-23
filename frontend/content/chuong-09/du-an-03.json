@@ -1,0 +1,81 @@
+{
+  "id": "9.3",
+  "chapterId": "chuong-09",
+  "chapterTitle": "Chương 9. Dự án cuối sách",
+  "order": 34,
+  "kind": "project",
+  "title": "Dự án 9.3. Trò chơi Đố vui đọc từ tệp",
+  "subtitle": "Kết hợp list, dict và đọc ngân hàng câu hỏi từ tệp văn bản",
+  "estimatedMinutes": 30,
+  "theory": [
+    {
+      "heading": "Ứng dụng Đố vui trắc nghiệm",
+      "paragraphs": [
+        "Lưu ngân hàng câu hỏi trong một tệp riêng (ví dụ `cauhoi.txt`, mỗi dòng gồm `Câu hỏi|Đáp án đúng`) giúp em dễ dàng thêm hàng trăm câu hỏi mới mà không phải sửa code!"
+      ],
+      "remember": [
+        "Kiến thức sử dụng: list các dict câu hỏi, split('|'), xử lý tệp UTF-8, chuẩn hóa chữ hoa/thường."
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "id": "ex-93-1",
+      "title": "Nạp câu hỏi thành list các dict",
+      "description": "Mỗi câu hỏi là một dict có khóa 'q' và 'a'.",
+      "code": "lines = [\"2+2=?|4\", \"Thu do VN?|Ha Noi\"]\nngan_hang = []\nfor ln in lines:\n    q, a = ln.split(\"|\")\n    ngan_hang.append({\"q\": q, \"a\": a})\nprint(ngan_hang)",
+      "lineExplanations": [
+        {
+          "line": 4,
+          "text": "Tách câu hỏi và đáp án theo dấu |."
+        }
+      ]
+    }
+  ],
+  "scene": {
+    "type": "cabinetMachine",
+    "variant": "cabinet",
+    "title": "Ngân hàng câu hỏi Đố vui (List + Dict)",
+    "description": "Mỗi câu hỏi được lưu thành một thẻ dict gọn gàng.",
+    "syncedCode": "ngan_hang.append({\"q\": cau_hoi, \"a\": dap_an})",
+    "params": {}
+  },
+  "applyExercises": [],
+  "codingExercises": [
+    {
+      "id": "da-93-1",
+      "level": "du-an",
+      "title": "Chấm điểm bộ câu hỏi Đố vui từ tệp ảo",
+      "prompt": "Dòng 1 nhập số câu hỏi n. Tiếp theo n dòng dạng 'Cau_hoi|Dap_an' (hãy ghi vào tệp 'quiz.txt' rồi đọc lại thành list các dict!). Tiếp theo là n dòng câu trả lời của người chơi. So sánh không phân biệt hoa–thường và khoảng trắng thừa, rồi in kết quả dạng: '<so_dung>/<n>'.",
+      "starterCode": "n = int(input())\nwith open('quiz.txt', 'w', encoding='utf-8') as f:\n    for _ in range(n):\n        f.write(input() + '\\n')\n# Đọc quiz.txt thành list dict, đọc n câu trả lời và chấm điểm\n",
+      "sampleInput": "3\n2+3=?|5\nNgon ngu dang hoc?|Python\nThu do Phap?|Paris\n5\npython\nLondon",
+      "virtualFiles": {
+        "quiz.txt": ""
+      },
+      "tests": [
+        {
+          "input": "3\n2+3=?|5\nNgon ngu dang hoc?|Python\nThu do Phap?|Paris\n5\npython\nLondon",
+          "expected": "2/3",
+          "description": "Đúng 2/3 câu (không phân biệt hoa thường)"
+        },
+        {
+          "input": "2\nA?|yes\nB?|no\n  YES \nNO",
+          "expected": "2/2",
+          "description": "Đúng hết kèm khoảng trắng thừa"
+        },
+        {
+          "input": "1\n1+1?|2\n3",
+          "expected": "0/1",
+          "description": "Biên: đúng 0 câu"
+        }
+      ],
+      "hints": [
+        "Đọc từng dòng trong quiz.txt, tách bằng split('|') lưu vào list dict.",
+        "Khi so sánh dùng ans.strip().lower() == item['a'].strip().lower().",
+        "In kết quả bằng f'{dung}/{n}'."
+      ],
+      "solutionCode": "n = int(input())\nwith open(\"quiz.txt\", \"w\", encoding=\"utf-8\") as f:\n    for _ in range(n):\n        f.write(input() + \"\\n\")\n\nds = []\nwith open(\"quiz.txt\", \"r\", encoding=\"utf-8\") as f:\n    for line in f:\n        q, a = line.strip().split(\"|\")\n        ds.append({\"q\": q, \"a\": a})\n\ndung = 0\nfor item in ds:\n    tra_loi = input().strip().lower()\n    if tra_loi == item[\"a\"].strip().lower():\n        dung += 1\nprint(f\"{dung}/{n}\")",
+      "solutionExplanation": "Kết hợp đọc/ghi tệp, tách chuỗi, cấu trúc list–dict và chấm điểm tự động."
+    }
+  ]
+}

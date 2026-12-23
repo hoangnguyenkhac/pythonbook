@@ -1,0 +1,481 @@
+{
+  "id": "0.2",
+  "chapterId": "chuong-00",
+  "chapterTitle": "Chương 0. Làm quen với lập trình",
+  "order": 2,
+  "kind": "lesson",
+  "title": "Bài 0.2. Chương trình đầu tiên",
+  "subtitle": "Viết lệnh print(), chuỗi ký tự, chú thích # và quy tắc hoa–thường",
+  "estimatedMinutes": 15,
+  "warmup": {
+    "story": "Bạn Lan viết lệnh đầu tiên trong Python để chào cả lớp:",
+    "code": "Print(\"Xin chào!\")",
+    "question": "Khi chạy dòng lệnh trên, điều gì sẽ xảy ra?",
+    "options": [
+      "In ra chữ Xin chào! bình thường",
+      "Báo lỗi vì chữ P viết hoa (Python phân biệt hoa–thường)",
+      "In ra chữ Print",
+      "Không làm gì cả"
+    ],
+    "answerIndex": 1,
+    "explanation": "Python phân biệt rất rõ chữ hoa và chữ thường! Lệnh đúng phải là print (chữ p thường)."
+  },
+  "theory": [
+    {
+      "heading": "Lệnh print() và chuỗi ký tự",
+      "paragraphs": [
+        "Để máy tính hiển thị chữ hoặc số ra màn hình, ta dùng hàm print(). Nội dung văn bản gọi là chuỗi (string) và phải đặt trong cặp dấu nháy kép \"...\" hoặc nháy đơn '...'.",
+        "Dòng bắt đầu bằng dấu # là chú thích (comment). Python bỏ qua chú thích khi chạy — chú thích giúp con người đọc hiểu code dễ hơn."
+      ],
+      "syntax": {
+        "title": "Cú pháp chương trình đầu tiên",
+        "code": "# Đây là chú thích, máy tính bỏ qua dòng này\nprint(\"Xin chào!\")\nprint('Mình đang học Python')",
+        "caption": "Dùng print viết thường, mở ngoặc ( và đóng ngoặc ) đầy đủ."
+      },
+      "remember": [
+        "print() viết hoàn toàn bằng chữ thường.",
+        "Chữ (chuỗi) phải nằm trong cặp dấu nháy \"...\" hoặc '...'.",
+        "Dấu # mở đầu cho chú thích (comment), không chạy thành lệnh.",
+        "Python chạy lệnh tuần tự từ trên xuống dưới."
+      ],
+      "understand": [
+        "Python phân biệt hoa–thường (case-sensitive): print khác hoàn toàn với Print hay PRINT.",
+        "Mỗi lệnh print() mặc định sẽ tự xuống dòng sau khi in xong."
+      ],
+      "commonMistakes": [
+        {
+          "wrong": "Print(\"Chào\")",
+          "right": "print(\"Chào\")",
+          "reason": "Viết hoa chữ P khiến Python không nhận ra hàm print."
+        },
+        {
+          "wrong": "print(Xin chào)",
+          "right": "print(\"Xin chào\")",
+          "reason": "Quên dấu nháy quanh chữ khiến Python tưởng đó là tên biến."
+        },
+        {
+          "wrong": "print(\"Xin chào)",
+          "right": "print(\"Xin chào\")",
+          "reason": "Mở nháy kép nhưng quên đóng nháy kép."
+        }
+      ],
+      "glossary": [
+        {
+          "term": "String",
+          "vietnamese": "Chuỗi ký tự",
+          "note": "Đoạn văn bản đặt trong dấu nháy."
+        },
+        {
+          "term": "Comment",
+          "vietnamese": "Chú thích",
+          "note": "Ghi chú sau dấu # dành cho người đọc."
+        },
+        {
+          "term": "Case-sensitive",
+          "vietnamese": "Phân biệt hoa–thường",
+          "note": "Chữ a và A được coi là khác nhau."
+        }
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "id": "ex-02-1",
+      "title": "Lời chào đầu tiên",
+      "description": "In ra màn hình lời chào và tên môn học.",
+      "code": "# Chương trình đầu tiên của mình\nprint(\"Xin chào!\")\nprint(\"Chào mừng đến với Python 3D\")",
+      "lineExplanations": [
+        {
+          "line": 1,
+          "text": "Chú thích bắt đầu bằng #, Python bỏ qua."
+        },
+        {
+          "line": 2,
+          "text": "In ra dòng chữ: Xin chào!"
+        },
+        {
+          "line": 3,
+          "text": "Xuống dòng và in tiếp dòng thứ hai."
+        }
+      ]
+    },
+    {
+      "id": "ex-02-2",
+      "title": "Vẽ hình nhỏ bằng dấu sao *",
+      "description": "Mỗi lệnh print() vẽ một tầng của hình tam giác.",
+      "code": "print(\"  *\")\nprint(\" ***\")\nprint(\"*****\")",
+      "lineExplanations": [
+        {
+          "line": 1,
+          "text": "In 2 dấu cách rồi 1 dấu * ở đỉnh."
+        },
+        {
+          "line": 2,
+          "text": "In 1 dấu cách rồi 3 dấu *."
+        },
+        {
+          "line": 3,
+          "text": "In 5 dấu * tạo thành đáy tam giác."
+        }
+      ]
+    }
+  ],
+  "scene": {
+    "type": "typewriter",
+    "variant": "print",
+    "title": "Máy đánh chữ in từng dòng",
+    "description": "Mỗi khi Python chạy một lệnh print(), máy đánh chữ in thêm một dòng lên tờ giấy.",
+    "syncedCode": "print(\"Xin chào!\")\nprint(\"Mình học lớp 6\")\nprint(\"Python thật dễ hiểu!\")",
+    "customInput": {
+      "label": "Thử thay các dòng muốn in (ngăn cách bằng dấu |):",
+      "placeholder": "Xin chào! | Tên mình là An | Lớp 6A",
+      "defaultValue": "Xin chào! | Mình học lớp 6 | Python thật dễ hiểu!",
+      "hint": "Gõ 1–5 dòng chữ ngăn cách bởi | rồi bấm Thử ngay."
+    },
+    "params": {}
+  },
+  "applyExercises": [
+    {
+      "id": "ad-02-1",
+      "type": "mcq",
+      "prompt": "Lệnh nào sau đây viết ĐÚNG cú pháp Python?",
+      "options": [
+        "PRINT(\"Hello\")",
+        "print(\"Hello\")",
+        "print(Hello)",
+        "print[\"Hello\"]"
+      ],
+      "answerIndex": 1,
+      "hints": [
+        "Hàm print phải viết thường và dùng ngoặc tròn ()."
+      ],
+      "explanation": "print(\"Hello\") dùng chữ thường, ngoặc tròn và cặp dấu nháy đúng chuẩn."
+    },
+    {
+      "id": "ad-02-2",
+      "type": "predict",
+      "prompt": "Đoạn code dưới đây in ra MẤY dòng chữ?",
+      "code": "# print(\"Dong 1\")\nprint(\"Dong 2\")\n# Day la chu thich\nprint(\"Dong 3\")",
+      "acceptedAnswers": [
+        "2",
+        "2 dòng"
+      ],
+      "placeholder": "Nhập số dòng...",
+      "hints": [
+        "Những dòng bắt đầu bằng dấu # là chú thích nên không chạy!"
+      ],
+      "explanation": "Dòng 1 và dòng 3 có dấu # ở đầu nên bị bỏ qua. Chỉ có 2 dòng được in ra là Dong 2 và Dong 3."
+    },
+    {
+      "id": "ad-02-3",
+      "type": "fill",
+      "prompt": "Điền phần còn thiếu để in ra chữ Python: ____(\"Python\")",
+      "acceptedAnswers": [
+        "print"
+      ],
+      "placeholder": "Điền tên hàm...",
+      "hints": [
+        "Nhớ viết hoàn toàn bằng chữ thường!"
+      ],
+      "explanation": "Hàm in ra màn hình trong Python là print."
+    },
+    {
+      "id": "ad-02-4",
+      "type": "mcq",
+      "prompt": "Lệnh nào in ra chính xác chữ: I'm 12?",
+      "options": [
+        "print(\"I'm 12\")",
+        "print('I'm 12')",
+        "print(I'm 12)",
+        "Print(\"I'm 12\")"
+      ],
+      "answerIndex": 0,
+      "hints": [
+        "Bên trong có nháy đơn thì bên ngoài bọc nháy kép!"
+      ],
+      "explanation": "Bọc nháy kép bên ngoài giúp giữ nguyên dấu nháy đơn bên trong."
+    },
+    {
+      "id": "ad-02-5",
+      "type": "predict",
+      "prompt": "Kết quả của print(\"A\" + \"B\") là gì?",
+      "code": "print(\"A\" + \"B\")",
+      "acceptedAnswers": [
+        "AB"
+      ],
+      "placeholder": "Nhập chuỗi...",
+      "hints": [
+        "Dấu + nối liền hai chuỗi không thêm dấu cách."
+      ],
+      "explanation": "Ghép \"A\" và \"B\" thành \"AB\"."
+    }
+  ],
+  "codingExercises": [
+    {
+      "id": "lt-02-1",
+      "level": "luyen-tap",
+      "title": "In thẻ giới thiệu bản thân",
+      "prompt": "Viết chương trình in ra đúng 2 dòng sau:\nTen: Minh\nLop: 6A",
+      "starterCode": "# Dùng 2 lệnh print()\n",
+      "tests": [
+        {
+          "input": "",
+          "expected": "Ten: Minh\nLop: 6A",
+          "description": "Đúng tên và lớp"
+        },
+        {
+          "input": "",
+          "expected": "Ten: Minh\nLop: 6A",
+          "description": "Đúng 2 dòng riêng biệt"
+        },
+        {
+          "input": "",
+          "expected": "Ten: Minh\nLop: 6A",
+          "description": "Đúng dấu hai chấm và khoảng trắng"
+        }
+      ],
+      "hints": [
+        "Cần 2 lệnh print() đặt trên 2 dòng liên tiếp.",
+        "print(\"Ten: Minh\")\nprint(\"Lop: ...\")",
+        "Dùng đúng hai lệnh print với chuỗi chính xác từng ký tự."
+      ],
+      "solutionCode": "print(\"Ten: Minh\")\nprint(\"Lop: 6A\")",
+      "solutionExplanation": "Mỗi lệnh print in ra một dòng theo đúng yêu cầu."
+    },
+    {
+      "id": "lt-02-2",
+      "level": "luyen-tap",
+      "title": "Thiệp chúc mừng đóng khung",
+      "prompt": "In tấm thiệp chúc mừng gồm đúng 3 dòng:\n**********\n* CHUC MUNG *\n**********",
+      "starterCode": "# In tấm thiệp 3 dòng\n",
+      "tests": [
+        {
+          "input": "",
+          "expected": "**********\n* CHUC MUNG *\n**********",
+          "description": "Khung trên, giữa, dưới đầy đủ"
+        },
+        {
+          "input": "",
+          "expected": "**********\n* CHUC MUNG *\n**********",
+          "description": "Đủ 10 dấu sao ở dòng 1 và dòng 3"
+        },
+        {
+          "input": "",
+          "expected": "**********\n* CHUC MUNG *\n**********",
+          "description": "Đúng chữ hoa ở dòng giữa"
+        }
+      ],
+      "hints": [
+        "Đếm kỹ: dòng 1 và dòng 3 có đúng 10 dấu *.",
+        "print(\"**********\")\nprint(\"* CHUC MUNG *\")\nprint(\"**********\")",
+        "Ba lệnh print liên tiếp tạo thành khung thiệp."
+      ],
+      "solutionCode": "print(\"**********\")\nprint(\"* CHUC MUNG *\")\nprint(\"**********\")",
+      "solutionExplanation": "Sử dụng chuỗi ký tự dấu * để trang trí đầu ra dạng văn bản."
+    },
+    {
+      "id": "nc-02-1",
+      "level": "nang-cao",
+      "title": "Vẽ cây thông Noel bằng dấu *",
+      "prompt": "In ra cây thông 4 dòng (3 tầng lá và 1 gốc cây) theo đúng mẫu:\n  *\n ***\n*****\n  |",
+      "starterCode": "# Chú ý số dấu cách ở đầu mỗi dòng nhé!\n",
+      "tests": [
+        {
+          "input": "",
+          "expected": "  *\n ***\n*****\n  |",
+          "description": "Đúng hình cây thông 4 dòng",
+          "checkMode": "exact"
+        },
+        {
+          "input": "",
+          "expected": "  *\n ***\n*****\n  |",
+          "description": "Căn giữa đỉnh và gốc bằng 2 dấu cách"
+        },
+        {
+          "input": "",
+          "expected": "  *\n ***\n*****\n  |",
+          "description": "Đủ 1, 3, 5 dấu sao"
+        }
+      ],
+      "hints": [
+        "Dòng 1: 2 dấu cách + 1 dấu *. Dòng 2: 1 dấu cách + 3 dấu *. Dòng 3: 5 dấu *.",
+        "print(\"  *\")\nprint(\" ***\")\nprint(\"*****\")\nprint(\"  |\")",
+        "Dấu cách bên trong dấu nháy cũng là ký tự và được in ra đầy đủ."
+      ],
+      "solutionCode": "print(\"  *\")\nprint(\" ***\")\nprint(\"*****\")\nprint(\"  |\")",
+      "solutionExplanation": "Căn lề bằng số dấu cách ở đầu mỗi chuỗi tạo thành cây thông cân đối."
+    },
+    {
+      "id": "sl-02-1",
+      "level": "sua-loi",
+      "title": "Sửa 3 lỗi trong chương trình chào hỏi",
+      "prompt": "Đoạn code dưới đây có lỗi viết hoa, thiếu ngoặc và thiếu dấu nháy. Hãy sửa để in đúng 2 dòng:\nXin chao Python\nChuc hoc tot!",
+      "starterCode": "Print(\"Xin chao Python\")\nprint(Chuc hoc tot!)\n",
+      "sampleInput": "",
+      "tests": [
+        {
+          "input": "",
+          "expected": "Xin chao Python\nChuc hoc tot!",
+          "description": "Đúng 2 dòng"
+        },
+        {
+          "input": "",
+          "expected": "Xin chao Python\nChuc hoc tot!",
+          "description": "Sửa Print thành print"
+        },
+        {
+          "input": "",
+          "expected": "Xin chao Python\nChuc hoc tot!",
+          "description": "Bọc dấu nháy đầy đủ"
+        }
+      ],
+      "hints": [
+        "Đổi Print thành print viết thường và bọc chuỗi thứ hai trong nháy kép.",
+        "print(\"Xin chao Python\")\nprint(\"Chuc hoc tot!\")",
+        "Sửa NameError và SyntaxError."
+      ],
+      "solutionCode": "print(\"Xin chao Python\")\nprint(\"Chuc hoc tot!\")",
+      "solutionExplanation": "print viết thường và chuỗi đặt trong cặp dấu nháy."
+    },
+    {
+      "id": "ht-02-1",
+      "level": "hoan-thien",
+      "title": "Hoàn thiện bảng thực đơn 3 món",
+      "prompt": "Hoàn thiện code để in đúng 3 dòng thực đơn:\n=== MENU ===\n1. Pho bo\n2. Banh mi",
+      "starterCode": "print(\"=== MENU ===\")\n# TODO: in thêm 2 dòng món ăn\n",
+      "sampleInput": "",
+      "tests": [
+        {
+          "input": "",
+          "expected": "=== MENU ===\n1. Pho bo\n2. Banh mi",
+          "description": "Đủ 3 dòng"
+        },
+        {
+          "input": "",
+          "expected": "=== MENU ===\n1. Pho bo\n2. Banh mi",
+          "description": "Đúng số thứ tự"
+        },
+        {
+          "input": "",
+          "expected": "=== MENU ===\n1. Pho bo\n2. Banh mi",
+          "description": "Đúng chính tả"
+        }
+      ],
+      "hints": [
+        "Thêm 2 lệnh print cho 2 món.",
+        "print(\"=== MENU ===\")\nprint(\"1. Pho bo\")\nprint(\"2. Banh mi\")",
+        "Mỗi lệnh print tự xuống dòng."
+      ],
+      "solutionCode": "print(\"=== MENU ===\")\nprint(\"1. Pho bo\")\nprint(\"2. Banh mi\")",
+      "solutionExplanation": "In tuần tự từng dòng của thực đơn."
+    },
+    {
+      "id": "tt-02-1",
+      "level": "nang-cao",
+      "title": "Thử thách: Vẽ hình ngôi nhà ASCII",
+      "prompt": "In ra ngôi nhà nhỏ gồm đúng 4 dòng:\n  /\\\n /  \\\n+----+\n|    |",
+      "starterCode": "# Lưu ý: muốn in 1 dấu \\ trong chuỗi phải viết \\\\\n",
+      "sampleInput": "",
+      "tests": [
+        {
+          "input": "",
+          "expected": "  /\\\n /  \\\n+----+\n|    |",
+          "description": "Đúng hình ngôi nhà",
+          "checkMode": "exact"
+        },
+        {
+          "input": "",
+          "expected": "  /\\\n /  \\\n+----+\n|    |",
+          "description": "Mái nhà cân đối"
+        },
+        {
+          "input": "",
+          "expected": "  /\\\n /  \\\n+----+\n|    |",
+          "description": "Thân nhà 4 dấu cách"
+        }
+      ],
+      "hints": [
+        "Dùng \\\\ để in ra một dấu gạch chéo ngược \\.",
+        "print(\"  /\\\\\")\nprint(\" /  \\\\\")\nprint(\"+----+\")\nprint(\"|    |\")",
+        "Ký tự thoát \\\\ biểu diễn 1 dấu \\ thật."
+      ],
+      "solutionCode": "print(\"  /\\\\\")\nprint(\" /  \\\\\")\nprint(\"+----+\")\nprint(\"|    |\")",
+      "solutionExplanation": "Escaping dấu gạch ngược bằng \\\\."
+    }
+  ],
+  "summary": {
+    "keyCards": [
+      {
+        "title": "In ra màn hình",
+        "content": "Dùng print(\"nội dung\") với chữ p viết thường.",
+        "code": "print(\"Xin chào!\")"
+      },
+      {
+        "title": "Chú thích #",
+        "content": "Mọi thứ sau dấu # trên cùng dòng bị Python bỏ qua.",
+        "code": "# Ghi chú"
+      },
+      {
+        "title": "Hoa – thường",
+        "content": "Python phân biệt chữ hoa và chữ thường rất chặt chẽ."
+      }
+    ],
+    "selfCheck": [
+      {
+        "question": "Ký hiệu nào dùng để viết chú thích trong Python?",
+        "options": [
+          "//",
+          "#",
+          "--",
+          "**"
+        ],
+        "answerIndex": 1,
+        "explanation": "Python dùng dấu # cho chú thích."
+      },
+      {
+        "question": "Kết quả của print(\"2 + 3\") là gì?",
+        "options": [
+          "5",
+          "2 + 3",
+          "Lỗi",
+          "23"
+        ],
+        "answerIndex": 1,
+        "explanation": "Vì đặt trong dấu nháy nên 2 + 3 được coi là chuỗi chữ và in nguyên xi."
+      },
+      {
+        "question": "Lệnh nào bị lỗi?",
+        "options": [
+          "print(\"Hi\")",
+          "print('Hi')",
+          "Print(\"Hi\")",
+          "print(\"123\")"
+        ],
+        "answerIndex": 2,
+        "explanation": "Print viết hoa chữ P sẽ gây NameError."
+      },
+      {
+        "question": "Chuỗi trong Python đặt trong dấu nào?",
+        "options": [
+          "Chỉ dấu ngoặc tròn",
+          "Dấu nháy đơn hoặc nháy kép",
+          "Dấu ngoặc nhọn",
+          "Không cần dấu nào"
+        ],
+        "answerIndex": 1,
+        "explanation": "Cả '...' và \"...\" đều tạo chuỗi hợp lệ."
+      },
+      {
+        "question": "Dòng print() rỗng dùng để làm gì?",
+        "options": [
+          "Xóa màn hình",
+          "In ra một dòng trống",
+          "Gây lỗi cú pháp",
+          "Dừng chương trình"
+        ],
+        "answerIndex": 1,
+        "explanation": "print() không có đối số sẽ in ra một dòng trống."
+      }
+    ]
+  }
+}

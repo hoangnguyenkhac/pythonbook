@@ -1,0 +1,453 @@
+{
+  "id": "6.3",
+  "chapterId": "chuong-06",
+  "chapterTitle": "Chương 6. Hàm và thư viện",
+  "order": 22,
+  "kind": "lesson",
+  "title": "Bài 6.3. Thư viện chuẩn Python",
+  "subtitle": "Lệnh import và bộ 3 thư viện cực hữu ích: math, random, time",
+  "estimatedMinutes": 20,
+  "warmup": {
+    "story": "Bạn muốn mô phỏng tung một viên xúc xắc 6 mặt (ra số từ 1 đến 6).",
+    "code": "import random\nprint(random.randint(1, 6))",
+    "question": "random.randint(1, 6) có thể trả về số 6 không?",
+    "options": [
+      "Không, giống range nên chỉ ra 1 đến 5",
+      "Có! randint(a, b) lấy cả hai đầu mút a và b (1 đến 6)",
+      "Chỉ ra số thực 1.0 đến 6.0",
+      "Luôn ra số 3"
+    ],
+    "answerIndex": 1,
+    "explanation": "Điểm rất cần nhớ: khác với range(1, 6), random.randint(1, 6) LẤY CẢ 1 VÀ 6!"
+  },
+  "theory": [
+    {
+      "heading": "Nạp thư viện với import",
+      "paragraphs": [
+        "Python có sẵn 'kho đồ nghề' gọi là thư viện chuẩn (standard library). Chỉ cần gọi import ten_thu_vien là dùng được ngay hàng chục hàm viết sẵn rất tối ưu.",
+        "Ba thư viện hay dùng nhất ở THCS: math (sqrt, gcd, pi, floor, ceil), random (randint, choice, shuffle, seed) và time (time để đo tốc độ chạy chương trình)."
+      ],
+      "syntax": {
+        "title": "Sử dụng math, random và time",
+        "code": "import math, random, time\nprint(math.sqrt(25))         # 5.0\nprint(math.gcd(48, 18))      # 6\nprint(random.randint(1, 6))  # 1..6\nprint(random.choice([\"Keo\", \"Bua\", \"Bao\"]))",
+        "caption": "Có thể viết: from math import sqrt, gcd để gọi ngắn gọn không cần math."
+      },
+      "remember": [
+        "math.sqrt(x): căn bậc hai; math.gcd(a, b): ƯCLN; math.pi: số π.",
+        "random.randint(a, b): số nguyên ngẫu nhiên từ a đến b (GỒM cả b!).",
+        "random.choice(ds): chọn ngẫu nhiên 1 phần tử trong danh sách."
+      ],
+      "understand": [
+        "random.seed(so) cố định bộ sinh ngẫu nhiên để chạy lại vẫn ra đúng kết quả giống hệt nhau — rất hữu ích khi kiểm thử!"
+      ],
+      "commonMistakes": [
+        {
+          "wrong": "print(sqrt(16)) # chưa import",
+          "right": "import math\nprint(math.sqrt(16))",
+          "reason": "Phải import math trước khi dùng math.sqrt."
+        }
+      ],
+      "glossary": [
+        {
+          "term": "Module / Library",
+          "vietnamese": "Thư viện / Mô-đun",
+          "note": "Tập hợp các hàm và hằng số viết sẵn."
+        },
+        {
+          "term": "import",
+          "vietnamese": "Nạp thư viện",
+          "note": "Đưa thư viện vào chương trình để sử dụng."
+        }
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "id": "ex-63-1",
+      "title": "Gieo xúc xắc 100 lần và thống kê",
+      "description": "Dùng random.seed(1) để kết quả ổn định khi học, đếm số lần ra từng mặt 1..6.",
+      "code": "import random\nrandom.seed(1)\ndem = [0] * 7\nfor _ in range(100):\n    mat = random.randint(1, 6)\n    dem[mat] += 1\nfor m in range(1, 7):\n    print(f'Mat {m}: {dem[m]} lan')",
+      "lineExplanations": [
+        {
+          "line": 3,
+          "text": "Tạo mảng đếm 7 phần tử (chỉ số 1..6 tương ứng 6 mặt)."
+        },
+        {
+          "line": 5,
+          "text": "Gieo 1 lần lấy số ngẫu nhiên 1..6."
+        }
+      ]
+    },
+    {
+      "id": "ex-63-2",
+      "title": "Tính cạnh huyền tam giác vuông với math",
+      "description": "Áp dụng định lý Pythagoras bằng math.sqrt.",
+      "code": "import math\na, b = 3, 4\nc = math.sqrt(a * a + b * b)\nprint(c)",
+      "lineExplanations": [
+        {
+          "line": 3,
+          "text": "sqrt(9 + 16) = 5.0."
+        }
+      ]
+    }
+  ],
+  "scene": {
+    "type": "cabinetMachine",
+    "variant": "dice",
+    "title": "Xúc xắc 3D lăn với random.randint(1, 6)",
+    "description": "Quan sát viên xúc xắc lăn qua từng lượt và cập nhật thống kê.",
+    "syncedCode": "import random\nfor i in range(5):\n    mat = random.randint(1, 6)\n    print(mat)",
+    "customInput": {
+      "label": "Thử số lượt gieo xúc xắc (1–8):",
+      "placeholder": "5",
+      "defaultValue": "5",
+      "hint": "Xem kết quả từng lượt gieo."
+    },
+    "params": {
+      "rolls": 5
+    }
+  },
+  "applyExercises": [
+    {
+      "id": "ad-63-1",
+      "type": "mcq",
+      "prompt": "Để tính căn bậc hai của 81, hàm nào trong thư viện math là đúng?",
+      "options": [
+        "math.root(81)",
+        "math.sqrt(81)",
+        "math.pow2(81)",
+        "math.abs(81)"
+      ],
+      "answerIndex": 1,
+      "hints": [
+        "sqrt là viết tắt của square root."
+      ],
+      "explanation": "math.sqrt(81) trả về 9.0."
+    },
+    {
+      "id": "ad-63-2",
+      "type": "mcq",
+      "prompt": "Hàm random.randint(1, 10) có thể sinh ra số 10 không?",
+      "options": [
+        "Có",
+        "Không",
+        "Chỉ sinh số chẵn",
+        "Báo lỗi"
+      ],
+      "answerIndex": 0,
+      "hints": [
+        "Khác range, randint bao gồm cả hai đầu mút!"
+      ],
+      "explanation": "randint(1, 10) trả về số nguyên từ 1 đến 10 (gồm cả 1 và 10)."
+    },
+    {
+      "id": "ad-63-3",
+      "type": "fill",
+      "prompt": "Điền tên hàm thư viện math để tìm ƯCLN của a và b: math.____(a, b)",
+      "acceptedAnswers": [
+        "gcd"
+      ],
+      "placeholder": "3 chữ cái...",
+      "hints": [
+        "Viết tắt của Greatest Common Divisor."
+      ],
+      "explanation": "math.gcd(a, b) tính ước chung lớn nhất cực nhanh."
+    },
+    {
+      "id": "ad-63-4",
+      "type": "predict",
+      "prompt": "math.floor(4.9) trả về số nguyên nào?",
+      "acceptedAnswers": [
+        "4"
+      ],
+      "placeholder": "Nhập số...",
+      "hints": [
+        "floor (sàn) làm tròn xuống."
+      ],
+      "explanation": "math.floor(4.9) = 4."
+    },
+    {
+      "id": "ad-63-5",
+      "type": "mcq",
+      "prompt": "Để gọi thẳng sqrt(16) mà không cần viết math.sqrt(16), ta import thế nào?",
+      "options": [
+        "from math import sqrt",
+        "import sqrt from math",
+        "use math.sqrt",
+        "get math.sqrt"
+      ],
+      "answerIndex": 0,
+      "hints": [
+        "Cú pháp from <thư_viện> import <hàm>."
+      ],
+      "explanation": "from math import sqrt."
+    }
+  ],
+  "codingExercises": [
+    {
+      "id": "lt-63-1",
+      "level": "luyen-tap",
+      "title": "Tính cạnh huyền bằng thư viện math",
+      "prompt": "Nhập hai cạnh góc vuông a, b (số thực, 2 dòng). Dùng math.sqrt tính và in cạnh huyền làm tròn 2 chữ số thập phân.",
+      "starterCode": "import math\na = float(input())\nb = float(input())\n",
+      "sampleInput": "3\n4",
+      "tests": [
+        {
+          "input": "3\n4",
+          "expected": "5.00",
+          "description": "Tam giác 3-4-5"
+        },
+        {
+          "input": "5\n12",
+          "expected": "13.00",
+          "description": "Tam giác 5-12-13"
+        },
+        {
+          "input": "1\n1",
+          "expected": "1.41",
+          "description": "Biên: căn 2 ≈ 1.41"
+        }
+      ],
+      "hints": [
+        "c = math.sqrt(a * a + b * b).",
+        "print(f\"{math.sqrt(a * a + b * b):.2f}\")",
+        "Dùng :.2f để làm tròn 2 chữ số."
+      ],
+      "solutionCode": "import math\na = float(input())\nb = float(input())\nc = math.sqrt(a * a + b * b)\nprint(f\"{c:.2f}\")",
+      "solutionExplanation": "Áp dụng định lý Pythagoras với math.sqrt."
+    },
+    {
+      "id": "lt-63-2",
+      "level": "luyen-tap",
+      "title": "Gieo xúc xắc có seed và đếm mặt 6",
+      "prompt": "Nhập số nguyên s (seed) và số lượt gieo n (2 dòng). Gọi random.seed(s), sau đó gieo xúc xắc random.randint(1, 6) đúng n lần. In ra số lần xuất hiện mặt 6.",
+      "starterCode": "import random\ns = int(input())\nn = int(input())\nrandom.seed(s)\n",
+      "sampleInput": "42\n20",
+      "tests": [
+        {
+          "input": "42\n20",
+          "expected": "5",
+          "description": "seed=42, 20 lần gieo"
+        },
+        {
+          "input": "1\n10",
+          "expected": "1",
+          "description": "seed=1, 10 lần gieo"
+        },
+        {
+          "input": "7\n0",
+          "expected": "0",
+          "description": "Biên: 0 lần gieo"
+        }
+      ],
+      "hints": [
+        "Gọi random.seed(s), lặp n lần gọi random.randint(1, 6), nếu == 6 thì tăng dem.",
+        "dem = 0\nfor _ in range(n):\n    if random.randint(1, 6) == 6:\n        dem += 1\nprint(dem)",
+        "seed cố định giúp kết quả ngẫu nhiên tái lập chính xác để chấm test!"
+      ],
+      "solutionCode": "import random\ns = int(input())\nn = int(input())\nrandom.seed(s)\ndem = 0\nfor _ in range(n):\n    if random.randint(1, 6) == 6:\n        dem += 1\nprint(dem)",
+      "solutionExplanation": "Kết hợp random.seed và random.randint để mô phỏng và thống kê."
+    },
+    {
+      "id": "nc-63-1",
+      "level": "nang-cao",
+      "title": "Trọng tài Kéo – Búa – Bao nhiều ván",
+      "prompt": "Dòng 1 nhập số ván n. Tiếp theo n dòng, mỗi dòng gồm 2 lựa chọn của Người 1 và Người 2 (K=Kéo, B=Búa, G=Bao/Giấy). Biết K thắng G, G thắng B, B thắng K. In ra tỉ số: <thang_1> <thang_2> <hoa>.",
+      "starterCode": "n = int(input())\nt1 = t2 = hoa = 0\n",
+      "sampleInput": "3\nK G\nB K\nG G",
+      "tests": [
+        {
+          "input": "3\nK G\nB K\nG G",
+          "expected": "2 0 1",
+          "description": "Người 1 thắng 2, hòa 1"
+        },
+        {
+          "input": "3\nG K\nK B\nB G",
+          "expected": "0 3 0",
+          "description": "Người 2 thắng cả 3"
+        },
+        {
+          "input": "1\nB B",
+          "expected": "0 0 1",
+          "description": "Biên: 1 ván hòa"
+        }
+      ],
+      "hints": [
+        "Nếu a == b thì hòa; nếu (a, b) in [('K','G'), ('G','B'), ('B','K')] thì Người 1 thắng, ngược lại Người 2 thắng!",
+        "for _ in range(n):\n    a, b = input().split()\n    if a == b: hoa += 1\n    elif (a, b) in [(\"K\", \"G\"), (\"G\", \"B\"), (\"B\", \"K\")]: t1 += 1\n    else: t2 += 1",
+        "Dùng danh sách cặp tuple thắng làm code cực ngắn và không nhầm!"
+      ],
+      "solutionCode": "n = int(input())\nt1 = t2 = hoa = 0\nfor _ in range(n):\n    a, b = input().split()\n    if a == b:\n        hoa += 1\n    elif (a, b) in [(\"K\", \"G\"), (\"G\", \"B\"), (\"B\", \"K\")]:\n        t1 += 1\n    else:\n        t2 += 1\nprint(t1, t2, hoa)",
+      "solutionExplanation": "Kiểm tra cặp tuple thắng giúp xử lý luật Kéo–Búa–Bao rất sạch."
+    },
+    {
+      "id": "sl-63-1",
+      "level": "sua-loi",
+      "title": "Sửa lỗi quên import math",
+      "prompt": "Code dưới báo NameError vì chưa nạp thư viện math! Hãy sửa để nhập bán kính r (số thực) và in diện tích hình tròn (math.pi * r * r) làm tròn 2 chữ số.",
+      "starterCode": "r = float(input())\ns = math.pi * r * r\nprint(f\"{s:.2f}\")\n",
+      "sampleInput": "5",
+      "tests": [
+        {
+          "input": "5",
+          "expected": "78.54",
+          "description": "r = 5 -> 78.54"
+        },
+        {
+          "input": "1",
+          "expected": "3.14",
+          "description": "r = 1 -> 3.14"
+        },
+        {
+          "input": "0",
+          "expected": "0.00",
+          "description": "Biên: r = 0"
+        }
+      ],
+      "hints": [
+        "Thêm dòng import math ở đầu chương trình.",
+        "import math\nr = float(input())\ns = math.pi * r * r\nprint(f\"{s:.2f}\")",
+        "Dùng hằng số math.pi chính xác cao."
+      ],
+      "solutionCode": "import math\nr = float(input())\ns = math.pi * r * r\nprint(f\"{s:.2f}\")",
+      "solutionExplanation": "Nạp thư viện math trước khi dùng math.pi."
+    },
+    {
+      "id": "ht-63-1",
+      "level": "hoan-thien",
+      "title": "Hoàn thiện tính số xe buýt cần thuê bằng math.ceil",
+      "prompt": "Nhập số học sinh n và sức chứa 1 xe k (2 dòng). Dùng math.ceil(n / k) in số xe tối thiểu cần thuê.",
+      "starterCode": "import math\nn = int(input())\nk = int(input())\n# TODO: dùng math.ceil\n",
+      "sampleInput": "45\n20",
+      "tests": [
+        {
+          "input": "45\n20",
+          "expected": "3",
+          "description": "45 / 20 -> 3 xe"
+        },
+        {
+          "input": "40\n20",
+          "expected": "2",
+          "description": "Biên chia hết: 2 xe"
+        },
+        {
+          "input": "1\n30",
+          "expected": "1",
+          "description": "Biên: 1 học sinh -> 1 xe"
+        }
+      ],
+      "hints": [
+        "print(math.ceil(n / k)).",
+        "print(math.ceil(n / k))",
+        "math.ceil làm tròn lên số nguyên."
+      ],
+      "solutionCode": "import math\nn = int(input())\nk = int(input())\nprint(math.ceil(n / k))",
+      "solutionExplanation": "Ứng dụng thực tế của math.ceil."
+    },
+    {
+      "id": "tt-63-1",
+      "level": "nang-cao",
+      "title": "Thử thách: Kiểm tra số chính phương bằng math.isqrt",
+      "prompt": "Nhập số nguyên không âm n. Dùng math.isqrt(n) kiểm tra n có phải số chính phương không (in CO hoặc KHONG).",
+      "starterCode": "import math\nn = int(input())\n",
+      "sampleInput": "49",
+      "tests": [
+        {
+          "input": "49",
+          "expected": "CO",
+          "description": "7 * 7 = 49"
+        },
+        {
+          "input": "50",
+          "expected": "KHONG",
+          "description": "50 không chính phương"
+        },
+        {
+          "input": "0",
+          "expected": "CO",
+          "description": "Biên: 0 = 0*0"
+        }
+      ],
+      "hints": [
+        "r = math.isqrt(n); kiểm tra r * r == n.",
+        "r = math.isqrt(n)\nprint(\"CO\" if r * r == n else \"KHONG\")",
+        "math.isqrt chính xác tuyệt đối với số cực lớn!"
+      ],
+      "solutionCode": "import math\nn = int(input())\nr = math.isqrt(n)\nprint(\"CO\" if r * r == n else \"KHONG\")",
+      "solutionExplanation": "Tránh sai số dấu phẩy động nhờ math.isqrt."
+    }
+  ],
+  "summary": {
+    "keyCards": [
+      {
+        "title": "math",
+        "content": "sqrt, gcd, pi, ceil, floor cho bài toán Toán học."
+      },
+      {
+        "title": "random",
+        "content": "randint(a, b) lấy cả hai đầu; choice(ds) chọn ngẫu nhiên."
+      },
+      {
+        "title": "time",
+        "content": "time.time() đo thời gian thực thi của thuật toán."
+      }
+    ],
+    "selfCheck": [
+      {
+        "question": "Lệnh nào nạp thư viện math?",
+        "options": [
+          "include math",
+          "import math",
+          "use math",
+          "load math"
+        ],
+        "answerIndex": 1,
+        "explanation": "Python dùng từ khóa import."
+      },
+      {
+        "question": "math.gcd(12, 18) bằng mấy?",
+        "options": [
+          "2",
+          "3",
+          "6",
+          "36"
+        ],
+        "answerIndex": 2,
+        "explanation": "ƯCLN của 12 và 18 là 6."
+      },
+      {
+        "question": "random.choice(['A', 'B', 'C']) làm gì?",
+        "options": [
+          "Trả về tất cả",
+          "Chọn ngẫu nhiên 1 phần tử trong danh sách",
+          "Sắp xếp danh sách",
+          "Xóa 1 phần tử"
+        ],
+        "answerIndex": 1,
+        "explanation": "choice() chọn ngẫu nhiên một phần tử."
+      },
+      {
+        "question": "random.randint(5, 5) luôn trả về số nào?",
+        "options": [
+          "5",
+          "0",
+          "Lỗi",
+          "Ngẫu nhiên"
+        ],
+        "answerIndex": 0,
+        "explanation": "Vì lấy cả đầu và cuối nên chỉ có duy nhất số 5."
+      },
+      {
+        "question": "math.ceil(3.2) trả về mấy?",
+        "options": [
+          "3",
+          "4",
+          "3.2",
+          "3.0"
+        ],
+        "answerIndex": 1,
+        "explanation": "ceil (trần) làm tròn lên số nguyên gần nhất là 4."
+      }
+    ]
+  }
+}

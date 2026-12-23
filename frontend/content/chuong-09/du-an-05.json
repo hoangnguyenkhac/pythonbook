@@ -1,0 +1,88 @@
+{
+  "id": "9.5",
+  "chapterId": "chuong-09",
+  "chapterTitle": "Chương 9. Dự án cuối sách",
+  "order": 36,
+  "kind": "project",
+  "title": "Dự án 9.5. Vẽ tranh hình học nghệ thuật với Turtle",
+  "subtitle": "Kết hợp turtle, vòng lặp lồng, hàm và bảng màu sống động",
+  "estimatedMinutes": 30,
+  "theory": [
+    {
+      "heading": "Sáng tác tranh hình học Mandala bằng code",
+      "paragraphs": [
+        "Chỉ bằng 15 dòng Python với turtle, hàm vẽ đa giác và vòng lặp xoay, em có thể vẽ ra những bức tranh hoa văn hình học tuyệt đẹp đầy màu sắc ngay trên Bàn vẽ Rùa của sách!"
+      ],
+      "remember": [
+        "Kiến thức sử dụng: turtle, def, vòng lặp lồng nhau, list bảng màu."
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "id": "ex-95-1",
+      "title": "Tranh hoa Mandala ngũ giác 12 cánh",
+      "description": "Mở Sổ tay code và bấm Chạy để xem tác phẩm!",
+      "code": "import turtle\nbang_mau = [\"#2563eb\", \"#0d9488\", \"#d97706\", \"#dc2626\", \"#7c3aed\", \"#059669\"]\ndef ve_da_giac(so_canh, dai):\n    for _ in range(so_canh):\n        turtle.forward(dai)\n        turtle.left(360 / so_canh)\n\nfor i in range(12):\n    turtle.color(bang_mau[i % len(bang_mau)])\n    ve_da_giac(5, 45)\n    turtle.left(30)\nprint(\"Hoan thanh tranh Mandala 12 canh!\")",
+      "useTurtle": true,
+      "lineExplanations": [
+        {
+          "line": 9,
+          "text": "Chọn màu xoay vòng qua danh sách bang_mau."
+        }
+      ]
+    }
+  ],
+  "scene": {
+    "type": "turtlePaper",
+    "variant": "flower",
+    "title": "Rùa 3D vẽ bông hoa hình học xoay",
+    "description": "Thay đổi số cạnh mỗi cánh (3–8) để tạo các bức tranh hoa văn 3D khác nhau!",
+    "syncedCode": "for canh in range(6):\n    ve_da_giac(n, 42)\n    turtle.left(60)",
+    "customInput": {
+      "label": "Thử số cạnh của mỗi cánh hoa (3 đến 8):",
+      "placeholder": "4",
+      "defaultValue": "4",
+      "hint": "Thử 3 (hoa tam giác), 5 (hoa ngũ giác), 6 (hoa lục giác)!"
+    },
+    "params": {
+      "sides": 4
+    }
+  },
+  "applyExercises": [],
+  "codingExercises": [
+    {
+      "id": "da-95-1",
+      "level": "du-an",
+      "title": "Bộ sinh tranh hoa hình học theo tham số",
+      "prompt": "Nhập 3 số nguyên trên 3 dòng: số cánh hoa k, số cạnh mỗi cánh n (n >= 3), độ dài cạnh d. Viết hàm ve_da_giac(n, d), xoay vẽ k cánh với màu luân phiên. Sau đó in ra 2 dòng:\nDòng 1: tổng số nét vẽ (k * n)\nDòng 2: tổng chiều dài mực rùa đã vẽ (k * n * d)",
+      "starterCode": "import turtle\nmau = [\"#2563eb\", \"#0d9488\", \"#d97706\", \"#dc2626\", \"#7c3aed\"]\n\ndef ve_da_giac(n, d):\n    for _ in range(n):\n        turtle.forward(d)\n        turtle.left(360 / n)\n\nk = int(input())\nn = int(input())\nd = int(input())\n",
+      "sampleInput": "6\n5\n40",
+      "useTurtle": true,
+      "tests": [
+        {
+          "input": "6\n5\n40",
+          "expected": "30\n1200",
+          "description": "6 cánh ngũ giác cạnh 40"
+        },
+        {
+          "input": "4\n3\n50",
+          "expected": "12\n600",
+          "description": "4 cánh tam giác cạnh 50"
+        },
+        {
+          "input": "1\n4\n30",
+          "expected": "4\n120",
+          "description": "Biên: 1 cánh hình vuông"
+        }
+      ],
+      "hints": [
+        "Lặp i in range(k): đổi màu mau[i % len(mau)], gọi ve_da_giac(n, d), rẽ trái 360 / k.",
+        "print(k * n)\nprint(k * n * d)",
+        "Bấm Chạy code để xem ngay tác phẩm trên Bàn vẽ Rùa!"
+      ],
+      "solutionCode": "import turtle\nmau = [\"#2563eb\", \"#0d9488\", \"#d97706\", \"#dc2626\", \"#7c3aed\"]\n\ndef ve_da_giac(n, d):\n    for _ in range(n):\n        turtle.forward(d)\n        turtle.left(360 / n)\n\nk = int(input())\nn = int(input())\nd = int(input())\nfor i in range(k):\n    turtle.color(mau[i % len(mau)])\n    ve_da_giac(n, d)\n    turtle.left(360 / k)\nprint(k * n)\nprint(k * n * d)",
+      "solutionExplanation": "Kết hợp hàm, vòng lặp, danh sách màu và đồ họa Turtle trong trình duyệt."
+    }
+  ]
+}

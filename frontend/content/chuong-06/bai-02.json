@@ -1,0 +1,458 @@
+{
+  "id": "6.2",
+  "chapterId": "chuong-06",
+  "chapterTitle": "Chương 6. Hàm và thư viện",
+  "order": 21,
+  "kind": "lesson",
+  "title": "Bài 6.2. Phạm vi biến và giá trị mặc định",
+  "subtitle": "Biến cục bộ (local), biến toàn cục (global) và tham số mặc định",
+  "estimatedMinutes": 20,
+  "warmup": {
+    "story": "Quan sát hai căn phòng chứa biến x sau đây:",
+    "code": "x = 10\ndef doi():\n    x = 25\n    print('Trong:', x)\ndoi()\nprint('Ngoai:', x)",
+    "question": "Dòng 'Ngoai:' sẽ in ra số nào?",
+    "options": [
+      "25",
+      "10",
+      "35",
+      "Báo lỗi"
+    ],
+    "answerIndex": 1,
+    "explanation": "Biến x = 25 bên trong hàm là biến CỤC BỘ (local) chỉ sống trong phòng riêng của hàm. Biến x = 10 ở ngoài (toàn cục) KHÔNG hề bị đổi!"
+  },
+  "theory": [
+    {
+      "heading": "Phạm vi biến và tham số mặc định",
+      "paragraphs": [
+        "Biến tạo bên trong hàm là biến cục bộ (local): chỉ tồn tại khi hàm đang chạy, ra khỏi hàm là biến mất. Biến tạo ở ngoài cùng là biến toàn cục (global).",
+        "Tránh lạm dụng từ khóa global! Cách viết chuyên nghiệp là truyền dữ liệu qua tham số và trả kết quả bằng return.",
+        "Tham số mặc định (default parameter) cho phép người gọi bỏ qua đối số nếu muốn dùng giá trị sẵn có: def chao(ten, loi=\"Chào\"):."
+      ],
+      "syntax": {
+        "title": "Tham số mặc định",
+        "code": "def chao(ten, loi=\"Chao\"):\n    return f\"{loi}, {ten}!\"\n\nprint(chao(\"An\"))            # Chao, An!\nprint(chao(\"An\", \"Hi\"))      # Hi, An!",
+        "caption": "Tham số có giá trị mặc định phải đặt SAU các tham số bắt buộc."
+      },
+      "remember": [
+        "Biến cục bộ chỉ dùng được bên trong hàm tạo ra nó.",
+        "Ưu tiên truyền tham số và return, hạn chế sửa biến global.",
+        "Tham số mặc định đứng sau tham số không có mặc định."
+      ],
+      "understand": [
+        "Nhờ hạn chế dùng global, mỗi hàm trở nên độc lập, dễ kiểm thử và không gây lỗi bất ngờ cho phần khác của chương trình."
+      ],
+      "commonMistakes": [
+        {
+          "wrong": "def chao(loi=\"Chao\", ten):",
+          "right": "def chao(ten, loi=\"Chao\"):",
+          "reason": "Tham số mặc định không được đứng trước tham số bắt buộc (SyntaxError)."
+        }
+      ],
+      "glossary": [
+        {
+          "term": "Local variable",
+          "vietnamese": "Biến cục bộ",
+          "note": "Biến khai báo trong hàm."
+        },
+        {
+          "term": "Global variable",
+          "vietnamese": "Biến toàn cục",
+          "note": "Biến khai báo ở phạm vi ngoài cùng."
+        },
+        {
+          "term": "Default parameter",
+          "vietnamese": "Tham số mặc định",
+          "note": "Tham số được gán sẵn giá trị nếu người gọi không truyền."
+        }
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "id": "ex-62-1",
+      "title": "Hàm chào có lời chào mặc định",
+      "description": "Gọi 1 đối số hoặc 2 đối số đều chạy đẹp.",
+      "code": "def chao(ten, loi=\"Chao\"):\n    print(f\"{loi} {ten}!\")\n\nchao(\"Minh\")\nchao(\"Minh\", \"Xin chao\")",
+      "lineExplanations": [
+        {
+          "line": 4,
+          "text": "Không truyền loi nên dùng mặc định \"Chao\"."
+        },
+        {
+          "line": 5,
+          "text": "Truyền \"Xin chao\" sẽ thay thế giá trị mặc định."
+        }
+      ]
+    },
+    {
+      "id": "ex-62-2",
+      "title": "Hàm tính lũy thừa với số mũ mặc định là 2",
+      "description": "Tính bình phương nhanh khi không truyền số mũ.",
+      "code": "def luy_thua(x, mu=2):\n    return x ** mu\n\nprint(luy_thua(5))\nprint(luy_thua(2, 4))",
+      "lineExplanations": [
+        {
+          "line": 4,
+          "text": "Mặc định mu = 2 → 5^2 = 25."
+        },
+        {
+          "line": 5,
+          "text": "Truyền mu = 4 → 2^4 = 16."
+        }
+      ]
+    }
+  ],
+  "scene": {
+    "type": "variableBoxes",
+    "variant": "scope",
+    "title": "Hai căn phòng kính chứa biến (Global & Local)",
+    "description": "Quan sát biến x cục bộ chỉ tồn tại bên trong phòng hàm và không làm thay đổi x toàn cục.",
+    "syncedCode": "x = 10\ndef doi_so():\n    x = 15\n    print(x)\ndoi_so()\nprint(x)",
+    "customInput": {
+      "label": "Thử nhập giá trị x ban đầu:",
+      "placeholder": "10",
+      "defaultValue": "10",
+      "hint": "Xem phòng Local tạo bản x mới rồi biến mất khi hàm kết thúc."
+    },
+    "params": {}
+  },
+  "applyExercises": [
+    {
+      "id": "ad-62-1",
+      "type": "mcq",
+      "prompt": "Sau khi chạy hàm def f(): y = 5, lệnh print(y) ở ngoài hàm sẽ ra gì?",
+      "options": [
+        "5",
+        "0",
+        "None",
+        "Báo lỗi NameError vì y là biến cục bộ"
+      ],
+      "answerIndex": 3,
+      "hints": [
+        "Biến y chỉ sống bên trong hàm f()."
+      ],
+      "explanation": "Ra khỏi hàm f(), biến cục bộ y không còn tồn tại nữa."
+    },
+    {
+      "id": "ad-62-2",
+      "type": "mcq",
+      "prompt": "Dòng định nghĩa hàm nào ĐÚNG cú pháp?",
+      "options": [
+        "def f(a=1, b):",
+        "def f(a, b=1):",
+        "def f(a=1, b, c=2):",
+        "def f(=1):"
+      ],
+      "answerIndex": 1,
+      "hints": [
+        "Tham số mặc định phải đặt ở phía sau."
+      ],
+      "explanation": "def f(a, b=1): đặt tham số mặc định ở cuối."
+    },
+    {
+      "id": "ad-62-3",
+      "type": "predict",
+      "prompt": "Kết quả của f(3) với def f(x, k=10): return x + k là gì?",
+      "acceptedAnswers": [
+        "13"
+      ],
+      "placeholder": "Nhập số...",
+      "hints": [
+        "k dùng giá trị mặc định là 10."
+      ],
+      "explanation": "3 + 10 = 13."
+    },
+    {
+      "id": "ad-62-4",
+      "type": "predict",
+      "prompt": "Với def f(a, b=3, c=2): return a + b * c, kết quả của f(1) là mấy?",
+      "acceptedAnswers": [
+        "7"
+      ],
+      "placeholder": "Nhập số...",
+      "hints": [
+        "1 + 3 * 2."
+      ],
+      "explanation": "1 + 6 = 7."
+    },
+    {
+      "id": "ad-62-5",
+      "type": "predict",
+      "prompt": "Với hàm trên, kết quả của f(1, c=5) (truyền theo tên tham số) là mấy?",
+      "acceptedAnswers": [
+        "16"
+      ],
+      "placeholder": "Nhập số...",
+      "hints": [
+        "a=1, b=3 (mặc định), c=5 -> 1 + 3 * 5."
+      ],
+      "explanation": "1 + 15 = 16."
+    }
+  ],
+  "codingExercises": [
+    {
+      "id": "lt-62-1",
+      "level": "luyen-tap",
+      "title": "Máy tính bỏ túi chia thành hàm",
+      "prompt": "Viết các hàm cong(a, b), tru(a, b), nhan(a, b), chia(a, b). Nhập dòng 1 là phép toán (+, -, *, /), dòng 2 là số nguyên a, dòng 3 là số nguyên b. In kết quả (phép / in làm tròn 2 chữ số, nếu b == 0 in 'LOI CHIA 0').",
+      "starterCode": "def cong(a, b): return a + b\ndef tru(a, b): return a - b\ndef nhan(a, b): return a * b\ndef chia(a, b):\n    # Kiểm tra b == 0\n    pass\n\nop = input().strip()\na = int(input())\nb = int(input())\n",
+      "sampleInput": "+\n7\n5",
+      "tests": [
+        {
+          "input": "+\n7\n5",
+          "expected": "12",
+          "description": "Phép cộng"
+        },
+        {
+          "input": "/\n7\n2",
+          "expected": "3.50",
+          "description": "Phép chia làm tròn 2 chữ số"
+        },
+        {
+          "input": "/\n5\n0",
+          "expected": "LOI CHIA 0",
+          "description": "Biên: chia cho 0"
+        }
+      ],
+      "hints": [
+        "Trong hàm chia(a, b): nếu b == 0 trả về 'LOI CHIA 0', ngược lại trả về f'{a / b:.2f}'.",
+        "if op == \"+\": print(cong(a, b))\nelif op == \"-\": print(tru(a, b))\nelif op == \"*\": print(nhan(a, b))\nelif op == \"/\": print(chia(a, b))",
+        "Chia mỗi phép toán thành 1 hàm gọn gàng, không dùng biến global."
+      ],
+      "solutionCode": "def cong(a, b):\n    return a + b\n\ndef tru(a, b):\n    return a - b\n\ndef nhan(a, b):\n    return a * b\n\ndef chia(a, b):\n    if b == 0:\n        return \"LOI CHIA 0\"\n    return f\"{a / b:.2f}\"\n\nop = input().strip()\na = int(input())\nb = int(input())\nif op == \"+\":\n    print(cong(a, b))\nelif op == \"-\":\n    print(tru(a, b))\nelif op == \"*\":\n    print(nhan(a, b))\nelif op == \"/\":\n    print(chia(a, b))",
+      "solutionExplanation": "Mỗi phép tính là một hàm riêng biệt chỉ nhận tham số và return kết quả."
+    },
+    {
+      "id": "lt-62-2",
+      "level": "luyen-tap",
+      "title": "Hàm tính giá sau giảm giá mặc định 10%",
+      "prompt": "Viết hàm tinh_gia(gia, giam=10) trả về giá nguyên sau khi giảm giam%. Nhập giá gốc (số nguyên) trên dòng 1. In dòng 1 là giá giảm mặc định 10% (chia nguyên // 100), dòng 2 là giá giảm 25%.",
+      "starterCode": "def tinh_gia(gia, giam=10):\n    return gia * (100 - giam) // 100\n\ngia = int(input())\n",
+      "sampleInput": "100000",
+      "tests": [
+        {
+          "input": "100000",
+          "expected": "90000\n75000",
+          "description": "100000 giảm 10% và 25%"
+        },
+        {
+          "input": "200",
+          "expected": "180\n150",
+          "description": "200 giảm 10% và 25%"
+        },
+        {
+          "input": "0",
+          "expected": "0\n0",
+          "description": "Biên: giá 0"
+        }
+      ],
+      "hints": [
+        "Gọi tinh_gia(gia) cho mặc định 10% và tinh_gia(gia, 25) cho 25%.",
+        "print(tinh_gia(gia))\nprint(tinh_gia(gia, 25))",
+        "Một hàm dùng cho cả trường hợp mặc định và tùy chỉnh."
+      ],
+      "solutionCode": "def tinh_gia(gia, giam=10):\n    return gia * (100 - giam) // 100\n\ngia = int(input())\nprint(tinh_gia(gia))\nprint(tinh_gia(gia, 25))",
+      "solutionExplanation": "Tham số mặc định giam=10 giúp gọi ngắn gọn khi cần mức giảm phổ biến."
+    },
+    {
+      "id": "nc-62-1",
+      "level": "nang-cao",
+      "title": "Sửa chương trình lạm dụng global",
+      "prompt": "Thay vì sửa biến toàn cục điểm số, hãy viết hàm cap_nhat_diem(diem, thay_doi, thuong=0) trả về điểm mới (không nhỏ hơn 0). Nhập điểm đầu d, số thay đổi t, điểm thưởng th (3 dòng) và in điểm mới.",
+      "starterCode": "def cap_nhat_diem(diem, thay_doi, thuong=0):\n    # Trả về điểm mới (tối thiểu 0) mà không dùng global\n    pass\n\nd = int(input())\nt = int(input())\nth = int(input())\nprint(cap_nhat_diem(d, t, th))\n",
+      "sampleInput": "50\n-20\n5",
+      "tests": [
+        {
+          "input": "50\n-20\n5",
+          "expected": "35",
+          "description": "50 - 20 + 5 = 35"
+        },
+        {
+          "input": "10\n-50\n0",
+          "expected": "0",
+          "description": "Biên: không nhỏ hơn 0"
+        },
+        {
+          "input": "0\n15\n10",
+          "expected": "25",
+          "description": "Tăng từ 0"
+        }
+      ],
+      "hints": [
+        "Tính moi = diem + thay_doi + thuong; nếu moi < 0 thì trả về 0.",
+        "moi = diem + thay_doi + thuong\nreturn moi if moi > 0 else 0",
+        "Hàm thuần túy (pure function) không đụng global luôn dễ kiểm tra và ít lỗi!"
+      ],
+      "solutionCode": "def cap_nhat_diem(diem, thay_doi, thuong=0):\n    moi = diem + thay_doi + thuong\n    if moi < 0:\n        return 0\n    return moi\n\nd = int(input())\nt = int(input())\nth = int(input())\nprint(cap_nhat_diem(d, t, th))",
+      "solutionExplanation": "Truyền tham số và return kết quả thay cho việc thay đổi biến global."
+    },
+    {
+      "id": "sl-62-1",
+      "level": "sua-loi",
+      "title": "Sửa lỗi thứ tự tham số mặc định",
+      "prompt": "Code dưới báo SyntaxError vì tham số mặc định đứng trước tham số bắt buộc! Hãy sửa để nhập tên (dòng 1) và in 2 dòng: chào mặc định 'Chao <Ten>' và chào 'Hi <Ten>'.",
+      "starterCode": "def chao(loi=\"Chao\", ten):\n    return f\"{loi} {ten}\"\n\nt = input()\nprint(chao(ten=t))\nprint(chao(\"Hi\", t))\n",
+      "sampleInput": "An",
+      "tests": [
+        {
+          "input": "An",
+          "expected": "Chao An\nHi An",
+          "description": "Mặc định và tùy chỉnh"
+        },
+        {
+          "input": "Binh",
+          "expected": "Chao Binh\nHi Binh",
+          "description": "Tên Binh"
+        },
+        {
+          "input": "Minh",
+          "expected": "Chao Minh\nHi Minh",
+          "description": "Tên Minh"
+        }
+      ],
+      "hints": [
+        "Đổi thành def chao(ten, loi=\"Chao\"): và gọi chao(t), chao(t, \"Hi\").",
+        "def chao(ten, loi=\"Chao\"):\n    return f\"{loi} {ten}\"\nt = input()\nprint(chao(t))\nprint(chao(t, \"Hi\"))",
+        "Tham số mặc định luôn đặt phía sau."
+      ],
+      "solutionCode": "def chao(ten, loi=\"Chao\"):\n    return f\"{loi} {ten}\"\n\nt = input()\nprint(chao(t))\nprint(chao(t, \"Hi\"))",
+      "solutionExplanation": "Đặt tham số bắt buộc trước tham số mặc định."
+    },
+    {
+      "id": "ht-62-1",
+      "level": "hoan-thien",
+      "title": "Hoàn thiện hàm tính tiền ship có mức miễn phí mặc định",
+      "prompt": "Viết hàm phi_ship(tien_hang, nguong=300000, phi=25000): nếu tien_hang >= nguong trả về 0, ngược lại trả về phi. Nhập tien_hang và in kết quả gọi mặc định.",
+      "starterCode": "def phi_ship(tien_hang, nguong=300000, phi=25000):\n    # TODO\n    pass\n\nt = int(input())\nprint(phi_ship(t))\n",
+      "sampleInput": "200000",
+      "tests": [
+        {
+          "input": "200000",
+          "expected": "25000",
+          "description": "Chưa đủ freeship"
+        },
+        {
+          "input": "300000",
+          "expected": "0",
+          "description": "Biên: đúng 300000 -> freeship"
+        },
+        {
+          "input": "500000",
+          "expected": "0",
+          "description": "Vượt ngưỡng"
+        }
+      ],
+      "hints": [
+        "return 0 if tien_hang >= nguong else phi.",
+        "return 0 if tien_hang >= nguong else phi",
+        "Ứng dụng thực tế của tham số mặc định."
+      ],
+      "solutionCode": "def phi_ship(tien_hang, nguong=300000, phi=25000):\n    return 0 if tien_hang >= nguong else phi\n\nt = int(input())\nprint(phi_ship(t))",
+      "solutionExplanation": "Hàm với 2 tham số mặc định rõ ràng."
+    },
+    {
+      "id": "tt-62-1",
+      "level": "nang-cao",
+      "title": "Thử thách: Hàm cộng dồn điểm thưởng không dùng global",
+      "prompt": "Nhập điểm đầu d (dòng 1) và danh sách các điểm cộng/trừ trên dòng 2. Viết hàm tinh_tong(d, ds, san=0) cộng từng phần tử vào d, nhưng mỗi bước không cho phép điểm tụt dưới san (mặc định 0). In điểm cuối.",
+      "starterCode": "def tinh_tong(d, ds, san=0):\n    pass\n\nd = int(input())\nds = list(map(int, input().split()))\nprint(tinh_tong(d, ds))\n",
+      "sampleInput": "10\n-15 8 -3",
+      "tests": [
+        {
+          "input": "10\n-15 8 -3",
+          "expected": "5",
+          "description": "10-15->0, +8->8, -3->5"
+        },
+        {
+          "input": "0\n-5 -2",
+          "expected": "0",
+          "description": "Biên: luôn chặn sàn 0"
+        },
+        {
+          "input": "5\n10 5",
+          "expected": "20",
+          "description": "Tăng liên tục"
+        }
+      ],
+      "hints": [
+        "Trong hàm duyệt x in ds: d = max(san, d + x), cuối cùng return d.",
+        "for x in ds:\n    d = max(san, d + x)\nreturn d",
+        "Cập nhật biến cục bộ d rồi return."
+      ],
+      "solutionCode": "def tinh_tong(d, ds, san=0):\n    for x in ds:\n        d = max(san, d + x)\n    return d\n\nd = int(input())\nds = list(map(int, input().split()))\nprint(tinh_tong(d, ds))",
+      "solutionExplanation": "Không đụng global, hàm thuần túy dễ kiểm thử."
+    }
+  ],
+  "summary": {
+    "keyCards": [
+      {
+        "title": "Biến cục bộ",
+        "content": "Chỉ tồn tại bên trong hàm tạo ra nó."
+      },
+      {
+        "title": "Hạn chế global",
+        "content": "Truyền qua tham số và trả về bằng return sẽ sạch hơn."
+      },
+      {
+        "title": "Tham số mặc định",
+        "content": "def f(a, b=1): đặt sau các tham số bắt buộc."
+      }
+    ],
+    "selfCheck": [
+      {
+        "question": "Biến khai báo bên trong hàm gọi là gì?",
+        "options": [
+          "Biến toàn cục",
+          "Biến cục bộ",
+          "Hằng số",
+          "Thư viện"
+        ],
+        "answerIndex": 1,
+        "explanation": "Biến tạo trong hàm là biến cục bộ (local)."
+      },
+      {
+        "question": "Vì sao không nên lạm dụng biến global?",
+        "options": [
+          "Khó theo dõi ai đang sửa giá trị biến và dễ phát sinh lỗi ngầm",
+          "Python không hỗ trợ global",
+          "Làm code ngắn hơn",
+          "Không có lý do"
+        ],
+        "answerIndex": 0,
+        "explanation": "Biến global bị sửa ở nhiều nơi gây khó gỡ lỗi."
+      },
+      {
+        "question": "Với def f(x, y=2): return x * y, lời gọi f(4) trả về?",
+        "options": [
+          "4",
+          "6",
+          "8",
+          "Lỗi"
+        ],
+        "answerIndex": 2,
+        "explanation": "y mặc định là 2 → 4 * 2 = 8."
+      },
+      {
+        "question": "Lời gọi f(4, 5) với hàm trên trả về?",
+        "options": [
+          "8",
+          "20",
+          "9",
+          "Lỗi"
+        ],
+        "answerIndex": 1,
+        "explanation": "Đối số 5 thay thế mặc định 2 → 4 * 5 = 20."
+      },
+      {
+        "question": "Hàm có thể ĐỌC giá trị biến toàn cục không?",
+        "options": [
+          "Có, nhưng muốn gán mới cùng tên thì Python tạo biến cục bộ mới",
+          "Không bao giờ",
+          "Chỉ đọc được chuỗi",
+          "Báo lỗi ngay"
+        ],
+        "answerIndex": 0,
+        "explanation": "Đọc global được, nhưng gán x = ... trong hàm sẽ tạo biến local x."
+      }
+    ]
+  }
+}

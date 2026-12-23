@@ -1,0 +1,468 @@
+{
+  "id": "6.1",
+  "chapterId": "chuong-06",
+  "chapterTitle": "Chương 6. Hàm và thư viện",
+  "order": 20,
+  "kind": "lesson",
+  "title": "Bài 6.1. Định nghĩa và gọi hàm",
+  "subtitle": "Từ khóa def, tham số, đối số và sự khác nhau giữa return và print",
+  "estimatedMinutes": 25,
+  "warmup": {
+    "story": "So sánh hai hàm tính gấp đôi một số sau:",
+    "code": "def f(x):\n    print(x * 2)\n\nkq = f(5)\nprint('kq =', kq)",
+    "question": "Dòng cuối cùng sẽ in ra 'kq = ...' bằng gì?",
+    "options": [
+      "kq = 10",
+      "kq = None",
+      "kq = 5",
+      "Báo lỗi"
+    ],
+    "answerIndex": 1,
+    "explanation": "Hàm f chỉ gọi print() chứ KHÔNG có lệnh return! Hàm không có return luôn trả về None. Muốn dùng kết quả để tính tiếp phải dùng return x * 2!"
+  },
+  "theory": [
+    {
+      "heading": "Hàm (Function) — Cỗ máy tái sử dụng",
+      "paragraphs": [
+        "Hàm giúp đóng gói một công việc lặp lại nhiều lần thành một khối có tên gọi (định nghĩa bằng def). Nhờ hàm, chương trình gọn gàng, dễ đọc và dễ sửa lỗi.",
+        "Biến khai báo ở dòng def là tham số (parameter); giá trị thật truyền vào khi gọi hàm là đối số (argument). Lệnh return trả kết quả ra ngoài và kết thúc hàm ngay lập tức."
+      ],
+      "syntax": {
+        "title": "Định nghĩa và gọi hàm có return",
+        "code": "def dien_tich_tron(r):\n    return 3.14 * r * r\n\ns = dien_tich_tron(5)   # r là tham số, 5 là đối số\nprint(s)                # 78.5",
+        "caption": "return giao sản phẩm cho nơi gọi dùng tiếp; print chỉ hiển thị lên màn hình!"
+      },
+      "remember": [
+        "Định nghĩa hàm bằng def ten_ham(tham_so): (nhớ dấu : và thụt lề 4 dấu cách).",
+        "return trả giá trị về nơi gọi và thoát hàm ngay.",
+        "print chỉ in ra màn hình, không trả giá trị (hàm thiếu return trả về None)."
+      ],
+      "understand": [
+        "Ta có thể viết 1 hàm con la_nguyen_to(x) rồi gọi lại hàng trăm lần trong vòng lặp — đó là tư duy chia nhỏ bài toán!"
+      ],
+      "commonMistakes": [
+        {
+          "wrong": "Dùng print trong hàm khi cần lấy giá trị cộng trừ tiếp",
+          "right": "Dùng return trong hàm rồi print ở ngoài",
+          "reason": "Giá trị trả về từ hàm không return là None nên cộng số sẽ lỗi TypeError."
+        }
+      ],
+      "glossary": [
+        {
+          "term": "Function",
+          "vietnamese": "Hàm",
+          "note": "Khối lệnh đặt tên có thể gọi lại nhiều lần."
+        },
+        {
+          "term": "Parameter / Argument",
+          "vietnamese": "Tham số / Đối số",
+          "note": "Tên nhận đầu vào khi định nghĩa / Giá trị truyền khi gọi."
+        },
+        {
+          "term": "return",
+          "vietnamese": "Trả về",
+          "note": "Đưa kết quả hàm ra ngoài."
+        }
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "id": "ex-61-1",
+      "title": "Hàm tính diện tích hình tròn",
+      "description": "Gọi cùng một hàm cho nhiều bán kính khác nhau.",
+      "code": "def dien_tich(r):\n    return 3.14 * r * r\n\nprint(dien_tich(2))\nprint(dien_tich(5))",
+      "lineExplanations": [
+        {
+          "line": 1,
+          "text": "Định nghĩa hàm nhận tham số r."
+        },
+        {
+          "line": 2,
+          "text": "Trả về diện tích 3.14 * r * r."
+        },
+        {
+          "line": 4,
+          "text": "Gọi hàm với r = 2 → 12.56."
+        }
+      ]
+    },
+    {
+      "id": "ex-61-2",
+      "title": "Hàm kiểm tra số nguyên tố",
+      "description": "Hàm trả về True hoặc False để tái sử dụng dễ dàng.",
+      "code": "def la_nt(n):\n    if n < 2:\n        return False\n    for i in range(2, int(n ** 0.5) + 1):\n        if n % i == 0:\n            return False\n    return True\n\nprint(la_nt(13), la_nt(15))",
+      "lineExplanations": [
+        {
+          "line": 3,
+          "text": "Gặp return False là dừng hàm ngay!"
+        },
+        {
+          "line": 4,
+          "text": "Chỉ cần kiểm tra đến căn bậc hai của n."
+        }
+      ]
+    }
+  ],
+  "scene": {
+    "type": "cabinetMachine",
+    "variant": "function",
+    "title": "Cỗ máy hàm nhận nguyên liệu và trả sản phẩm",
+    "description": "Đưa bán kính r vào phễu, cỗ máy tính 3.14 * r * r và trả kết quả qua lệnh return.",
+    "syncedCode": "def dien_tich(r):\n    kq = 3.14 * r * r\n    return kq\ns = dien_tich(5)",
+    "customInput": {
+      "label": "Thử nhập bán kính r khác (1–20):",
+      "placeholder": "5",
+      "defaultValue": "5",
+      "hint": "Ví dụ: 3 hoặc 10."
+    },
+    "params": {
+      "r": 5
+    }
+  },
+  "applyExercises": [
+    {
+      "id": "ad-61-1",
+      "type": "predict",
+      "prompt": "Đoạn code dưới đây in ra số nào?",
+      "code": "def cong(a, b):\n    return a + b\nprint(cong(3, 4) * 2)",
+      "acceptedAnswers": [
+        "14"
+      ],
+      "placeholder": "Nhập kết quả...",
+      "hints": [
+        "cong(3, 4) trả về 7, sau đó nhân 2."
+      ],
+      "explanation": "7 * 2 = 14."
+    },
+    {
+      "id": "ad-61-2",
+      "type": "mcq",
+      "prompt": "Từ khóa nào dùng để định nghĩa hàm trong Python?",
+      "options": [
+        "func",
+        "function",
+        "def",
+        "define"
+      ],
+      "answerIndex": 2,
+      "hints": [
+        "Gồm 3 chữ cái viết tắt của define."
+      ],
+      "explanation": "Python dùng def để định nghĩa hàm."
+    },
+    {
+      "id": "ad-61-3",
+      "type": "mcq",
+      "prompt": "Khi gặp lệnh return bên trong hàm, điều gì xảy ra?",
+      "options": [
+        "Hàm chạy tiếp các dòng dưới return",
+        "Hàm trả kết quả và dừng ngay lập tức",
+        "Chương trình bị lỗi",
+        "Hàm lặp lại từ đầu"
+      ],
+      "answerIndex": 1,
+      "hints": [
+        "return là lối ra của hàm."
+      ],
+      "explanation": "Các dòng sau return trong cùng nhánh sẽ không chạy nữa."
+    },
+    {
+      "id": "ad-61-4",
+      "type": "predict",
+      "prompt": "Kết quả của đoạn code sau là gì?",
+      "code": "def f(x):\n    return x + 1\nprint(f(f(3)))",
+      "acceptedAnswers": [
+        "5"
+      ],
+      "placeholder": "Nhập số...",
+      "hints": [
+        "f(3) = 4, sau đó f(4) = 5."
+      ],
+      "explanation": "Gọi lồng hàm: f(f(3)) = f(4) = 5."
+    },
+    {
+      "id": "ad-61-5",
+      "type": "mcq",
+      "prompt": "Dòng lệnh viết SAU lệnh return trong cùng nhánh có chạy không?",
+      "options": [
+        "Có",
+        "Không bao giờ chạy",
+        "Chỉ chạy 1 lần",
+        "Báo lỗi"
+      ],
+      "answerIndex": 1,
+      "hints": [
+        "return thoát hàm ngay lập tức."
+      ],
+      "explanation": "Các lệnh sau return trong cùng khối không bao giờ được thực thi."
+    }
+  ],
+  "codingExercises": [
+    {
+      "id": "lt-61-1",
+      "level": "luyen-tap",
+      "title": "Viết hàm kiểm tra số chẵn",
+      "prompt": "Viết hàm la_chan(n) trả về True nếu n chẵn, False nếu n lẻ. Sau đó nhập 1 dòng các số nguyên và dùng hàm vừa viết để đếm có bao nhiêu số chẵn.",
+      "starterCode": "def la_chan(n):\n    # Trả về True/False\n    pass\n\na = list(map(int, input().split()))\n",
+      "sampleInput": "1 2 3 4 6",
+      "tests": [
+        {
+          "input": "1 2 3 4 6",
+          "expected": "3",
+          "description": "3 số chẵn"
+        },
+        {
+          "input": "1 3 5",
+          "expected": "0",
+          "description": "Biên: không có số chẵn"
+        },
+        {
+          "input": "0 -2 4",
+          "expected": "3",
+          "description": "Số 0 và số âm chẵn"
+        }
+      ],
+      "hints": [
+        "def la_chan(n): return n % 2 == 0.",
+        "dem = 0\nfor x in a:\n    if la_chan(x): dem += 1\nprint(dem)",
+        "Tách logic kiểm tra vào hàm giúp code chính rất dễ đọc."
+      ],
+      "solutionCode": "def la_chan(n):\n    return n % 2 == 0\n\na = list(map(int, input().split()))\ndem = 0\nfor x in a:\n    if la_chan(x):\n        dem += 1\nprint(dem)",
+      "solutionExplanation": "Hàm la_chan trả về bool để dùng trực tiếp trong lệnh if."
+    },
+    {
+      "id": "lt-61-2",
+      "level": "luyen-tap",
+      "title": "Hàm tính tổng các chữ số",
+      "prompt": "Viết hàm tong_chu_so(n) trả về tổng các chữ số của số nguyên không âm n. Nhập 2 số a và b (2 dòng), in ra tổng chữ số của a cộng với tổng chữ số của b.",
+      "starterCode": "def tong_chu_so(n):\n    pass\n\na = int(input())\nb = int(input())\nprint(tong_chu_so(a) + tong_chu_so(b))\n",
+      "sampleInput": "123\n45",
+      "tests": [
+        {
+          "input": "123\n45",
+          "expected": "15",
+          "description": "(1+2+3) + (4+5) = 15"
+        },
+        {
+          "input": "0\n0",
+          "expected": "0",
+          "description": "Biên: 0 và 0"
+        },
+        {
+          "input": "99\n10",
+          "expected": "19",
+          "description": "18 + 1 = 19"
+        }
+      ],
+      "hints": [
+        "Trong hàm dùng vòng while n > 0: s += n % 10; n //= 10 rồi return s.",
+        "def tong_chu_so(n):\n    s = 0\n    while n > 0:\n        s += n % 10\n        n //= 10\n    return s",
+        "Nhờ hàm, ta gọi lại logic cho cả a và b mà không phải chép code 2 lần!"
+      ],
+      "solutionCode": "def tong_chu_so(n):\n    s = 0\n    while n > 0:\n        s += n % 10\n        n //= 10\n    return s\n\na = int(input())\nb = int(input())\nprint(tong_chu_so(a) + tong_chu_so(b))",
+      "solutionExplanation": "Đóng gói thuật toán tách chữ số vào hàm giúp tái sử dụng ngay."
+    },
+    {
+      "id": "nc-61-1",
+      "level": "nang-cao",
+      "title": "In tất cả số nguyên tố đến n bằng hàm",
+      "prompt": "Viết hàm la_nguyen_to(k). Nhập số nguyên n (n >= 1), dùng hàm đó để in tất cả các số nguyên tố <= n trên 1 dòng cách nhau bởi dấu cách (nếu không có, in KHONG).",
+      "starterCode": "def la_nguyen_to(k):\n    pass\n\nn = int(input())\n",
+      "sampleInput": "15",
+      "tests": [
+        {
+          "input": "15",
+          "expected": "2 3 5 7 11 13",
+          "description": "Các số nguyên tố <= 15"
+        },
+        {
+          "input": "1",
+          "expected": "KHONG",
+          "description": "Biên: n = 1 không có số nguyên tố"
+        },
+        {
+          "input": "2",
+          "expected": "2",
+          "description": "Biên: n = 2"
+        }
+      ],
+      "hints": [
+        "Trong la_nguyen_to(k): nếu k < 2 return False; duyệt i từ 2 đến int(k**0.5) kiểm tra k % i == 0.",
+        "kq = [i for i in range(2, n + 1) if la_nguyen_to(i)]\nprint(*kq) if kq else print(\"KHONG\")",
+        "Kiểm tra đến căn bậc hai của k giúp chạy rất nhanh."
+      ],
+      "solutionCode": "def la_nguyen_to(k):\n    if k < 2:\n        return False\n    for i in range(2, int(k ** 0.5) + 1):\n        if k % i == 0:\n            return False\n    return True\n\nn = int(input())\nkq = [i for i in range(2, n + 1) if la_nguyen_to(i)]\nif kq:\n    print(*kq)\nelse:\n    print(\"KHONG\")",
+      "solutionExplanation": "Tách riêng hàm kiểm tra số nguyên tố giúp vòng lặp chính siêu rõ ràng."
+    },
+    {
+      "id": "sl-61-1",
+      "level": "sua-loi",
+      "title": "Sửa lỗi hàm dùng print thay cho return",
+      "prompt": "Code dưới báo TypeError vì hàm binh_phuong chỉ print mà quên return! Hãy sửa lại để tính và in a² + b².",
+      "starterCode": "def binh_phuong(x):\n    print(x * x)\n\na = int(input())\nb = int(input())\nprint(binh_phuong(a) + binh_phuong(b))\n",
+      "sampleInput": "3\n4",
+      "tests": [
+        {
+          "input": "3\n4",
+          "expected": "25",
+          "description": "9 + 16 = 25"
+        },
+        {
+          "input": "0\n5",
+          "expected": "25",
+          "description": "Biên: 0"
+        },
+        {
+          "input": "-2\n3",
+          "expected": "13",
+          "description": "4 + 9 = 13"
+        }
+      ],
+      "hints": [
+        "Đổi print(x * x) thành return x * x.",
+        "def binh_phuong(x):\n    return x * x",
+        "Chỉ hàm có return mới đem kết quả đi cộng tiếp được!"
+      ],
+      "solutionCode": "def binh_phuong(x):\n    return x * x\n\na = int(input())\nb = int(input())\nprint(binh_phuong(a) + binh_phuong(b))",
+      "solutionExplanation": "Thay print bằng return."
+    },
+    {
+      "id": "ht-61-1",
+      "level": "hoan-thien",
+      "title": "Hoàn thiện hàm trả về nhiều giá trị (min và max)",
+      "prompt": "Hoàn thiện hàm min_max(ds) trả về cặp (nho_nhat, lon_nhat). Nhập 1 dòng số nguyên và in min và max trên 1 dòng.",
+      "starterCode": "def min_max(ds):\n    # TODO: return min(ds), max(ds)\n    pass\n\na = list(map(int, input().split()))\nlo, hi = min_max(a)\nprint(lo, hi)\n",
+      "sampleInput": "4 9 2 7",
+      "tests": [
+        {
+          "input": "4 9 2 7",
+          "expected": "2 9",
+          "description": "min=2, max=9"
+        },
+        {
+          "input": "5",
+          "expected": "5 5",
+          "description": "Biên: 1 số"
+        },
+        {
+          "input": "-8 -1 -4",
+          "expected": "-8 -1",
+          "description": "Toàn số âm"
+        }
+      ],
+      "hints": [
+        "Viết return min(ds), max(ds).",
+        "return min(ds), max(ds)",
+        "Python cho phép 1 hàm trả về nhiều giá trị cùng lúc!"
+      ],
+      "solutionCode": "def min_max(ds):\n    return min(ds), max(ds)\n\na = list(map(int, input().split()))\nlo, hi = min_max(a)\nprint(lo, hi)",
+      "solutionExplanation": "Giải nén cặp giá trị trả về từ hàm."
+    },
+    {
+      "id": "tt-61-1",
+      "level": "nang-cao",
+      "title": "Thử thách: Đếm số đối xứng trong đoạn [a, b] bằng hàm",
+      "prompt": "Viết hàm la_doi_xung(n) trả về True nếu n đối xứng. Nhập a, b (2 dòng, 1 <= a <= b). Đếm và in số lượng số đối xứng trong đoạn [a, b].",
+      "starterCode": "def la_doi_xung(n):\n    s = str(n)\n    return s == s[::-1]\n\na = int(input())\nb = int(input())\n",
+      "sampleInput": "10\n30",
+      "tests": [
+        {
+          "input": "10\n30",
+          "expected": "2",
+          "description": "11 và 22 -> 2"
+        },
+        {
+          "input": "1\n9",
+          "expected": "9",
+          "description": "Biên: mọi số 1 chữ số đều đối xứng"
+        },
+        {
+          "input": "100\n120",
+          "expected": "2",
+          "description": "101 và 111"
+        }
+      ],
+      "hints": [
+        "Duyệt i từ a đến b, gọi la_doi_xung(i) để đếm.",
+        "dem = 0\nfor i in range(a, b + 1):\n    if la_doi_xung(i):\n        dem += 1\nprint(dem)",
+        "Tái sử dụng hàm kiểm tra trong vòng lặp."
+      ],
+      "solutionCode": "def la_doi_xung(n):\n    s = str(n)\n    return s == s[::-1]\n\na = int(input())\nb = int(input())\ndem = 0\nfor i in range(a, b + 1):\n    if la_doi_xung(i):\n        dem += 1\nprint(dem)",
+      "solutionExplanation": "Kết hợp hàm kiểm tra và vòng lặp đếm."
+    }
+  ],
+  "summary": {
+    "keyCards": [
+      {
+        "title": "Định nghĩa",
+        "content": "def ten(tham_so): ... return ket_qua."
+      },
+      {
+        "title": "return vs print",
+        "content": "return trả giá trị dùng tiếp; print chỉ hiển thị."
+      },
+      {
+        "title": "Lợi ích",
+        "content": "Chia nhỏ bài toán, tái sử dụng, dễ sửa lỗi."
+      }
+    ],
+    "selfCheck": [
+      {
+        "question": "Hàm không có lệnh return sẽ trả về gì?",
+        "options": [
+          "0",
+          "\"\"",
+          "None",
+          "False"
+        ],
+        "answerIndex": 2,
+        "explanation": "Mặc định Python trả về None."
+      },
+      {
+        "question": "Trong def f(x): ... và lời gọi f(7), số 7 gọi là gì?",
+        "options": [
+          "Tham số",
+          "Đối số",
+          "Từ khóa",
+          "Vòng lặp"
+        ],
+        "answerIndex": 1,
+        "explanation": "7 là đối số (argument), x là tham số (parameter)."
+      },
+      {
+        "question": "Một hàm có thể trả về nhiều giá trị không (ví dụ return a, b)?",
+        "options": [
+          "Có, dưới dạng tuple",
+          "Không",
+          "Chỉ tối đa 1 số",
+          "Báo lỗi"
+        ],
+        "answerIndex": 0,
+        "explanation": "Python cho phép return a, b và giải nén x, y = f()."
+      },
+      {
+        "question": "Có thể gọi một hàm bên trong một hàm khác không?",
+        "options": [
+          "Có",
+          "Không",
+          "Chỉ gọi 1 lần",
+          "Báo lỗi"
+        ],
+        "answerIndex": 0,
+        "explanation": "Các hàm gọi lẫn nhau hoàn toàn bình thường."
+      },
+      {
+        "question": "Tên hàm tuân theo quy tắc giống cái gì?",
+        "options": [
+          "Giống quy tắc đặt tên biến",
+          "Phải bắt đầu bằng số",
+          "Phải viết hoa hết",
+          "Không có quy tắc"
+        ],
+        "answerIndex": 0,
+        "explanation": "Tên hàm tuân theo đúng quy tắc đặt tên biến."
+      }
+    ]
+  }
+}

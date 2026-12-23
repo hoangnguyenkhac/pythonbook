@@ -1,0 +1,471 @@
+{
+  "id": "3.4",
+  "chapterId": "chuong-03",
+  "chapterTitle": "Chương 3. Vòng lặp",
+  "order": 13,
+  "kind": "lesson",
+  "title": "Bài 3.4. break, continue và vòng lặp lồng",
+  "subtitle": "Thoát sớm bằng break, bỏ lượt bằng continue và hai vòng for lồng nhau",
+  "estimatedMinutes": 25,
+  "warmup": {
+    "story": "Quan sát đoạn code có lệnh break và continue sau:",
+    "code": "for i in range(1, 6):\n    if i == 3:\n        break\n    print(i)",
+    "question": "Đoạn code trên in ra những số nào?",
+    "options": [
+      "1, 2, 3, 4, 5",
+      "1, 2",
+      "1, 2, 4, 5",
+      "Chỉ số 3"
+    ],
+    "answerIndex": 1,
+    "explanation": "Khi i == 3, lệnh break thoát NGAY ra khỏi vòng lặp nên chỉ in 1 và 2! (Nếu thay break bằng continue thì sẽ bỏ qua 3 và in 1, 2, 4, 5)."
+  },
+  "theory": [
+    {
+      "heading": "break, continue và vòng lặp lồng nhau",
+      "paragraphs": [
+        "break dừng hẳn vòng lặp gần nhất chứa nó và nhảy ra ngoài. continue chỉ bỏ qua phần còn lại của lượt hiện tại để sang ngay lượt tiếp theo.",
+        "Vòng lặp lồng nhau (nested loop) giống chiếc đồng hồ: mỗi khi vòng ngoài (kim giờ) nhích 1 bước, vòng trong (kim phút) sẽ chạy HẾT toàn bộ số lượt của nó!"
+      ],
+      "syntax": {
+        "title": "Vẽ hình chữ nhật dấu * bằng 2 vòng lặp lồng",
+        "code": "for hang in range(3):          # Vòng ngoài: 3 hàng\n    for cot in range(4):       # Vòng trong: 4 cột\n        print(\"*\", end=\" \")\n    print()                    # Xuống dòng sau mỗi hàng",
+        "caption": "Tổng số dấu * được in là 3 × 4 = 12."
+      },
+      "remember": [
+        "break thoát ngay khỏi vòng lặp gần nhất.",
+        "continue nhảy ngay sang lượt lặp kế tiếp.",
+        "Vòng trong chạy hết toàn bộ cho mỗi 1 lượt của vòng ngoài."
+      ],
+      "understand": [
+        "Nếu có 2 vòng for lồng nhau, break trong vòng trong CHỈ thoát vòng trong, vòng ngoài vẫn chạy tiếp."
+      ],
+      "commonMistakes": [
+        {
+          "wrong": "Quên print() xuống dòng sau vòng for trong",
+          "right": "Đặt print() thẳng hàng với vòng for trong",
+          "reason": "Quên print() sẽ làm tất cả dấu * nằm trên 1 dòng dài!"
+        }
+      ],
+      "glossary": [
+        {
+          "term": "break",
+          "vietnamese": "Thoát vòng lặp",
+          "note": "Dừng ngay vòng lặp gần nhất."
+        },
+        {
+          "term": "continue",
+          "vietnamese": "Tiếp tục lượt sau",
+          "note": "Bỏ qua phần dưới của lượt hiện tại."
+        },
+        {
+          "term": "Nested loop",
+          "vietnamese": "Vòng lặp lồng nhau",
+          "note": "Vòng lặp nằm bên trong một vòng lặp khác."
+        }
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "id": "ex-34-1",
+      "title": "So sánh break và continue",
+      "description": "Dùng continue để bỏ qua số 3 nhưng vẫn in 4 và 5.",
+      "code": "for i in range(1, 6):\n    if i == 3:\n        continue\n    print(i)",
+      "lineExplanations": [
+        {
+          "line": 2,
+          "text": "Khi i == 3..."
+        },
+        {
+          "line": 3,
+          "text": "...bỏ qua lệnh print(i) và sang ngay i = 4."
+        },
+        {
+          "line": 4,
+          "text": "In ra: 1, 2, 4, 5."
+        }
+      ]
+    },
+    {
+      "id": "ex-34-2",
+      "title": "Vẽ tam giác sao vuông góc",
+      "description": "Hàng thứ i in đúng i dấu *.",
+      "code": "n = 4\nfor i in range(1, n + 1):\n    for j in range(i):\n        print(\"*\", end=\"\")\n    print()",
+      "lineExplanations": [
+        {
+          "line": 2,
+          "text": "Vòng ngoài chọn số hàng i từ 1 đến 4."
+        },
+        {
+          "line": 3,
+          "text": "Vòng trong in đúng i dấu * trên hàng đó."
+        },
+        {
+          "line": 5,
+          "text": "Xuống dòng chuẩn bị cho hàng tiếp theo."
+        }
+      ]
+    }
+  ],
+  "scene": {
+    "type": "numberLine",
+    "variant": "clock",
+    "title": "Đồng hồ kim giờ & kim phút (vòng lặp lồng)",
+    "description": "Mỗi bước của vòng ngoài (kim giờ), vòng trong (kim phút) quét đủ một hàng sao!",
+    "syncedCode": "for r in range(3):\n    for c in range(4):\n        print(\"*\", end=\" \")\n    print()",
+    "customInput": {
+      "label": "Thử nhập: số_hàng số_cột (2–4 hàng, 2–5 cột):",
+      "placeholder": "3 4",
+      "defaultValue": "3 4",
+      "hint": "Ví dụ: 2 5 để thấy 2 hàng × 5 cột = 10 dấu sao."
+    },
+    "params": {
+      "rows": 3,
+      "cols": 4
+    }
+  },
+  "applyExercises": [
+    {
+      "id": "ad-34-1",
+      "type": "predict",
+      "prompt": "Lệnh print(\"*\") trong đoạn code sau được chạy tổng cộng BAO NHIÊU lần?",
+      "code": "for i in range(3):\n    for j in range(5):\n        print(\"*\")",
+      "acceptedAnswers": [
+        "15"
+      ],
+      "placeholder": "Nhập số lần...",
+      "hints": [
+        "Mỗi lượt của 3 lượt vòng ngoài, vòng trong chạy 5 lần."
+      ],
+      "explanation": "3 × 5 = 15 lần."
+    },
+    {
+      "id": "ad-34-2",
+      "type": "mcq",
+      "prompt": "Lệnh nào chỉ bỏ qua lượt hiện tại rồi chạy tiếp lượt sau?",
+      "options": [
+        "break",
+        "continue",
+        "stop",
+        "exit"
+      ],
+      "answerIndex": 1,
+      "hints": [
+        "Tiếng Anh có nghĩa là 'tiếp tục'."
+      ],
+      "explanation": "continue bỏ qua phần còn lại của lượt hiện tại và tiếp tục vòng lặp."
+    },
+    {
+      "id": "ad-34-3",
+      "type": "predict",
+      "prompt": "Đoạn code dưới đây in ra mấy số?",
+      "code": "for i in range(1, 10):\n    if i == 5:\n        break\n    print(i)",
+      "acceptedAnswers": [
+        "4"
+      ],
+      "placeholder": "Nhập số lượng...",
+      "hints": [
+        "i = 1, 2, 3, 4 được in; gặp 5 thì break."
+      ],
+      "explanation": "In 4 số: 1, 2, 3, 4."
+    },
+    {
+      "id": "ad-34-4",
+      "type": "predict",
+      "prompt": "Đoạn code dưới đây in ra tổng bằng mấy?",
+      "code": "s = 0\nfor i in range(1, 6):\n    if i % 2 == 0:\n        continue\n    s += i\nprint(s)",
+      "acceptedAnswers": [
+        "9"
+      ],
+      "placeholder": "Nhập tổng...",
+      "hints": [
+        "Bỏ qua số chẵn 2, 4 -> cộng 1 + 3 + 5."
+      ],
+      "explanation": "1 + 3 + 5 = 9."
+    },
+    {
+      "id": "ad-34-5",
+      "type": "mcq",
+      "prompt": "Để in ma trận 5 hàng × 3 cột dấu #, vòng for ngoài lặp mấy lần?",
+      "options": [
+        "3",
+        "5",
+        "8",
+        "15"
+      ],
+      "answerIndex": 1,
+      "hints": [
+        "Vòng ngoài quản lý số hàng."
+      ],
+      "explanation": "5 hàng nên vòng ngoài lặp 5 lần."
+    }
+  ],
+  "codingExercises": [
+    {
+      "id": "lt-34-1",
+      "level": "luyen-tap",
+      "title": "Vẽ tam giác sao vuông góc",
+      "prompt": "Nhập số nguyên dương n. In tam giác dấu * gồm n dòng, dòng thứ i có đúng i dấu * (không có khoảng trắng giữa các dấu *).",
+      "starterCode": "n = int(input())\n# Dùng vòng lặp lồng nhau\n",
+      "sampleInput": "4",
+      "tests": [
+        {
+          "input": "3",
+          "expected": "*\n**\n***",
+          "description": "n = 3"
+        },
+        {
+          "input": "1",
+          "expected": "*",
+          "description": "Biên: n = 1"
+        },
+        {
+          "input": "4",
+          "expected": "*\n**\n***\n****",
+          "description": "n = 4"
+        }
+      ],
+      "hints": [
+        "Hàng i chạy từ 1 đến n, mỗi hàng lặp j trong range(i) để in dấu *.",
+        "for i in range(1, n + 1):\n    for j in range(i):\n        print(\"*\", end=\"\")\n    print()",
+        "Hoặc trong Python cũng có thể viết ngắn print(\"*\" * i)."
+      ],
+      "solutionCode": "n = int(input())\nfor i in range(1, n + 1):\n    for j in range(i):\n        print(\"*\", end=\"\")\n    print()",
+      "solutionExplanation": "Vòng ngoài quyết định dòng, vòng trong in đúng i dấu sao."
+    },
+    {
+      "id": "lt-34-2",
+      "level": "luyen-tap",
+      "title": "Tìm số đầu tiên chia hết cho 7",
+      "prompt": "Nhập hai số nguyên a và b (a <= b, mỗi số 1 dòng). Tìm và in số nhỏ nhất trong đoạn [a, b] chia hết cho 7 rồi dừng ngay bằng break. Nếu không có, in -1.",
+      "starterCode": "a = int(input())\nb = int(input())\nkq = -1\n# Duyệt từ a đến b, gặp số chia hết cho 7 thì lưu vào kq và break\n\nprint(kq)\n",
+      "sampleInput": "10\n20",
+      "tests": [
+        {
+          "input": "10\n20",
+          "expected": "14",
+          "description": "Trong [10, 20] số đầu là 14"
+        },
+        {
+          "input": "1\n6",
+          "expected": "-1",
+          "description": "Biên: không có số nào → -1"
+        },
+        {
+          "input": "14\n14",
+          "expected": "14",
+          "description": "Biên: a == b chia hết cho 7"
+        }
+      ],
+      "hints": [
+        "Khởi tạo kq = -1, duyệt i từ a đến b, nếu i % 7 == 0 thì kq = i và break.",
+        "for i in range(a, b + 1):\n    if i % 7 == 0:\n        kq = i\n        break",
+        "break giúp dừng ngay tại số nhỏ nhất tìm thấy."
+      ],
+      "solutionCode": "a = int(input())\nb = int(input())\nkq = -1\nfor i in range(a, b + 1):\n    if i % 7 == 0:\n        kq = i\n        break\nprint(kq)",
+      "solutionExplanation": "Nếu không có số nào chia hết cho 7, kq vẫn giữ nguyên -1."
+    },
+    {
+      "id": "nc-34-1",
+      "level": "nang-cao",
+      "title": "Bài toán cổ: Trăm tiền mua trăm con",
+      "prompt": "Nhập tổng số tiền T (mặc định bài toán cổ là 100 đồng) và tổng số con N (100 con). Gà giá 5 đồng/con, vịt giá 3 đồng/con, ngỗng con giá 1 đồng được 3 con (tức số ngỗng chia hết cho 3). Liệt kê tất cả bộ (ga, vit, ngong) với mỗi loại ít nhất 1 con, theo thứ tự tăng dần số gà. Mỗi dòng in: ga vit ngong.",
+      "starterCode": "T = int(input())\nN = int(input())\n# Dùng 2 vòng lặp lồng cho ga và vit, suy ra ngong = N - ga - vit\n",
+      "sampleInput": "100\n100",
+      "tests": [
+        {
+          "input": "100\n100",
+          "expected": "4 18 78\n8 11 81\n12 4 84",
+          "description": "Bài toán cổ 100 đồng 100 con"
+        },
+        {
+          "input": "50\n50",
+          "expected": "2 9 39\n6 2 42",
+          "description": "50 đồng 50 con"
+        },
+        {
+          "input": "75\n75",
+          "expected": "1 17 57\n5 10 60\n9 3 63",
+          "description": "75 đồng mua 75 con"
+        }
+      ],
+      "hints": [
+        "Không cần 3 vòng lặp! Chỉ cần lặp ga và vit, rồi tính ngay ngong = N - ga - vit.",
+        "for ga in range(1, T // 5 + 1):\n    for vit in range(1, T // 3 + 1):\n        ngong = N - ga - vit\n        if ngong >= 1 and ngong % 3 == 0 and ga * 5 + vit * 3 + ngong // 3 == T:\n            print(ga, vit, ngong)",
+        "Kiểm tra ngong >= 1, ngong % 3 == 0 và tổng tiền bằng T."
+      ],
+      "solutionCode": "T = int(input())\nN = int(input())\nfor ga in range(1, T // 5 + 1):\n    for vit in range(1, T // 3 + 1):\n        ngong = N - ga - vit\n        if ngong >= 1 and ngong % 3 == 0 and ga * 5 + vit * 3 + ngong // 3 == T:\n            print(ga, vit, ngong)",
+      "solutionExplanation": "Giảm từ 3 vòng lặp xuống 2 vòng lặp giúp chương trình chạy nhanh hơn hàng chục lần."
+    },
+    {
+      "id": "sl-34-1",
+      "level": "sua-loi",
+      "title": "Sửa lỗi thiếu lệnh xuống dòng khi vẽ hình chữ nhật sao",
+      "prompt": "Code dưới in tất cả dấu * dính thành 1 dòng! Hãy sửa để nhập r (hàng) và c (cột) trên 2 dòng và in hình chữ nhật r hàng × c cột dấu * (liền nhau, không dấu cách).",
+      "starterCode": "r = int(input())\nc = int(input())\nfor i in range(r):\n    for j in range(c):\n        print(\"*\", end=\"\")\n",
+      "sampleInput": "2\n4",
+      "tests": [
+        {
+          "input": "2\n4",
+          "expected": "****\n****",
+          "description": "2 hàng × 4 cột"
+        },
+        {
+          "input": "3\n1",
+          "expected": "*\n*\n*",
+          "description": "Biên: 1 cột"
+        },
+        {
+          "input": "1\n5",
+          "expected": "*****",
+          "description": "Biên: 1 hàng"
+        }
+      ],
+      "hints": [
+        "Thêm print() sau vòng for trong (thụt ngang hàng với for j).",
+        "for i in range(r):\n    for j in range(c):\n        print(\"*\", end=\"\")\n    print()",
+        "print() giúp xuống dòng mới sau mỗi hàng."
+      ],
+      "solutionCode": "r = int(input())\nc = int(input())\nfor i in range(r):\n    for j in range(c):\n        print(\"*\", end=\"\")\n    print()",
+      "solutionExplanation": "Thêm lệnh print() cuối mỗi vòng ngoài."
+    },
+    {
+      "id": "ht-34-1",
+      "level": "hoan-thien",
+      "title": "Hoàn thiện tổng các số trước khi gặp số âm (dùng break)",
+      "prompt": "Nhập liên tiếp các số nguyên (mỗi số 1 dòng). Cộng dồn cho đến khi gặp số âm (< 0) thì dừng ngay bằng break và in tổng.",
+      "starterCode": "tong = 0\nwhile True:\n    x = int(input())\n    # TODO: nếu x < 0 thì break, ngược lại cộng vào tong\n\nprint(tong)\n",
+      "sampleInput": "4\n6\n-1",
+      "tests": [
+        {
+          "input": "4\n6\n-1",
+          "expected": "10",
+          "description": "4 + 6 rồi dừng ở -1"
+        },
+        {
+          "input": "-5",
+          "expected": "0",
+          "description": "Biên: gặp số âm ngay đầu"
+        },
+        {
+          "input": "0\n3\n7\n-2",
+          "expected": "10",
+          "description": "Có số 0"
+        }
+      ],
+      "hints": [
+        "if x < 0: break; tong += x.",
+        "if x < 0:\n    break\ntong += x",
+        "break thoát vòng while True tức thì."
+      ],
+      "solutionCode": "tong = 0\nwhile True:\n    x = int(input())\n    if x < 0:\n        break\n    tong += x\nprint(tong)",
+      "solutionExplanation": "Đọc luồng dữ liệu dừng bằng điều kiện lính canh."
+    },
+    {
+      "id": "tt-34-1",
+      "level": "nang-cao",
+      "title": "Thử thách: Tam giác số tăng dần",
+      "prompt": "Nhập số nguyên dương n. In n dòng, dòng thứ i in các số từ 1 đến i cách nhau bởi 1 dấu cách (ví dụ n=3:\n1\n1 2\n1 2 3).",
+      "starterCode": "n = int(input())\n",
+      "sampleInput": "3",
+      "tests": [
+        {
+          "input": "3",
+          "expected": "1\n1 2\n1 2 3",
+          "description": "n = 3"
+        },
+        {
+          "input": "1",
+          "expected": "1",
+          "description": "Biên: n = 1"
+        },
+        {
+          "input": "4",
+          "expected": "1\n1 2\n1 2 3\n1 2 3 4",
+          "description": "n = 4"
+        }
+      ],
+      "hints": [
+        "Dùng 2 vòng lặp lồng hoặc print(*range(1, i + 1)).",
+        "for i in range(1, n + 1):\n    print(*range(1, i + 1))",
+        "Rất gọn và không bị thừa dấu cách cuối dòng!"
+      ],
+      "solutionCode": "n = int(input())\nfor i in range(1, n + 1):\n    print(*range(1, i + 1))",
+      "solutionExplanation": "Vòng lặp lồng tạo mẫu tam giác số."
+    }
+  ],
+  "summary": {
+    "keyCards": [
+      {
+        "title": "break",
+        "content": "Thoát ngay vòng lặp gần nhất."
+      },
+      {
+        "title": "continue",
+        "content": "Bỏ qua lượt này, sang lượt tiếp theo."
+      },
+      {
+        "title": "Vòng lồng",
+        "content": "Vòng trong chạy hết cho mỗi lượt vòng ngoài."
+      }
+    ],
+    "selfCheck": [
+      {
+        "question": "Lệnh break trong vòng lặp trong có thoát luôn vòng ngoài không?",
+        "options": [
+          "Có",
+          "Không, chỉ thoát vòng gần nhất",
+          "Tùy điều kiện",
+          "Báo lỗi"
+        ],
+        "answerIndex": 1,
+        "explanation": "break chỉ thoát vòng lặp trực tiếp chứa nó."
+      },
+      {
+        "question": "2 vòng for range(4) và range(3) lồng nhau chạy thân vòng trong mấy lần?",
+        "options": [
+          "7",
+          "12",
+          "4",
+          "3"
+        ],
+        "answerIndex": 1,
+        "explanation": "4 × 3 = 12 lần."
+      },
+      {
+        "question": "Muốn bỏ qua các số lẻ và chỉ xử lý số chẵn trong vòng for, dùng lệnh nào?",
+        "options": [
+          "if i % 2 == 1: continue",
+          "if i % 2 == 1: break",
+          "if i % 2 == 0: break",
+          "Không làm được"
+        ],
+        "answerIndex": 0,
+        "explanation": "continue bỏ qua số lẻ rồi tiếp tục lượt kế."
+      },
+      {
+        "question": "Trong bài toán 100 con, vì sao chỉ cần 2 vòng lặp thay vì 3?",
+        "options": [
+          "Vì biết gà và vịt là tính ngay được ngỗng = N - ga - vit",
+          "Vì Python cấm 3 vòng lặp",
+          "Vì ngỗng luôn bằng 0",
+          "Không có lý do"
+        ],
+        "answerIndex": 0,
+        "explanation": "Biến thứ ba xác định duy nhất từ hai biến đầu."
+      },
+      {
+        "question": "Sau khi vẽ xong 1 hàng dấu * bằng end='', cần lệnh gì để xuống dòng?",
+        "options": [
+          "print()",
+          "break",
+          "continue",
+          "pass"
+        ],
+        "answerIndex": 0,
+        "explanation": "print() rỗng giúp xuống dòng mới."
+      }
+    ]
+  }
+}

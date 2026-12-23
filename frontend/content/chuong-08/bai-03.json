@@ -1,0 +1,445 @@
+{
+  "id": "8.3",
+  "chapterId": "chuong-08",
+  "chapterTitle": "Chương 8. Thuật toán cơ bản và ôn thi",
+  "order": 30,
+  "kind": "lesson",
+  "title": "Bài 8.3. Thuật toán số học",
+  "subtitle": "Ước–bội, ƯCLN–BCNN, kiểm tra nguyên tố đến √n và Sàng Eratosthenes",
+  "estimatedMinutes": 25,
+  "warmup": {
+    "story": "Để kiểm tra số 97 có phải số nguyên tố không, bạn An thử chia từ 2 đến 96 (95 phép chia). Bạn Bình chỉ thử chia từ 2 đến 9 (chỉ 8 phép chia!).",
+    "question": "Vì sao bạn Bình chỉ cần thử đến 9 (phần nguyên của √97)?",
+    "options": [
+      "Vì Bình đoán bừa",
+      "Vì nếu n = a × b là hợp số thì ít nhất một trong hai ước a hoặc b PHẢI nhỏ hơn hoặc bằng √n!",
+      "Vì mọi số nguyên tố đều nhỏ hơn 10",
+      "Vì 97 chia hết cho 9"
+    ],
+    "answerIndex": 1,
+    "explanation": "Nếu cả a và b đều > √n thì a × b > n (vô lý!). Nhờ định lý nhỏ này, kiểm tra số 1 tỷ chỉ cần 31 622 bước thay vì 1 tỷ bước!"
+  },
+  "theory": [
+    {
+      "heading": "Kiểm tra đến √n, ƯCLN–BCNN và Sàng Eratosthenes",
+      "paragraphs": [
+        "Bội chung nhỏ nhất liên hệ trực tiếp với ƯCLN: BCNN(a, b) = (a * b) // UCLN(a, b).",
+        "Khi cần tìm TẤT CẢ số nguyên tố từ 1 đến N lớn (như 1 000 000), kiểm tra từng số vẫn chậm — ta dùng Sàng Eratosthenes: đánh dấu mọi số là nguyên tố, rồi với mỗi số nguyên tố p từ 2 đến √N, gạch bỏ hết các bội số p², p²+p, p²+2p...!"
+      ],
+      "syntax": {
+        "title": "Sàng Eratosthenes siêu tốc",
+        "code": "sang = [True] * (n + 1)\nsang[0] = sang[1] = False\nfor p in range(2, int(n ** 0.5) + 1):\n    if sang[p]:\n        for m in range(p * p, n + 1, p):\n            sang[m] = False\nso_luong = sum(sang)",
+        "caption": "Sàng Eratosthenes tìm hết 78 498 số nguyên tố đến 1 000 000 chỉ trong tích tắc!"
+      },
+      "remember": [
+        "Kiểm tra nguyên tố chỉ cần duyệt i từ 2 đến int(n ** 0.5).",
+        "BCNN(a, b) = a * b // math.gcd(a, b).",
+        "Sàng Eratosthenes gạch bội từ p * p (vì các bội nhỏ hơn như 2p, 3p đã bị gạch trước đó rồi!)."
+      ],
+      "understand": [
+        "Đếm số ước của n cũng chỉ cần duyệt đến √n: mỗi khi n % i == 0 thì ta tìm được CẢ HAI ước là i và n // i (trừ trường hợp i == n // i chỉ đếm 1)!"
+      ],
+      "commonMistakes": [
+        {
+          "wrong": "Quên đặt sang[0] = sang[1] = False",
+          "right": "Luôn loại 0 và 1 trước khi đếm",
+          "reason": "0 và 1 không phải số nguyên tố."
+        }
+      ],
+      "glossary": [
+        {
+          "term": "Sieve of Eratosthenes",
+          "vietnamese": "Sàng Eratosthenes",
+          "note": "Thuật toán cổ đại tìm nhanh mọi số nguyên tố đến N."
+        },
+        {
+          "term": "GCD / LCM",
+          "vietnamese": "ƯCLN / BCNN",
+          "note": "Ước chung lớn nhất và Bội chung nhỏ nhất."
+        }
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "id": "ex-83-1",
+      "title": "Kiểm tra số 97 chỉ trong 8 bước",
+      "description": "Duyệt i từ 2 đến √97 = 9.",
+      "code": "def la_nt(n):\n    if n < 2: return False\n    for i in range(2, int(n ** 0.5) + 1):\n        if n % i == 0:\n            return False\n    return True\n\nprint('97:', la_nt(97), '| 91:', la_nt(91))",
+      "lineExplanations": [
+        {
+          "line": 3,
+          "text": "91 = 7 * 13 bị phát hiện ngay ở i = 7."
+        }
+      ]
+    },
+    {
+      "id": "ex-83-2",
+      "title": "Tính ƯCLN và BCNN",
+      "description": "Dùng math.gcd và công thức BCNN.",
+      "code": "import math\na, b = 12, 18\nu = math.gcd(a, b)\nbcnn = a * b // u\nprint('UCLN:', u, 'BCNN:', bcnn)",
+      "lineExplanations": [
+        {
+          "line": 4,
+          "text": "12 * 18 // 6 = 36."
+        }
+      ]
+    }
+  ],
+  "scene": {
+    "type": "gridCubes",
+    "variant": "sieve",
+    "title": "Bảng số Sàng Eratosthenes — Hợp số chìm xuống",
+    "description": "Xem từng số nguyên tố p đánh chìm tất cả các bội số của nó; những khối còn nổi lên chính là số nguyên tố!",
+    "syncedCode": "sang = [True] * (n + 1)\nsang[0] = sang[1] = False\nfor p in range(2, int(n**0.5) + 1):\n    if sang[p]:\n        for m in range(p*p, n + 1, p):\n            sang[m] = False",
+    "customInput": {
+      "label": "Thử giới hạn sàng N (10 đến 36):",
+      "placeholder": "30",
+      "defaultValue": "30",
+      "hint": "Thử nhập 20 hoặc 36 để xem bảng số sàng."
+    },
+    "params": {
+      "limit": 30
+    }
+  },
+  "applyExercises": [
+    {
+      "id": "ad-83-1",
+      "type": "predict",
+      "prompt": "Để kiểm tra 101 có nguyên tố không bằng cách đến √n, cần thử chia tối đa đến số nguyên nào?",
+      "acceptedAnswers": [
+        "10"
+      ],
+      "placeholder": "Nhập số...",
+      "hints": [
+        "10 × 10 = 100 <= 101 < 11 × 11."
+      ],
+      "explanation": "int(101 ** 0.5) = 10."
+    },
+    {
+      "id": "ad-83-2",
+      "type": "predict",
+      "prompt": "BCNN của 6 và 8 là bao nhiêu?",
+      "acceptedAnswers": [
+        "24"
+      ],
+      "placeholder": "Nhập BCNN...",
+      "hints": [
+        "ƯCLN(6, 8) = 2 → 6 * 8 // 2."
+      ],
+      "explanation": "BCNN(6, 8) = 24."
+    },
+    {
+      "id": "ad-83-3",
+      "type": "mcq",
+      "prompt": "Trong sàng Eratosthenes, khi p = 5, ta bắt đầu gạch bội của 5 từ số nào?",
+      "options": [
+        "10",
+        "15",
+        "20",
+        "25 (tức p * p)"
+      ],
+      "answerIndex": 3,
+      "hints": [
+        "10, 15, 20 đã bị gạch khi p = 2 và p = 3 rồi!"
+      ],
+      "explanation": "Bắt đầu từ p * p = 25 giúp tránh gạch lại các bội đã bị gạch trước đó."
+    },
+    {
+      "id": "ad-83-4",
+      "type": "predict",
+      "prompt": "Phân tích 12 ra thừa số nguyên tố là 2 × 2 × 3. Vậy tổng các thừa số nguyên tố (tính cả lặp) của 12 là mấy?",
+      "acceptedAnswers": [
+        "7"
+      ],
+      "placeholder": "Nhập tổng...",
+      "hints": [
+        "2 + 2 + 3."
+      ],
+      "explanation": "2 + 2 + 3 = 7."
+    },
+    {
+      "id": "ad-83-5",
+      "type": "mcq",
+      "prompt": "ƯCLN của 2 số nguyên tố khác nhau bất kỳ (ví dụ 13 và 29) luôn bằng mấy?",
+      "options": [
+        "0",
+        "1",
+        "Tích của chúng",
+        "Tổng của chúng"
+      ],
+      "answerIndex": 1,
+      "hints": [
+        "Chúng không có ước chung nào ngoài 1."
+      ],
+      "explanation": "Luôn bằng 1."
+    }
+  ],
+  "codingExercises": [
+    {
+      "id": "lt-83-1",
+      "level": "luyen-tap",
+      "title": "Tính ƯCLN và BCNN của hai số",
+      "prompt": "Nhập 2 số nguyên dương a và b (2 dòng). In ra ƯCLN và BCNN trên 1 dòng cách nhau bởi dấu cách.",
+      "starterCode": "import math\na = int(input())\nb = int(input())\n",
+      "sampleInput": "12\n18",
+      "tests": [
+        {
+          "input": "12\n18",
+          "expected": "6 36",
+          "description": "12 và 18"
+        },
+        {
+          "input": "7\n13",
+          "expected": "1 91",
+          "description": "Biên: hai số nguyên tố cùng nhau"
+        },
+        {
+          "input": "5\n5",
+          "expected": "5 5",
+          "description": "Biên: hai số bằng nhau"
+        }
+      ],
+      "hints": [
+        "u = math.gcd(a, b), bcnn = a * b // u.",
+        "print(u, a * b // u)",
+        "Dùng chia nguyên // để BCNN luôn là số nguyên."
+      ],
+      "solutionCode": "import math\na = int(input())\nb = int(input())\nu = math.gcd(a, b)\nprint(u, a * b // u)",
+      "solutionExplanation": "Công thức cơ bản BCNN(a, b) = a * b // UCLN(a, b)."
+    },
+    {
+      "id": "lt-83-2",
+      "level": "luyen-tap",
+      "title": "Liệt kê tất cả ước của n theo thứ tự tăng dần (đến √n)",
+      "prompt": "Nhập số nguyên dương n (có thể tới 10^9). Tìm tất cả các ước dương của n bằng cách duyệt đến √n và in theo thứ tự tăng dần trên 1 dòng.",
+      "starterCode": "n = int(input())\n",
+      "sampleInput": "36",
+      "tests": [
+        {
+          "input": "36",
+          "expected": "1 2 3 4 6 9 12 18 36",
+          "description": "Biên số chính phương: 6 chỉ xuất hiện 1 lần!"
+        },
+        {
+          "input": "12",
+          "expected": "1 2 3 4 6 12",
+          "description": "n = 12"
+        },
+        {
+          "input": "1",
+          "expected": "1",
+          "description": "Biên: n = 1"
+        }
+      ],
+      "hints": [
+        "Duyệt i từ 1 đến int(n ** 0.5). Nếu n % i == 0: thêm i; nếu n // i != i thì thêm cả n // i. Cuối cùng sắp xếp và in!",
+        "uoc = []\nfor i in range(1, int(n ** 0.5) + 1):\n    if n % i == 0:\n        uoc.append(i)\n        if i != n // i:\n            uoc.append(n // i)\nuoc.sort()\nprint(*uoc)",
+        "Kiểm tra i != n // i tránh lặp đôi ước √n với số chính phương như 36."
+      ],
+      "solutionCode": "n = int(input())\nuoc = []\nfor i in range(1, int(n ** 0.5) + 1):\n    if n % i == 0:\n        uoc.append(i)\n        if i != n // i:\n            uoc.append(n // i)\nuoc.sort()\nprint(*uoc)",
+      "solutionExplanation": "Duyệt đến √n xử lý cực nhanh kể cả n = 10^9."
+    },
+    {
+      "id": "nc-83-1",
+      "level": "nang-cao",
+      "title": "Đếm số nguyên tố đến N bằng Sàng Eratosthenes",
+      "prompt": "Nhập số nguyên dương n (có thể tới 1 000 000). Dùng Sàng Eratosthenes đếm và in số lượng số nguyên tố <= n.",
+      "starterCode": "n = int(input())\n# Cài đặt Sàng Eratosthenes\n",
+      "sampleInput": "100",
+      "tests": [
+        {
+          "input": "100",
+          "expected": "25",
+          "description": "25 số nguyên tố <= 100"
+        },
+        {
+          "input": "1",
+          "expected": "0",
+          "description": "Biên: n = 1 → 0"
+        },
+        {
+          "input": "10000",
+          "expected": "1229",
+          "description": "1229 số nguyên tố <= 10 000"
+        }
+      ],
+      "hints": [
+        "Nếu n < 2 in 0; ngược lại tạo mảng sang = [True] * (n + 1), đánh False cho 0, 1 và mọi bội p*p..n.",
+        "if n < 2:\n    print(0)\nelse:\n    sang = [True] * (n + 1)\n    sang[0] = sang[1] = False\n    for p in range(2, int(n ** 0.5) + 1):\n        if sang[p]:\n            for m in range(p * p, n + 1, p):\n                sang[m] = False\n    print(sum(sang))",
+        "Trong Python, True có giá trị 1 và False có giá trị 0 nên sum(sang) đếm ngay số lượng số nguyên tố!"
+      ],
+      "solutionCode": "n = int(input())\nif n < 2:\n    print(0)\nelse:\n    sang = [True] * (n + 1)\n    sang[0] = sang[1] = False\n    for p in range(2, int(n ** 0.5) + 1):\n        if sang[p]:\n            for m in range(p * p, n + 1, p):\n                sang[m] = False\n    print(sum(sang))",
+      "solutionExplanation": "Sàng Eratosthenes chạy trong O(n log log n), dễ dàng xử lý tới 1 000 000."
+    },
+    {
+      "id": "sl-83-1",
+      "level": "sua-loi",
+      "title": "Sửa lỗi sàng Eratosthenes quên loại 0 và 1",
+      "prompt": "Code sàng dưới đếm thừa thêm 2 số (vì để sang[0] và sang[1] là True)! Hãy sửa lại để đếm đúng số nguyên tố <= n.",
+      "starterCode": "n = int(input())\nsang = [True] * (n + 1)\nfor p in range(2, int(n ** 0.5) + 1):\n    if sang[p]:\n        for m in range(p * p, n + 1, p):\n            sang[m] = False\nprint(sum(sang))\n",
+      "sampleInput": "10",
+      "tests": [
+        {
+          "input": "10",
+          "expected": "4",
+          "description": "2, 3, 5, 7 -> 4"
+        },
+        {
+          "input": "1",
+          "expected": "0",
+          "description": "Biên: n = 1 -> 0"
+        },
+        {
+          "input": "2",
+          "expected": "1",
+          "description": "Biên: n = 2 -> 1"
+        }
+      ],
+      "hints": [
+        "Xử lý n < 2 in 0, và đặt sang[0] = sang[1] = False.",
+        "if n < 2: print(0)\nelse:\n    sang = [True] * (n + 1)\n    sang[0] = sang[1] = False\n    ...",
+        "0 và 1 không phải số nguyên tố!"
+      ],
+      "solutionCode": "n = int(input())\nif n < 2:\n    print(0)\nelse:\n    sang = [True] * (n + 1)\n    sang[0] = sang[1] = False\n    for p in range(2, int(n ** 0.5) + 1):\n        if sang[p]:\n            for m in range(p * p, n + 1, p):\n                sang[m] = False\n    print(sum(sang))",
+      "solutionExplanation": "Đánh dấu False cho 0 và 1."
+    },
+    {
+      "id": "ht-83-1",
+      "level": "hoan-thien",
+      "title": "Hoàn thiện phân tích n ra thừa số nguyên tố",
+      "prompt": "Nhập số nguyên n >= 2. Hoàn thiện vòng lặp duyệt đến √n để in các thừa số nguyên tố tăng dần cách nhau bởi dấu cách (ví dụ 12 -> 2 2 3).",
+      "starterCode": "n = int(input())\nkq = []\nd = 2\nwhile d * d <= n:\n    while n % d == 0:\n        # TODO: thêm d vào kq và chia nguyên n cho d\n        pass\n    d += 1\nif n > 1:\n    kq.append(n)\nprint(*kq)\n",
+      "sampleInput": "12",
+      "tests": [
+        {
+          "input": "12",
+          "expected": "2 2 3",
+          "description": "12 = 2 * 2 * 3"
+        },
+        {
+          "input": "17",
+          "expected": "17",
+          "description": "Biên: số nguyên tố"
+        },
+        {
+          "input": "36",
+          "expected": "2 2 3 3",
+          "description": "36 = 2*2*3*3"
+        }
+      ],
+      "hints": [
+        "kq.append(d) và n //= d.",
+        "kq.append(d)\nn //= d",
+        "Nếu sau vòng lặp còn n > 1 thì phần dư đó chắc chắn là thừa số nguyên tố cuối!"
+      ],
+      "solutionCode": "n = int(input())\nkq = []\nd = 2\nwhile d * d <= n:\n    while n % d == 0:\n        kq.append(d)\n        n //= d\n    d += 1\nif n > 1:\n    kq.append(n)\nprint(*kq)",
+      "solutionExplanation": "Thuật toán phân tích thừa số nguyên tố O(√n)."
+    },
+    {
+      "id": "tt-83-1",
+      "level": "nang-cao",
+      "title": "Thử thách: Tìm số nguyên tố nhỏ nhất lớn hơn n",
+      "prompt": "Nhập số nguyên dương n. Tìm và in số nguyên tố nhỏ nhất mà LỚN HƠN NGHIÊM NGẶT n.",
+      "starterCode": "n = int(input())\n",
+      "sampleInput": "10",
+      "tests": [
+        {
+          "input": "10",
+          "expected": "11",
+          "description": "Sau 10 là 11"
+        },
+        {
+          "input": "1",
+          "expected": "2",
+          "description": "Biên: sau 1 là 2"
+        },
+        {
+          "input": "13",
+          "expected": "17",
+          "description": "Biên: 13 đã nguyên tố nhưng phải LỚN HƠN 13 -> 17"
+        }
+      ],
+      "hints": [
+        "Viết hàm la_nt(k), đặt x = n + 1, lặp while not la_nt(x): x += 1.",
+        "def la_nt(k):\n    if k < 2: return False\n    for i in range(2, int(k**0.5) + 1):\n        if k % i == 0: return False\n    return True\nx = n + 1\nwhile not la_nt(x): x += 1\nprint(x)",
+        "Kết hợp hàm kiểm tra đến √n và vòng while."
+      ],
+      "solutionCode": "def la_nt(k):\n    if k < 2:\n        return False\n    for i in range(2, int(k ** 0.5) + 1):\n        if k % i == 0:\n            return False\n    return True\n\nn = int(input())\nx = n + 1\nwhile not la_nt(x):\n    x += 1\nprint(x)",
+      "solutionExplanation": "Tìm số nguyên tố kế tiếp."
+    }
+  ],
+  "summary": {
+    "keyCards": [
+      {
+        "title": "Nguyên tố đến √n",
+        "content": "Chỉ duyệt từ 2 đến int(n ** 0.5)."
+      },
+      {
+        "title": "ƯCLN & BCNN",
+        "content": "BCNN(a, b) = a * b // gcd(a, b)."
+      },
+      {
+        "title": "Sàng Eratosthenes",
+        "content": "Tìm toàn bộ số nguyên tố đến N siêu tốc."
+      }
+    ],
+    "selfCheck": [
+      {
+        "question": "Có bao nhiêu số nguyên tố nhỏ hơn hoặc bằng 10?",
+        "options": [
+          "3",
+          "4 (2, 3, 5, 7)",
+          "5",
+          "6"
+        ],
+        "answerIndex": 1,
+        "explanation": "2, 3, 5, 7."
+      },
+      {
+        "question": "Nếu a = 4, b = 6 thì ƯCLN và BCNN là?",
+        "options": [
+          "2 và 12",
+          "4 và 24",
+          "2 và 24",
+          "1 và 24"
+        ],
+        "answerIndex": 0,
+        "explanation": "ƯCLN = 2, BCNN = 24 // 2 = 12."
+      },
+      {
+        "question": "Trong sàng Eratosthenes đến N, vòng ngoài chỉ cần chạy p đến đâu?",
+        "options": [
+          "N",
+          "N // 2",
+          "int(N ** 0.5)",
+          "10"
+        ],
+        "answerIndex": 2,
+        "explanation": "Mọi hợp số <= N đều có ít nhất 1 ước nguyên tố <= √N."
+      },
+      {
+        "question": "Số 25 có mấy ước dương?",
+        "options": [
+          "2",
+          "3 (1, 5, 25)",
+          "4",
+          "5"
+        ],
+        "answerIndex": 1,
+        "explanation": "Số chính phương luôn có số lượng ước là số lẻ!"
+      },
+      {
+        "question": "sum([False, False, True, True, False]) bằng mấy?",
+        "options": [
+          "2",
+          "5",
+          "True",
+          "Lỗi"
+        ],
+        "answerIndex": 0,
+        "explanation": "True tương ứng 1, False tương ứng 0."
+      }
+    ]
+  }
+}

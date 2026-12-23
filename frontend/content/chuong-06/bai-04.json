@@ -1,0 +1,464 @@
+{
+  "id": "6.4",
+  "chapterId": "chuong-06",
+  "chapterTitle": "Chương 6. Hàm và thư viện",
+  "order": 23,
+  "kind": "lesson",
+  "title": "Bài 6.4. Vẽ hình với turtle",
+  "subtitle": "Điều khiển rùa forward, left, right, góc ngoài đa giác đều và vẽ ngay trên trình duyệt",
+  "estimatedMinutes": 25,
+  "warmup": {
+    "story": "Chú rùa cầm bút vẽ một hình vuông: lặp 4 lần bước 'đi thẳng 80 rồi rẽ trái một góc'.",
+    "code": "import turtle\nfor _ in range(4):\n    turtle.forward(80)\n    turtle.left(90)",
+    "question": "Nếu muốn rùa vẽ hình TAM GIÁC ĐỀU (3 cạnh), cần lặp 3 lần và rẽ trái bao nhiêu độ?",
+    "options": [
+      "60 độ",
+      "90 độ",
+      "120 độ",
+      "180 độ"
+    ],
+    "answerIndex": 2,
+    "explanation": "Cẩn thận nhé! Rùa rẽ theo GÓC NGOÀI của đa giác! Để đi hết 1 vòng khép kín 360° qua 3 góc, mỗi lần rùa phải rẽ 360 / 3 = 120 độ!"
+  },
+  "theory": [
+    {
+      "heading": "Lập trình đồ họa Rùa (Turtle Graphics)",
+      "paragraphs": [
+        "Cuốn sách tích hợp sẵn bộ vẽ turtle chạy ngay trong trình duyệt (cả mô phỏng 3D rùa bò trên giấy lẫn Bàn vẽ Rùa trong Sổ tay code!).",
+        "Các lệnh cơ bản: forward(d) đi thẳng d bước, left(goc) rẽ trái, right(goc) rẽ phải, penup() nhấc bút, pendown() hạ bút, color('blue') đổi màu bút.",
+        "Công thức vàng vẽ đa giác đều n cạnh: lặp n lần { forward(canh); left(360 / n) }."
+      ],
+      "syntax": {
+        "title": "Vẽ đa giác đều n cạnh với turtle",
+        "code": "import turtle\nn = 6\nturtle.color(\"teal\")\nfor _ in range(n):\n    turtle.forward(60)\n    turtle.left(360 / n)",
+        "caption": "Tổng các góc ngoài của mọi đa giác lồi luôn bằng 360°!"
+      },
+      "remember": [
+        "forward(d) / fd(d): đi thẳng; left(g) / lt(g): rẽ trái; right(g) / rt(g): rẽ phải.",
+        "Góc rẽ của đa giác đều n cạnh là 360 / n (góc ngoài, KHÔNG phải góc trong!).",
+        "Kết hợp vòng lặp lồng để xoay nhiều đa giác tạo thành bông hoa tuyệt đẹp."
+      ],
+      "understand": [
+        "Vì trình duyệt web không có sẵn cửa sổ đồ họa Tkinter của Python desktop, sách đã tự xây dựng bộ thông dịch lệnh turtle để rùa vẽ trực tiếp trên Canvas!"
+      ],
+      "commonMistakes": [
+        {
+          "wrong": "Vẽ tam giác đều dùng left(60)",
+          "right": "Dùng left(120) vì 360 / 3 = 120",
+          "reason": "left(60) là góc rẽ của hình lục giác (6 cạnh), không phải tam giác!"
+        }
+      ],
+      "glossary": [
+        {
+          "term": "Exterior angle",
+          "vietnamese": "Góc ngoài",
+          "note": "Góc rùa cần xoay ở mỗi đỉnh: 360 / n."
+        },
+        {
+          "term": "Canvas",
+          "vietnamese": "Khung vẽ",
+          "note": "Vùng đồ họa trên trang web để hiển thị nét vẽ."
+        }
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "id": "ex-64-1",
+      "title": "Vẽ hình vuông màu xanh",
+      "description": "Mở Sổ tay code và bấm Chạy để xem Bàn vẽ Rùa hoạt động!",
+      "code": "import turtle\nturtle.color(\"#2563eb\")\nturtle.pensize(3)\nfor _ in range(4):\n    turtle.forward(80)\n    turtle.left(90)\nprint(\"Da ve hinh vuong!\")",
+      "useTurtle": true,
+      "lineExplanations": [
+        {
+          "line": 2,
+          "text": "Chọn màu bút xanh dương."
+        },
+        {
+          "line": 4,
+          "text": "Lặp 4 cạnh: mỗi cạnh dài 80 và rẽ trái 90°."
+        }
+      ]
+    },
+    {
+      "id": "ex-64-2",
+      "title": "Vẽ bông hoa xoay 6 cánh",
+      "description": "Lồng vòng lặp vẽ đa giác rồi xoay nhẹ góc sau mỗi cánh hoa.",
+      "code": "import turtle\nmau = [\"#2563eb\", \"#0d9488\", \"#d97706\", \"#dc2626\", \"#7c3aed\", \"#059669\"]\nfor i in range(6):\n    turtle.color(mau[i])\n    for _ in range(4):\n        turtle.forward(65)\n        turtle.left(90)\n    turtle.left(60)\nprint(\"Da ve bong hoa 6 canh!\")",
+      "useTurtle": true,
+      "lineExplanations": [
+        {
+          "line": 3,
+          "text": "Vẽ 6 hình vuông xoay đều nhau 360 / 6 = 60°."
+        }
+      ]
+    }
+  ],
+  "scene": {
+    "type": "turtlePaper",
+    "variant": "polygon",
+    "title": "Rùa 3D bò trên trang giấy vẽ đa giác",
+    "description": "Thử thay đổi số cạnh n (3 đến 12) để thấy rùa tự tính góc ngoài 360/n và vẽ đa giác đều!",
+    "syncedCode": "import turtle\nn = 4\nfor i in range(n):\n    turtle.forward(60)\n    turtle.left(360 / n)",
+    "customInput": {
+      "label": "Thử nhập số cạnh n của đa giác đều (3–12):",
+      "placeholder": "4",
+      "defaultValue": "4",
+      "hint": "Thử 3 (tam giác), 5 (ngũ giác), 6 (lục giác), 8 (bát giác)!"
+    },
+    "params": {
+      "sides": 4
+    }
+  },
+  "applyExercises": [
+    {
+      "id": "ad-64-1",
+      "type": "predict",
+      "prompt": "Để vẽ hình NGŨ GIÁC ĐỀU (5 cạnh), mỗi góc rùa cần rẽ trái bao nhiêu độ?",
+      "acceptedAnswers": [
+        "72",
+        "72 độ"
+      ],
+      "placeholder": "Nhập số độ...",
+      "hints": [
+        "Tính 360 / 5."
+      ],
+      "explanation": "360 / 5 = 72 độ."
+    },
+    {
+      "id": "ad-64-2",
+      "type": "mcq",
+      "prompt": "Đoạn code lặp 6 lần: forward(50); left(60) vẽ ra hình gì?",
+      "options": [
+        "Tam giác đều",
+        "Hình vuông",
+        "Lục giác đều (6 cạnh)",
+        "Ngôi sao"
+      ],
+      "answerIndex": 2,
+      "hints": [
+        "6 cạnh bằng nhau, góc ngoài 60° (6 × 60 = 360°)."
+      ],
+      "explanation": "Vẽ ra hình lục giác đều!"
+    },
+    {
+      "id": "ad-64-3",
+      "type": "mcq",
+      "prompt": "Muốn di chuyển rùa sang chỗ mới MÀ KHÔNG để lại nét vẽ, gọi lệnh nào?",
+      "options": [
+        "turtle.penup()",
+        "turtle.pendown()",
+        "turtle.left(90)",
+        "turtle.clear()"
+      ],
+      "answerIndex": 0,
+      "hints": [
+        "Nhấc bút lên khỏi trang giấy."
+      ],
+      "explanation": "penup() nhấc bút, đi tới chỗ mới rồi pendown() để vẽ tiếp."
+    },
+    {
+      "id": "ad-64-4",
+      "type": "predict",
+      "prompt": "Góc rẽ ngoài để vẽ hình lục giác đều (6 cạnh) là bao nhiêu độ?",
+      "acceptedAnswers": [
+        "60",
+        "60 độ"
+      ],
+      "placeholder": "Nhập số độ...",
+      "hints": [
+        "360 / 6."
+      ],
+      "explanation": "360 / 6 = 60 độ."
+    },
+    {
+      "id": "ad-64-5",
+      "type": "mcq",
+      "prompt": "Để đổi độ dày nét bút của rùa thành 5 pixel, gọi lệnh nào?",
+      "options": [
+        "turtle.pensize(5)",
+        "turtle.forward(5)",
+        "turtle.left(5)",
+        "turtle.color(5)"
+      ],
+      "answerIndex": 0,
+      "hints": [
+        "size nghĩa là kích thước nét bút."
+      ],
+      "explanation": "turtle.pensize(5) hoặc turtle.width(5)."
+    }
+  ],
+  "codingExercises": [
+    {
+      "id": "lt-64-1",
+      "level": "luyen-tap",
+      "title": "Vẽ đa giác đều n cạnh và in góc rẽ",
+      "prompt": "Nhập số cạnh nguyên n (3 <= n <= 12). Dùng turtle vẽ đa giác đều n cạnh (mỗi cạnh dài 50), đồng thời in ra góc rẽ ngoài làm tròn 1 chữ số thập phân.",
+      "starterCode": "import turtle\nn = int(input())\n# Vẽ đa giác n cạnh và in góc rẽ 360 / n\n",
+      "sampleInput": "6",
+      "useTurtle": true,
+      "tests": [
+        {
+          "input": "4",
+          "expected": "90.0",
+          "description": "Hình vuông → 90.0 độ"
+        },
+        {
+          "input": "3",
+          "expected": "120.0",
+          "description": "Tam giác đều → 120.0 độ"
+        },
+        {
+          "input": "5",
+          "expected": "72.0",
+          "description": "Ngũ giác đều → 72.0 độ"
+        }
+      ],
+      "hints": [
+        "goc = 360 / n; lặp n lần gọi turtle.forward(50) và turtle.left(goc).",
+        "goc = 360 / n\nfor _ in range(n):\n    turtle.forward(50)\n    turtle.left(goc)\nprint(f\"{goc:.1f}\")",
+        "Chạy thử để xem hình vẽ ngay trên Bàn vẽ Rùa!"
+      ],
+      "solutionCode": "import turtle\nn = int(input())\ngoc = 360 / n\nfor _ in range(n):\n    turtle.forward(50)\n    turtle.left(goc)\nprint(f\"{goc:.1f}\")",
+      "solutionExplanation": "Áp dụng công thức góc ngoài 360 / n cho mọi đa giác đều."
+    },
+    {
+      "id": "lt-64-2",
+      "level": "luyen-tap",
+      "title": "Tính chu vi đường rùa đi",
+      "prompt": "Nhập số cạnh n và độ dài mỗi cạnh d (2 dòng). Dùng turtle vẽ đa giác n cạnh độ dài d và in ra tổng quãng đường rùa đã bò (chu vi = n * d).",
+      "starterCode": "import turtle\nn = int(input())\nd = int(input())\n",
+      "sampleInput": "5\n40",
+      "useTurtle": true,
+      "tests": [
+        {
+          "input": "5\n40",
+          "expected": "200",
+          "description": "5 cạnh × 40 = 200"
+        },
+        {
+          "input": "3\n60",
+          "expected": "180",
+          "description": "Tam giác cạnh 60"
+        },
+        {
+          "input": "8\n25",
+          "expected": "200",
+          "description": "Bát giác cạnh 25"
+        }
+      ],
+      "hints": [
+        "Lặp n lần forward(d), left(360 / n), rồi in n * d.",
+        "for _ in range(n):\n    turtle.forward(d)\n    turtle.left(360 / n)\nprint(n * d)",
+        "Chu vi đa giác đều là n * d."
+      ],
+      "solutionCode": "import turtle\nn = int(input())\nd = int(input())\nfor _ in range(n):\n    turtle.forward(d)\n    turtle.left(360 / n)\nprint(n * d)",
+      "solutionExplanation": "Rùa đi n đoạn thẳng dài d nên tổng quãng đường là n * d."
+    },
+    {
+      "id": "nc-64-1",
+      "level": "nang-cao",
+      "title": "Bông hoa lặp xoay k cánh",
+      "prompt": "Nhập số cánh hoa k (k >= 1). Viết hàm ve_canh() vẽ 1 hình vuông cạnh 55, sau đó lặp k lần vẽ cánh và xoay trái 360 / k độ. In tổng số đoạn thẳng rùa đã vẽ (k * 4).",
+      "starterCode": "import turtle\n\ndef ve_canh():\n    for _ in range(4):\n        turtle.forward(55)\n        turtle.left(90)\n\nk = int(input())\n",
+      "sampleInput": "8",
+      "useTurtle": true,
+      "tests": [
+        {
+          "input": "8",
+          "expected": "32",
+          "description": "8 cánh × 4 cạnh = 32"
+        },
+        {
+          "input": "1",
+          "expected": "4",
+          "description": "Biên: 1 cánh = 4"
+        },
+        {
+          "input": "12",
+          "expected": "48",
+          "description": "12 cánh = 48"
+        }
+      ],
+      "hints": [
+        "Lặp k lần: gọi ve_canh() rồi turtle.left(360 / k).",
+        "for _ in range(k):\n    ve_canh()\n    turtle.left(360 / k)\nprint(k * 4)",
+        "Bấm Chạy code để chiêm ngưỡng bông hoa k cánh ngay trong Sổ tay!"
+      ],
+      "solutionCode": "import turtle\n\ndef ve_canh():\n    for _ in range(4):\n        turtle.forward(55)\n        turtle.left(90)\n\nk = int(input())\nfor _ in range(k):\n    ve_canh()\n    turtle.left(360 / k)\nprint(k * 4)",
+      "solutionExplanation": "Kết hợp hàm và vòng lặp lồng tạo họa tiết hình học đối xứng."
+    },
+    {
+      "id": "sl-64-1",
+      "level": "sua-loi",
+      "title": "Sửa lỗi góc rẽ vẽ tam giác đều (60° vs 120°)",
+      "prompt": "Code dưới dùng left(60) nên vẽ hở thay vì tam giác đều! Hãy sửa góc rẽ cho đúng để vẽ tam giác đều cạnh d (nhập từ input) và in ra góc rẽ ngoài đúng (120).",
+      "starterCode": "import turtle\nd = int(input())\ngoc = 60\nfor _ in range(3):\n    turtle.forward(d)\n    turtle.left(goc)\nprint(goc)\n",
+      "sampleInput": "80",
+      "tests": [
+        {
+          "input": "80",
+          "expected": "120",
+          "description": "Góc ngoài tam giác đều = 120"
+        },
+        {
+          "input": "50",
+          "expected": "120",
+          "description": "Cạnh 50"
+        },
+        {
+          "input": "100",
+          "expected": "120",
+          "description": "Cạnh 100"
+        }
+      ],
+      "hints": [
+        "Góc ngoài tam giác đều là 360 // 3 = 120°!",
+        "goc = 120",
+        "Phân biệt góc trong 60° và góc ngoài rùa rẽ 120°."
+      ],
+      "solutionCode": "import turtle\nd = int(input())\ngoc = 120\nfor _ in range(3):\n    turtle.forward(d)\n    turtle.left(goc)\nprint(goc)",
+      "solutionExplanation": "Sửa góc rẽ ngoài thành 120°.",
+      "useTurtle": true
+    },
+    {
+      "id": "ht-64-1",
+      "level": "hoan-thien",
+      "title": "Hoàn thiện vẽ hình chữ nhật kích thước a × b",
+      "prompt": "Nhập chiều dài a và chiều rộng b (2 dòng). Dùng turtle vẽ hình chữ nhật a × b (lặp 2 lần: đi a, rẽ 90, đi b, rẽ 90) rồi in diện tích a * b.",
+      "starterCode": "import turtle\na = int(input())\nb = int(input())\n# TODO: vẽ hình chữ nhật và in diện tích\n",
+      "sampleInput": "90\n50",
+      "tests": [
+        {
+          "input": "90\n50",
+          "expected": "4500",
+          "description": "90 × 50 = 4500"
+        },
+        {
+          "input": "40\n40",
+          "expected": "1600",
+          "description": "Hình vuông 40×40"
+        },
+        {
+          "input": "100\n25",
+          "expected": "2500",
+          "description": "100 × 25"
+        }
+      ],
+      "hints": [
+        "for _ in range(2): forward(a); left(90); forward(b); left(90).",
+        "for _ in range(2):\n    turtle.forward(a)\n    turtle.left(90)\n    turtle.forward(b)\n    turtle.left(90)\nprint(a * b)",
+        "Bấm Chạy thử để xem hình chữ nhật ngay trên Bàn vẽ Rùa!"
+      ],
+      "solutionCode": "import turtle\na = int(input())\nb = int(input())\nfor _ in range(2):\n    turtle.forward(a)\n    turtle.left(90)\n    turtle.forward(b)\n    turtle.left(90)\nprint(a * b)",
+      "solutionExplanation": "Lặp 2 cặp cạnh đối song song.",
+      "useTurtle": true
+    },
+    {
+      "id": "tt-64-1",
+      "level": "nang-cao",
+      "title": "Thử thách: Vẽ cầu thang k bậc",
+      "prompt": "Nhập số bậc thang k và kích thước mỗi bậc s (2 dòng). Lặp k lần: rẽ trái 90, đi s, rẽ phải 90, đi s. In tổng quãng đường rùa đi (2 * k * s).",
+      "starterCode": "import turtle\nk = int(input())\ns = int(input())\n",
+      "sampleInput": "4\n25",
+      "tests": [
+        {
+          "input": "4\n25",
+          "expected": "200",
+          "description": "4 bậc × 2 × 25 = 200"
+        },
+        {
+          "input": "1\n30",
+          "expected": "60",
+          "description": "Biên: 1 bậc"
+        },
+        {
+          "input": "5\n20",
+          "expected": "200",
+          "description": "5 bậc"
+        }
+      ],
+      "hints": [
+        "Mỗi bậc rùa đi 1 đoạn đứng s và 1 đoạn ngang s.",
+        "for _ in range(k):\n    turtle.left(90)\n    turtle.forward(s)\n    turtle.right(90)\n    turtle.forward(s)\nprint(2 * k * s)",
+        "Luyện kết hợp rẽ trái và rẽ phải."
+      ],
+      "solutionCode": "import turtle\nk = int(input())\ns = int(input())\nfor _ in range(k):\n    turtle.left(90)\n    turtle.forward(s)\n    turtle.right(90)\n    turtle.forward(s)\nprint(2 * k * s)",
+      "solutionExplanation": "Mỗi bậc gồm 2 đoạn thẳng độ dài s.",
+      "useTurtle": true
+    }
+  ],
+  "summary": {
+    "keyCards": [
+      {
+        "title": "Lệnh cơ bản",
+        "content": "forward(d), left(g), right(g), penup(), pendown(), color()."
+      },
+      {
+        "title": "Đa giác đều",
+        "content": "Lặp n lần: đi thẳng d rồi rẽ trái 360 / n độ."
+      },
+      {
+        "title": "Hoa văn xoay",
+        "content": "Vẽ 1 hình cơ bản rồi xoay 360 / k để tạo k cánh."
+      }
+    ],
+    "selfCheck": [
+      {
+        "question": "Tổng góc rẽ ngoài của một vòng khép kín bằng bao nhiêu độ?",
+        "options": [
+          "90°",
+          "180°",
+          "360°",
+          "720°"
+        ],
+        "answerIndex": 2,
+        "explanation": "Một vòng quay trọn vẹn là 360°."
+      },
+      {
+        "question": "Góc rẽ vẽ hình bát giác đều (8 cạnh) là bao nhiêu độ?",
+        "options": [
+          "45°",
+          "60°",
+          "30°",
+          "90°"
+        ],
+        "answerIndex": 0,
+        "explanation": "360 / 8 = 45°."
+      },
+      {
+        "question": "Lệnh viết tắt của turtle.forward(50) là gì?",
+        "options": [
+          "turtle.fw(50)",
+          "turtle.fd(50)",
+          "turtle.go(50)",
+          "turtle.mv(50)"
+        ],
+        "answerIndex": 1,
+        "explanation": "fd viết tắt của forward."
+      },
+      {
+        "question": "Lệnh nào hạ bút xuống để tiếp tục vẽ?",
+        "options": [
+          "pendown()",
+          "penup()",
+          "pencolor()",
+          "pensize()"
+        ],
+        "answerIndex": 0,
+        "explanation": "pendown() hạ bút vẽ."
+      },
+      {
+        "question": "Để vẽ ngôi sao 5 cánh khép kín, mỗi đỉnh rùa rẽ bao nhiêu độ?",
+        "options": [
+          "72°",
+          "144°",
+          "108°",
+          "120°"
+        ],
+        "answerIndex": 1,
+        "explanation": "Ngôi sao 5 cánh quay 2 vòng (720°) qua 5 đỉnh → 720 / 5 = 144°!"
+      }
+    ]
+  }
+}

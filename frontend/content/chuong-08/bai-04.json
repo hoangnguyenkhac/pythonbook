@@ -1,0 +1,454 @@
+{
+  "id": "8.4",
+  "chapterId": "chuong-08",
+  "chapterTitle": "Chương 8. Thuật toán cơ bản và ôn thi",
+  "order": 31,
+  "kind": "lesson",
+  "title": "Bài 8.4. Mảng đếm, mảng cộng dồn và độ phức tạp",
+  "subtitle": "Tổng đoạn [l, r] trong 1 phép trừ, mảng đếm tần suất và vì sao O(n) nhanh hơn O(n²)",
+  "estimatedMinutes": 25,
+  "warmup": {
+    "story": "Cho dãy 100 000 số và 100 000 câu hỏi: 'Tổng các số từ vị trí l đến r là bao nhiêu?'. Nếu mỗi câu lại chạy 1 vòng for cộng từ l đến r thì cần tới 10 TỶ phép tính (quá thời gian ngay!).",
+    "question": "Làm sao trả lời MỖI câu hỏi tổng đoạn [l, r] chỉ bằng ĐÚNG 1 PHÉP TRỪ?",
+    "options": [
+      "Không thể làm được",
+      "Tính trước mảng cộng dồn pref[i] = tổng i phần tử đầu, rồi tổng [l, r] = pref[r] - pref[l - 1]!",
+      "Sắp xếp lại mảng",
+      "Chỉ cộng 10 phần tử đầu"
+    ],
+    "answerIndex": 1,
+    "explanation": "Tuyệt chiêu Mảng cộng dồn (Prefix Sum)! Chỉ cần 1 vòng lặp chuẩn bị ban đầu (O(n)), sau đó MỖI câu hỏi trả lời tức thì O(1)!"
+  },
+  "theory": [
+    {
+      "heading": "Mảng cộng dồn, Mảng đếm và Độ phức tạp nhập môn",
+      "paragraphs": [
+        "Khi dữ liệu lớn (n = 100 000), thuật toán 2 vòng lặp lồng nhau tốn ~n² = 10 tỷ bước (chạy hàng chục giây — bị TLE quá thời gian!). Còn thuật toán 1 vòng lặp chỉ tốn ~n = 100 000 bước (chạy chưa tới 0.05 giây!).",
+        "Hai kỹ thuật tối ưu kinh điển nhất thi HSG THCS:\n1. Mảng cộng dồn (Prefix Sum): pref[0] = 0, pref[i] = pref[i-1] + a[i-1] → tổng đoạn 1-based [l..r] là pref[r] - pref[l-1].\n2. Mảng đếm / Từ điển đếm (Frequency Count): đếm cặp có tổng bằng k chỉ trong 1 vòng lặp duy nhất!"
+      ],
+      "syntax": {
+        "title": "Mảng cộng dồn trả lời tổng đoạn [l, r] trong O(1)",
+        "code": "a = [3, 1, 4, 1, 5]\npref = [0]\nfor x in a:\n    pref.append(pref[-1] + x)\n# pref = [0, 3, 4, 8, 9, 14]\n# Tổng từ phần tử thứ 2 đến thứ 4 (1 + 4 + 1 = 6):\nprint(pref[4] - pref[2 - 1])  # 9 - 3 = 6",
+        "caption": "Quy ước đánh số 1..n cho l, r thì công thức luôn là pref[r] - pref[l - 1], không bao giờ sợ lỗi chỉ số âm!"
+      },
+      "remember": [
+        "pref[0] = 0 giúp công thức pref[r] - pref[l - 1] đúng cả khi l = 1.",
+        "Đếm cặp a[i] + a[j] == k trong O(n): với mỗi x, cộng thêm so_lan.get(k - x, 0) rồi tăng so_lan[x]!",
+        "Khi n <= 1000, O(n²) ổn; khi n >= 100 000, cần thuật toán O(n) hoặc O(n log n)."
+      ],
+      "understand": [
+        "Độ phức tạp thời gian (Time Complexity) đo số bước cơ bản tăng nhanh cỡ nào khi kích thước dữ liệu n tăng lên."
+      ],
+      "commonMistakes": [
+        {
+          "wrong": "Tổng đoạn [l, r] tính bằng pref[r] - pref[l]",
+          "right": "pref[r] - pref[l - 1]",
+          "reason": "Trừ pref[l] sẽ làm mất luôn phần tử tại vị trí l!"
+        }
+      ],
+      "glossary": [
+        {
+          "term": "Prefix Sum",
+          "vietnamese": "Mảng cộng dồn",
+          "note": "Lưu tổng tiền tố để tính tổng đoạn trong O(1)."
+        },
+        {
+          "term": "Time Complexity",
+          "vietnamese": "Độ phức tạp thời gian",
+          "note": "Đánh giá tốc độ thuật toán theo kích thước đầu vào n."
+        }
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "id": "ex-84-1",
+      "title": "Trả lời nhanh nhiều truy vấn tổng đoạn",
+      "description": "Chuẩn bị pref một lần rồi trả lời mọi (l, r) tức thì.",
+      "code": "a = [2, 5, 1, 8, 3]\npref = [0]\nfor x in a:\n    pref.append(pref[-1] + x)\nfor l, r in [(1, 3), (2, 5), (4, 4)]:\n    print(f'[{l}..{r}] =', pref[r] - pref[l - 1])",
+      "lineExplanations": [
+        {
+          "line": 4,
+          "text": "pref = [0, 2, 7, 8, 16, 19]."
+        },
+        {
+          "line": 6,
+          "text": "Mỗi câu hỏi chỉ tốn đúng 1 phép trừ!"
+        }
+      ]
+    },
+    {
+      "id": "ex-84-2",
+      "title": "Đếm số cặp có tổng bằng k trong 1 vòng lặp O(n)",
+      "description": "Dùng dict đếm số lần đã thấy giá trị bù (k - x).",
+      "code": "a = [1, 5, 7, -1, 5]\nk = 6\ndem_so = {}\nket_qua = 0\nfor x in a:\n    ket_qua += dem_so.get(k - x, 0)\n    dem_so[x] = dem_so.get(x, 0) + 1\nprint(ket_qua)",
+      "lineExplanations": [
+        {
+          "line": 6,
+          "text": "Cộng số lần phần tử bù (k - x) đã xuất hiện trước đó."
+        },
+        {
+          "line": 7,
+          "text": "Ghi nhận x vừa đi qua để ghép với các phần tử phía sau."
+        }
+      ]
+    }
+  ],
+  "scene": {
+    "type": "robotCards",
+    "variant": "race",
+    "title": "Hai đội robot đua số bước: O(n) vs O(n²)",
+    "description": "Quan sát đội Xanh (1 vòng lặp) bỏ xa đội Đỏ (2 vòng lặp lồng) khi n tăng lên!",
+    "syncedCode": "# Đội Xanh: O(n)\nfor i in range(n):\n    buoc += 1\n\n# Đội Đỏ: O(n²)\nfor i in range(n):\n    for j in range(n):\n        buoc += 1",
+    "customInput": {
+      "label": "Thử tăng kích thước n (3 đến 20):",
+      "placeholder": "8",
+      "defaultValue": "8",
+      "hint": "Thử n = 15 để thấy 15 bước vs 225 bước chênh lệch cỡ nào!"
+    },
+    "params": {
+      "n": 8
+    }
+  },
+  "applyExercises": [
+    {
+      "id": "ad-84-1",
+      "type": "predict",
+      "prompt": "Cho a = [2, 4, 6, 8]. Mảng cộng dồn pref = [0, 2, 6, 12, 20]. Tổng từ vị trí 2 đến 4 (4 + 6 + 8) là pref[4] - pref[1] = mấy?",
+      "acceptedAnswers": [
+        "18"
+      ],
+      "placeholder": "Nhập tổng...",
+      "hints": [
+        "20 - 2 = ..."
+      ],
+      "explanation": "pref[4] - pref[1] = 20 - 2 = 18."
+    },
+    {
+      "id": "ad-84-2",
+      "type": "mcq",
+      "prompt": "Với n = 1000, vòng lặp O(n) chạy khoảng 1000 bước thì hai vòng lồng O(n²) chạy khoảng bao nhiêu bước?",
+      "options": [
+        "2 000",
+        "10 000",
+        "1 000 000 (1 triệu)",
+        "100"
+      ],
+      "answerIndex": 2,
+      "hints": [
+        "1000 × 1000 = ..."
+      ],
+      "explanation": "n² = 1000 × 1000 = 1 000 000 bước — gấp 1000 lần!"
+    },
+    {
+      "id": "ad-84-3",
+      "type": "fill",
+      "prompt": "Với chỉ số l, r đếm từ 1 và pref[0] = 0, tổng đoạn [l, r] bằng: pref[r] - pref[_____]",
+      "acceptedAnswers": [
+        "l - 1",
+        "l-1"
+      ],
+      "placeholder": "Điền biểu thức...",
+      "hints": [
+        "Phải trừ đi tổng phía TRƯỚC vị trí l."
+      ],
+      "explanation": "pref[r] - pref[l - 1]."
+    },
+    {
+      "id": "ad-84-4",
+      "type": "predict",
+      "prompt": "Với dãy a = [5, 2, 3, 4], mảng cộng dồn pref = [0, 5, 7, 10, 14]. Tổng đoạn [1, 2] là pref[2] - pref[0] = mấy?",
+      "acceptedAnswers": [
+        "7"
+      ],
+      "placeholder": "Nhập tổng...",
+      "hints": [
+        "7 - 0 = 7."
+      ],
+      "explanation": "5 + 2 = 7."
+    },
+    {
+      "id": "ad-84-5",
+      "type": "mcq",
+      "prompt": "Để kiểm tra nhanh có tồn tại cặp số tổng bằng k trong 100 000 số không, nên dùng cấu trúc nào?",
+      "options": [
+        "set lưu các số đã gặp (O(n))",
+        "2 vòng lặp lồng (O(n²))",
+        "Đệ quy",
+        "Chuyển sang 2D list"
+      ],
+      "answerIndex": 0,
+      "hints": [
+        "Kiểm tra (k - x) in da_gap tốn O(1)."
+      ],
+      "explanation": "Dùng set giúp chạy trong O(n)."
+    }
+  ],
+  "codingExercises": [
+    {
+      "id": "lt-84-1",
+      "level": "luyen-tap",
+      "title": "Trả lời nhiều truy vấn tổng đoạn [l, r]",
+      "prompt": "Dòng 1 nhập dãy số nguyên a. Dòng 2 nhập số truy vấn q. Tiếp theo q dòng, mỗi dòng gồm 2 số l, r (đánh số từ 1, 1 <= l <= r <= len(a)). Dùng mảng cộng dồn in tổng đoạn [l, r] cho mỗi truy vấn.",
+      "starterCode": "a = list(map(int, input().split()))\nq = int(input())\n# Lập mảng cộng dồn pref rồi trả lời q truy vấn\n",
+      "sampleInput": "3 1 4 1 5\n3\n1 3\n2 4\n1 5",
+      "tests": [
+        {
+          "input": "3 1 4 1 5\n3\n1 3\n2 4\n1 5",
+          "expected": "8\n6\n14",
+          "description": "3 truy vấn trên 5 số"
+        },
+        {
+          "input": "10\n1\n1 1",
+          "expected": "10",
+          "description": "Biên: 1 phần tử"
+        },
+        {
+          "input": "-2 5 -3 4\n2\n1 2\n2 4",
+          "expected": "3\n6",
+          "description": "Có số âm"
+        }
+      ],
+      "hints": [
+        "pref = [0]; for x in a: pref.append(pref[-1] + x).",
+        "for _ in range(q):\n    l, r = map(int, input().split())\n    print(pref[r] - pref[l - 1])",
+        "Mỗi truy vấn chạy tức thì O(1)!"
+      ],
+      "solutionCode": "a = list(map(int, input().split()))\npref = [0]\nfor x in a:\n    pref.append(pref[-1] + x)\nq = int(input())\nfor _ in range(q):\n    l, r = map(int, input().split())\n    print(pref[r] - pref[l - 1])",
+      "solutionExplanation": "Mảng cộng dồn xử lý mọi truy vấn tổng đoạn bằng 1 phép trừ."
+    },
+    {
+      "id": "lt-84-2",
+      "level": "luyen-tap",
+      "title": "Tìm giá trị xuất hiện nhiều nhất (Mảng đếm)",
+      "prompt": "Nhập 1 dòng các số nguyên. Tìm số xuất hiện nhiều lần nhất (nếu nhiều số cùng số lần lớn nhất, chọn số nhỏ nhất). In ra: <gia_tri> <so_lan>.",
+      "starterCode": "a = list(map(int, input().split()))\n",
+      "sampleInput": "4 2 4 3 2 4",
+      "tests": [
+        {
+          "input": "4 2 4 3 2 4",
+          "expected": "4 3",
+          "description": "Số 4 xuất hiện 3 lần"
+        },
+        {
+          "input": "5 2 5 2",
+          "expected": "2 2",
+          "description": "Biên hòa: 2 và 5 đều 2 lần → chọn số nhỏ hơn 2"
+        },
+        {
+          "input": "9",
+          "expected": "9 1",
+          "description": "Biên: 1 phần tử"
+        }
+      ],
+      "hints": [
+        "Đếm bằng dict, sau đó duyệt sorted(dem.keys()) để tìm giá trị có tần suất lớn nhất (gặp > chứ không >= để ưu tiên số nhỏ!).",
+        "dem = {}\nfor x in a:\n    dem[x] = dem.get(x, 0) + 1\nbest_k = min(dem)\nfor k in sorted(dem):\n    if dem[k] > dem[best_k]:\n        best_k = k\nprint(best_k, dem[best_k])",
+        "Duyệt theo khóa tăng dần giúp tự động ưu tiên số nhỏ hơn khi tần suất bằng nhau."
+      ],
+      "solutionCode": "a = list(map(int, input().split()))\ndem = {}\nfor x in a:\n    dem[x] = dem.get(x, 0) + 1\nbest_k = min(dem)\nfor k in sorted(dem):\n    if dem[k] > dem[best_k]:\n        best_k = k\nprint(best_k, dem[best_k])",
+      "solutionExplanation": "Đếm tần suất trong O(n) rồi chọn giá trị có số lần xuất hiện lớn nhất."
+    },
+    {
+      "id": "nc-84-1",
+      "level": "nang-cao",
+      "title": "Đếm số cặp (i < j) có tổng bằng k trong O(n)",
+      "prompt": "Dòng 1 nhập dãy số nguyên a. Dòng 2 nhập số nguyên k. Đếm số cặp chỉ số (i, j) với i < j sao cho a[i] + a[j] == k bằng thuật toán 1 vòng lặp (dict đếm).",
+      "starterCode": "a = list(map(int, input().split()))\nk = int(input())\n",
+      "sampleInput": "1 5 7 -1 5\n6",
+      "tests": [
+        {
+          "input": "1 5 7 -1 5\n6",
+          "expected": "3",
+          "description": "(1,5), (1,5), (7,-1) → 3 cặp"
+        },
+        {
+          "input": "3 3 3 3\n6",
+          "expected": "6",
+          "description": "Biên: 4 số 3 tạo 4*3/2 = 6 cặp"
+        },
+        {
+          "input": "1 2 3\n10",
+          "expected": "0",
+          "description": "Biên: không có cặp nào"
+        }
+      ],
+      "hints": [
+        "Với mỗi phần tử x: số phần tử trước đó ghép được với x tạo tổng k chính là dem.get(k - x, 0)!",
+        "dem = {}\nkq = 0\nfor x in a:\n    kq += dem.get(k - x, 0)\n    dem[x] = dem.get(x, 0) + 1\nprint(kq)",
+        "Thuật toán chạy cực nhanh trong O(n) kể cả với 100 000 số!"
+      ],
+      "solutionCode": "a = list(map(int, input().split()))\nk = int(input())\ndem = {}\nkq = 0\nfor x in a:\n    kq += dem.get(k - x, 0)\n    dem[x] = dem.get(x, 0) + 1\nprint(kq)",
+      "solutionExplanation": "Ghép mỗi x với số lượng (k - x) đã xuất hiện trước đó đảm bảo luôn đúng i < j."
+    },
+    {
+      "id": "sl-84-1",
+      "level": "sua-loi",
+      "title": "Sửa lỗi công thức pref[r] - pref[l] mất phần tử đầu",
+      "prompt": "Code dưới tính tổng đoạn [l, r] (đánh số từ 1) nhưng trừ nhầm pref[l] thay vì pref[l - 1]! Hãy sửa cho đúng.",
+      "starterCode": "a = list(map(int, input().split()))\npref = [0]\nfor x in a:\n    pref.append(pref[-1] + x)\nl, r = map(int, input().split())\nprint(pref[r] - pref[l])\n",
+      "sampleInput": "2 5 3 8\n2 4",
+      "tests": [
+        {
+          "input": "2 5 3 8\n2 4",
+          "expected": "16",
+          "description": "5 + 3 + 8 = 16"
+        },
+        {
+          "input": "2 5 3 8\n1 1",
+          "expected": "2",
+          "description": "Biên: đoạn 1 phần tử [1,1]"
+        },
+        {
+          "input": "2 5 3 8\n1 4",
+          "expected": "18",
+          "description": "Cả dãy"
+        }
+      ],
+      "hints": [
+        "Sửa thành pref[r] - pref[l - 1].",
+        "print(pref[r] - pref[l - 1])",
+        "Phải trừ đi tổng phía TRƯỚC vị trí l."
+      ],
+      "solutionCode": "a = list(map(int, input().split()))\npref = [0]\nfor x in a:\n    pref.append(pref[-1] + x)\nl, r = map(int, input().split())\nprint(pref[r] - pref[l - 1])",
+      "solutionExplanation": "Công thức chuẩn mảng cộng dồn 1-based."
+    },
+    {
+      "id": "ht-84-1",
+      "level": "hoan-thien",
+      "title": "Hoàn thiện tổng lớn nhất của đoạn con độ dài đúng k (Cửa sổ trượt)",
+      "prompt": "Dòng 1 nhập dãy số nguyên a. Dòng 2 nhập k (1 <= k <= len(a)). Dùng mảng cộng dồn tính tổng lớn nhất của một đoạn liên tiếp có ĐÚNG k phần tử.",
+      "starterCode": "a = list(map(int, input().split()))\nk = int(input())\npref = [0]\nfor x in a:\n    pref.append(pref[-1] + x)\n# TODO: tìm max của pref[i] - pref[i - k] với i từ k..len(a)\n",
+      "sampleInput": "2 1 5 1 3 2\n3",
+      "tests": [
+        {
+          "input": "2 1 5 1 3 2\n3",
+          "expected": "9",
+          "description": "[5, 1, 3] tổng 9"
+        },
+        {
+          "input": "-1 -2 -3\n2",
+          "expected": "-3",
+          "description": "Biên: toàn số âm -> [-1,-2] = -3"
+        },
+        {
+          "input": "4 7\n2",
+          "expected": "11",
+          "description": "Biên: k == len(a)"
+        }
+      ],
+      "hints": [
+        "best = max(pref[i] - pref[i - k] for i in range(k, len(a) + 1)).",
+        "best = max(pref[i] - pref[i - k] for i in range(k, len(a) + 1))\nprint(best)",
+        "Chạy trong đúng O(n)!"
+      ],
+      "solutionCode": "a = list(map(int, input().split()))\nk = int(input())\npref = [0]\nfor x in a:\n    pref.append(pref[-1] + x)\nbest = max(pref[i] - pref[i - k] for i in range(k, len(a) + 1))\nprint(best)",
+      "solutionExplanation": "Kết hợp mảng cộng dồn và cửa sổ độ dài k."
+    },
+    {
+      "id": "tt-84-1",
+      "level": "nang-cao",
+      "title": "Thử thách: Đếm số đoạn con [l, r] có tổng bằng 0 trong O(n)",
+      "prompt": "Nhập 1 dòng các số nguyên a. Đếm có bao nhiêu đoạn con liên tiếp có tổng đúng bằng 0 bằng mẹo mảng cộng dồn + dict đếm (gợi ý: nếu pref[r] == pref[l-1] thì đoạn [l, r] có tổng bằng 0!).",
+      "starterCode": "a = list(map(int, input().split()))\n",
+      "sampleInput": "1 -1 2 -2",
+      "tests": [
+        {
+          "input": "1 -1 2 -2",
+          "expected": "3",
+          "description": "[1,-1], [2,-2], [1,-1,2,-2] -> 3 đoạn"
+        },
+        {
+          "input": "0 0",
+          "expected": "3",
+          "description": "Biên: [0], [0], [0,0] -> 3 đoạn"
+        },
+        {
+          "input": "1 2 3",
+          "expected": "0",
+          "description": "Không có đoạn nào"
+        }
+      ],
+      "hints": [
+        "Khởi tạo dem = {0: 1}, s = 0, kq = 0; mỗi phần tử x: s += x; kq += dem.get(s, 0); dem[s] = dem.get(s, 0) + 1!",
+        "dem = {0: 1}\ns = 0\nkq = 0\nfor x in a:\n    s += x\n    kq += dem.get(s, 0)\n    dem[s] = dem.get(s, 0) + 1\nprint(kq)",
+        "Tuyệt chiêu HSG cấp tỉnh chạy trong O(n)!"
+      ],
+      "solutionCode": "a = list(map(int, input().split()))\ndem = {0: 1}\ns = 0\nkq = 0\nfor x in a:\n    s += x\n    kq += dem.get(s, 0)\n    dem[s] = dem.get(s, 0) + 1\nprint(kq)",
+      "solutionExplanation": "Hai vị trí có cùng tổng tiền tố tạo ra đoạn con tổng bằng 0."
+    }
+  ],
+  "summary": {
+    "keyCards": [
+      {
+        "title": "Mảng cộng dồn",
+        "content": "pref[r] - pref[l - 1] tính tổng đoạn trong O(1)."
+      },
+      {
+        "title": "Mảng/Dict đếm",
+        "content": "Đếm tần suất và đếm cặp tổng k chỉ trong O(n)."
+      },
+      {
+        "title": "Độ phức tạp",
+        "content": "O(n) nhanh hơn O(n²) hàng nghìn lần khi n lớn."
+      }
+    ],
+    "selfCheck": [
+      {
+        "question": "Mảng cộng dồn giúp giảm thời gian tính MỖI truy vấn tổng đoạn từ O(n) xuống bao nhiêu?",
+        "options": [
+          "O(1)",
+          "O(n²)",
+          "O(n)",
+          "Không giảm"
+        ],
+        "answerIndex": 0,
+        "explanation": "Chỉ cần 1 phép trừ duy nhất O(1)."
+      },
+      {
+        "question": "Cho a = [1, 2, 3, 4], pref[0] = 0. Giá trị pref[3] là mấy?",
+        "options": [
+          "3",
+          "6",
+          "10",
+          "4"
+        ],
+        "answerIndex": 1,
+        "explanation": "pref[3] = 1 + 2 + 3 = 6."
+      },
+      {
+        "question": "Thuật toán nào chạy NHANH HƠN khi n = 100 000?",
+        "options": [
+          "O(n²)",
+          "O(n)",
+          "Như nhau",
+          "Không so sánh được"
+        ],
+        "answerIndex": 1,
+        "explanation": "O(n) là 100 000 bước, còn O(n²) là 10 tỷ bước."
+      },
+      {
+        "question": "Để đếm số cặp a[i] + a[j] == k với n = 100 000, nên dùng cấu trúc nào?",
+        "options": [
+          "2 vòng for lồng",
+          "dict đếm số lần xuất hiện",
+          "Chuyển sang chuỗi",
+          "Đệ quy"
+        ],
+        "answerIndex": 1,
+        "explanation": "Dùng dict giúp chạy trong O(n)."
+      },
+      {
+        "question": "Với 5 số 2 giống hệt nhau [2, 2, 2, 2, 2], có bao nhiêu cặp có tổng bằng 4?",
+        "options": [
+          "5",
+          "10",
+          "25",
+          "4"
+        ],
+        "answerIndex": 1,
+        "explanation": "5 * 4 / 2 = 10 cặp."
+      }
+    ]
+  }
+}

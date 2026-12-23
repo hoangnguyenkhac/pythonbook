@@ -1,0 +1,460 @@
+{
+  "id": "5.1",
+  "chapterId": "chuong-05",
+  "chapterTitle": "Chương 5. Danh sách và các cấu trúc dữ liệu",
+  "order": 16,
+  "kind": "lesson",
+  "title": "Bài 5.1. Danh sách (list)",
+  "subtitle": "Tạo, truy cập, sửa phần tử, cắt và các thao tác append, insert, remove, pop",
+  "estimatedMinutes": 25,
+  "warmup": {
+    "story": "Cho danh sách ban đầu ds = [10, 20, 30]. Ta thực hiện 2 thao tác:",
+    "code": "ds = [10, 20, 30]\nds.append(40)\nds.pop(1)\nprint(ds)",
+    "question": "Danh sách ds sau cùng là gì?",
+    "options": [
+      "[10, 20, 40]",
+      "[10, 30, 40]",
+      "[20, 30, 40]",
+      "[10, 20, 30]"
+    ],
+    "answerIndex": 1,
+    "explanation": "append(40) thêm 40 vào cuối thành [10, 20, 30, 40]. pop(1) xóa phần tử ở chỉ số 1 (là số 20) nên còn [10, 30, 40]!"
+  },
+  "theory": [
+    {
+      "heading": "Danh sách (list) — dãy ngăn tủ linh hoạt",
+      "paragraphs": [
+        "Danh sách (list) đặt trong cặp ngoặc vuông [...], chứa được nhiều phần tử theo thứ tự và đánh chỉ số từ 0. Khác với chuỗi, danh sách CÓ THỂ thay đổi trực tiếp (mutable)!",
+        "Bốn thao tác thêm/xóa quan trọng: append(x) thêm vào cuối, insert(i, x) chèn vào vị trí i, remove(x) xóa phần tử đầu tiên có giá trị x, pop(i) xóa và trả về phần tử ở chỉ số i (không ghi i thì xóa phần tử cuối)."
+      ],
+      "syntax": {
+        "title": "Tạo và chỉnh sửa list",
+        "code": "gio = [\"Bút\", \"Vở\", \"Thước\"]\ngio.append(\"Tẩy\")     # Thêm vào cuối\ngio[0] = \"Bút chì\"    # Sửa trực tiếp vị trí 0\ngio.insert(1, \"Compa\")# Chèn vào vị trí 1\ngio.remove(\"Vở\")      # Xóa theo giá trị\ncuoi = gio.pop()      # Xóa và lấy phần tử cuối",
+        "caption": "Phân biệt rõ: remove(giá_trị) còn pop(chỉ_số)!"
+      },
+      "remember": [
+        "List dùng ngoặc vuông [], đánh chỉ số từ 0, hỗ trợ chỉ số âm và cắt lát [a:b].",
+        "append(x) thêm cuối; insert(i, x) chèn đúng vị trí i.",
+        "remove(x) xóa theo GIÁ TRỊ; pop(i) xóa theo CHỈ SỐ."
+      ],
+      "understand": [
+        "Khác với chuỗi, các phương thức như append(), pop(), remove() thay đổi TRỰC TIẾP danh sách gốc (không cần viết ds = ds.append(x) — viết thế sẽ ra None!)."
+      ],
+      "commonMistakes": [
+        {
+          "wrong": "a = a.append(5)",
+          "right": "a.append(5)",
+          "reason": "append() sửa trực tiếp a và trả về None!"
+        }
+      ],
+      "glossary": [
+        {
+          "term": "List",
+          "vietnamese": "Danh sách",
+          "note": "Cấu trúc lưu dãy phần tử có thứ tự, thay đổi được."
+        },
+        {
+          "term": "Mutable",
+          "vietnamese": "Có thể thay đổi",
+          "note": "Cho phép sửa, thêm, xóa phần tử trực tiếp."
+        }
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "id": "ex-51-1",
+      "title": "Giỏ hàng đi chợ",
+      "description": "Thêm, sửa, xóa phần tử trong danh sách.",
+      "code": "mon = [\"Cam\", \"Tao\", \"Xoai\"]\nmon.append(\"Chuoi\")\nmon[1] = \"Le\"\nmon.remove(\"Cam\")\nprint(mon)",
+      "lineExplanations": [
+        {
+          "line": 2,
+          "text": "Thêm Chuoi vào cuối."
+        },
+        {
+          "line": 3,
+          "text": "Đổi Tao (vị trí 1) thành Le."
+        },
+        {
+          "line": 4,
+          "text": "Xóa Cam theo tên."
+        }
+      ]
+    },
+    {
+      "id": "ex-51-2",
+      "title": "Xóa phần tử trùng nhưng giữ nguyên thứ tự",
+      "description": "Tạo danh sách mới kq, chỉ append khi phần tử chưa có trong kq.",
+      "code": "a = [3, 1, 3, 2, 1, 4]\nkq = []\nfor x in a:\n    if x not in kq:\n        kq.append(x)\nprint(kq)",
+      "lineExplanations": [
+        {
+          "line": 4,
+          "text": "Kiểm tra x đã xuất hiện trước đó chưa."
+        },
+        {
+          "line": 5,
+          "text": "Nếu chưa có mới thêm vào kq → [3, 1, 2, 4]."
+        }
+      ]
+    }
+  ],
+  "scene": {
+    "type": "arrayTape",
+    "variant": "listOps",
+    "title": "Dãy ngăn tủ list có đánh số",
+    "description": "Theo dõi danh sách biến đổi qua từng thao tác append, sửa a[0] và pop().",
+    "syncedCode": "a = [\"Bút\", \"Vở\", \"Thước\"]\na.append(\"Tẩy\")\na[0] = \"Bút chì\"\na.pop()",
+    "customInput": {
+      "label": "Thử nhập danh sách ban đầu (cách nhau bởi dấu cách):",
+      "placeholder": "Bút Vở Thước",
+      "defaultValue": "Bút Vở Thước",
+      "hint": "Nhập 2–5 món đồ bất kỳ."
+    },
+    "params": {}
+  },
+  "applyExercises": [
+    {
+      "id": "ad-51-1",
+      "type": "predict",
+      "prompt": "Sau 3 thao tác dưới đây, len(a) bằng mấy?",
+      "code": "a = [1, 2]\na.append(3)\na.insert(0, 9)\na.pop()\nprint(len(a))",
+      "acceptedAnswers": [
+        "3"
+      ],
+      "placeholder": "Nhập độ dài...",
+      "hints": [
+        "2 → thêm 1 (3) → chèn 1 (4) → pop 1 (3)."
+      ],
+      "explanation": "Danh sách cuối là [9, 1, 2], độ dài 3."
+    },
+    {
+      "id": "ad-51-2",
+      "type": "mcq",
+      "prompt": "Phương thức nào xóa phần tử theo GIÁ TRỊ thay vì chỉ số?",
+      "options": [
+        "pop()",
+        "remove()",
+        "append()",
+        "insert()"
+      ],
+      "answerIndex": 1,
+      "hints": [
+        "pop dùng chỉ số, phương thức kia dùng giá trị."
+      ],
+      "explanation": "remove(x) tìm và xóa phần tử đầu tiên bằng x."
+    },
+    {
+      "id": "ad-51-3",
+      "type": "mcq",
+      "prompt": "Chạy a = [1, 2]; a = a.append(3); print(a) sẽ in ra gì?",
+      "options": [
+        "[1, 2, 3]",
+        "None",
+        "[3, 1, 2]",
+        "Lỗi"
+      ],
+      "answerIndex": 1,
+      "hints": [
+        "append() trả về giá trị gì?"
+      ],
+      "explanation": "append() trả về None nên tuyệt đối không viết a = a.append(3)."
+    },
+    {
+      "id": "ad-51-4",
+      "type": "predict",
+      "prompt": "Sau a = [1, 2, 3]; a.insert(1, 9), giá trị của a[1] là mấy?",
+      "acceptedAnswers": [
+        "9"
+      ],
+      "placeholder": "Nhập số...",
+      "hints": [
+        "insert(1, 9) chèn 9 vào đúng chỉ số 1."
+      ],
+      "explanation": "a trở thành [1, 9, 2, 3] nên a[1] = 9."
+    },
+    {
+      "id": "ad-51-5",
+      "type": "mcq",
+      "prompt": "Toán tử nào kiểm tra số 5 có nằm trong danh sách a không?",
+      "options": [
+        "5 in a",
+        "a has 5",
+        "a.contains(5)",
+        "5 == a"
+      ],
+      "answerIndex": 0,
+      "hints": [
+        "Từ khóa 2 chữ cái trong tiếng Anh nghĩa là 'trong'."
+      ],
+      "explanation": "5 in a trả về True hoặc False."
+    }
+  ],
+  "codingExercises": [
+    {
+      "id": "lt-51-1",
+      "level": "luyen-tap",
+      "title": "Quản lý danh sách lớp",
+      "prompt": "Nhập n là số học sinh (dòng 1), tiếp theo là n dòng tên học sinh. Thêm bạn 'Minh' vào cuối danh sách, rồi in từng tên trên một dòng theo thứ tự đảo ngược từ cuối lên đầu.",
+      "starterCode": "n = int(input())\nds = []\nfor _ in range(n):\n    ds.append(input())\n# Thêm 'Minh' vào cuối và in ngược lại\n",
+      "sampleInput": "2\nAn\nBinh",
+      "tests": [
+        {
+          "input": "2\nAn\nBinh",
+          "expected": "Minh\nBinh\nAn",
+          "description": "2 bạn + Minh"
+        },
+        {
+          "input": "0",
+          "expected": "Minh",
+          "description": "Biên: danh sách rỗng + Minh"
+        },
+        {
+          "input": "3\nLan\nHoa\nNam",
+          "expected": "Minh\nNam\nHoa\nLan",
+          "description": "3 bạn + Minh"
+        }
+      ],
+      "hints": [
+        "Gọi ds.append('Minh'), sau đó duyệt ds[::-1].",
+        "ds.append(\"Minh\")\nfor ten in ds[::-1]:\n    print(ten)",
+        "ds[::-1] đảo ngược danh sách giống hệt chuỗi!"
+      ],
+      "solutionCode": "n = int(input())\nds = []\nfor _ in range(n):\n    ds.append(input())\nds.append(\"Minh\")\nfor ten in ds[::-1]:\n    print(ten)",
+      "solutionExplanation": "Thêm vào cuối bằng append rồi dùng lát cắt [::-1] để duyệt ngược."
+    },
+    {
+      "id": "lt-51-2",
+      "level": "luyen-tap",
+      "title": "Xóa tất cả số 0 khỏi danh sách",
+      "prompt": "Nhập 1 dòng gồm các số nguyên cách nhau bởi dấu cách. Tạo danh sách mới chỉ giữ các số KHÁC 0 và in chúng cách nhau bởi 1 dấu cách (nếu không còn số nào in 'RONG').",
+      "starterCode": "a = list(map(int, input().split()))\n",
+      "sampleInput": "0 5 0 3 2 0",
+      "tests": [
+        {
+          "input": "0 5 0 3 2 0",
+          "expected": "5 3 2",
+          "description": "Bỏ các số 0"
+        },
+        {
+          "input": "0 0 0",
+          "expected": "RONG",
+          "description": "Biên: toàn số 0"
+        },
+        {
+          "input": "1 -2 4",
+          "expected": "1 -2 4",
+          "description": "Không có số 0"
+        }
+      ],
+      "hints": [
+        "Tạo list kq = [], duyệt x trong a, nếu x != 0 thì kq.append(str(x)).",
+        "kq = [str(x) for x in a if x != 0]\nprint(\" \".join(kq) if kq else \"RONG\")",
+        "Không nên vừa duyệt a vừa remove trên chính a vì dễ bỏ sót phần tử!"
+      ],
+      "solutionCode": "a = list(map(int, input().split()))\nkq = []\nfor x in a:\n    if x != 0:\n        kq.append(str(x))\nif len(kq) == 0:\n    print(\"RONG\")\nelse:\n    print(\" \".join(kq))",
+      "solutionExplanation": "Lọc sang danh sách mới an toàn và sạch sẽ hơn nhiều."
+    },
+    {
+      "id": "nc-51-1",
+      "level": "nang-cao",
+      "title": "Xóa phần tử trùng, giữ nguyên thứ tự",
+      "prompt": "Nhập 1 dòng các số nguyên cách nhau bởi dấu cách. Loại bỏ các số xuất hiện trùng lặp nhưng vẫn GIỮ NGUYÊN thứ tự xuất hiện đầu tiên, in cách nhau bởi dấu cách.",
+      "starterCode": "a = list(map(int, input().split()))\n",
+      "sampleInput": "4 2 4 5 2 1 5",
+      "tests": [
+        {
+          "input": "4 2 4 5 2 1 5",
+          "expected": "4 2 5 1",
+          "description": "Nhiều phần tử trùng"
+        },
+        {
+          "input": "7 7 7",
+          "expected": "7",
+          "description": "Biên: tất cả giống nhau"
+        },
+        {
+          "input": "1 2 3",
+          "expected": "1 2 3",
+          "description": "Không có phần tử trùng"
+        }
+      ],
+      "hints": [
+        "Tạo kq = [], duyệt từng x trong a: nếu x not in kq thì thêm vào kq.",
+        "kq = []\nfor x in a:\n    if x not in kq:\n        kq.append(x)\nprint(*kq)",
+        "print(*kq) in tất cả phần tử của kq cách nhau bởi dấu cách!"
+      ],
+      "solutionCode": "a = list(map(int, input().split()))\nkq = []\nfor x in a:\n    if x not in kq:\n        kq.append(x)\nprint(*kq)",
+      "solutionExplanation": "Chỉ thêm vào kq khi phần tử chưa tồn tại giúp giữ nguyên thứ tự ban đầu."
+    },
+    {
+      "id": "sl-51-1",
+      "level": "sua-loi",
+      "title": "Sửa lỗi a = a.append(x) ra None",
+      "prompt": "Code dưới bị in ra None vì viết a = a.append(x)! Hãy sửa để nhập dãy số (dòng 1) và số x (dòng 2), thêm x vào cuối dãy rồi in các số cách nhau bởi dấu cách.",
+      "starterCode": "a = list(map(int, input().split()))\nx = int(input())\na = a.append(x)\nprint(*a)\n",
+      "sampleInput": "1 2 3\n4",
+      "tests": [
+        {
+          "input": "1 2 3\n4",
+          "expected": "1 2 3 4",
+          "description": "Thêm 4 vào cuối"
+        },
+        {
+          "input": "9\n0",
+          "expected": "9 0",
+          "description": "Biên: 1 phần tử + 0"
+        },
+        {
+          "input": "-1 -2\n5",
+          "expected": "-1 -2 5",
+          "description": "Có số âm"
+        }
+      ],
+      "hints": [
+        "Chỉ gọi a.append(x), KHÔNG gán a = a.append(x)!",
+        "a.append(x)\nprint(*a)",
+        "append() sửa trực tiếp trên list a."
+      ],
+      "solutionCode": "a = list(map(int, input().split()))\nx = int(input())\na.append(x)\nprint(*a)",
+      "solutionExplanation": "Bỏ phép gán a = trước append()."
+    },
+    {
+      "id": "ht-51-1",
+      "level": "hoan-thien",
+      "title": "Hoàn thiện chèn phần tử vào đầu và xóa phần tử cuối",
+      "prompt": "Nhập 1 dòng số nguyên (ít nhất 1 số). Chèn số 0 vào ĐẦU danh sách (insert), rồi xóa phần tử CUỐI (pop). In các phần tử còn lại.",
+      "starterCode": "a = list(map(int, input().split()))\n# TODO: chèn 0 vào đầu và pop phần tử cuối\n\nprint(*a)\n",
+      "sampleInput": "5 6 7",
+      "tests": [
+        {
+          "input": "5 6 7",
+          "expected": "0 5 6",
+          "description": "Chèn 0 đầu, bỏ 7 cuối"
+        },
+        {
+          "input": "9",
+          "expected": "0",
+          "description": "Biên: 1 phần tử -> còn 0"
+        },
+        {
+          "input": "1 2",
+          "expected": "0 1",
+          "description": "2 phần tử"
+        }
+      ],
+      "hints": [
+        "a.insert(0, 0) và a.pop().",
+        "a.insert(0, 0)\na.pop()",
+        "Thực hành insert() và pop() cùng lúc."
+      ],
+      "solutionCode": "a = list(map(int, input().split()))\na.insert(0, 0)\na.pop()\nprint(*a)",
+      "solutionExplanation": "Kết hợp insert(0, 0) và pop()."
+    },
+    {
+      "id": "tt-51-1",
+      "level": "nang-cao",
+      "title": "Thử thách: Xoay trái danh sách k vị trí",
+      "prompt": "Dòng 1 nhập danh sách số nguyên a. Dòng 2 nhập số nguyên không âm k. Xoay trái danh sách k bước (ví dụ [1,2,3,4,5] xoay 2 -> [3,4,5,1,2]) và in kết quả.",
+      "starterCode": "a = list(map(int, input().split()))\nk = int(input())\n",
+      "sampleInput": "1 2 3 4 5\n2",
+      "tests": [
+        {
+          "input": "1 2 3 4 5\n2",
+          "expected": "3 4 5 1 2",
+          "description": "Xoay trái 2 bước"
+        },
+        {
+          "input": "1 2 3\n5",
+          "expected": "3 1 2",
+          "description": "Biên: k > len(a) (5 % 3 = 2)"
+        },
+        {
+          "input": "7 8 9\n0",
+          "expected": "7 8 9",
+          "description": "Biên: k = 0"
+        }
+      ],
+      "hints": [
+        "Dùng k = k % len(a) rồi ghép lát cắt a[k:] + a[:k]!",
+        "k = k % len(a)\nprint(*(a[k:] + a[:k]))",
+        "Phép % len(a) xử lý gọn cả trường hợp k lớn hơn độ dài dãy!"
+      ],
+      "solutionCode": "a = list(map(int, input().split()))\nk = int(input()) % len(a)\nprint(*(a[k:] + a[:k]))",
+      "solutionExplanation": "Dùng slicing và phép chia dư xoay mảng trong 2 dòng."
+    }
+  ],
+  "summary": {
+    "keyCards": [
+      {
+        "title": "Thêm phần tử",
+        "content": "append(x) cuối dãy; insert(i, x) tại vị trí i."
+      },
+      {
+        "title": "Xóa phần tử",
+        "content": "remove(x) theo giá trị; pop(i) theo chỉ số."
+      },
+      {
+        "title": "In đẹp",
+        "content": "print(*a) in các phần tử cách nhau bởi dấu cách."
+      }
+    ],
+    "selfCheck": [
+      {
+        "question": "Cho a = [10, 20, 30]. a.pop() trả về giá trị nào?",
+        "options": [
+          "10",
+          "20",
+          "30",
+          "None"
+        ],
+        "answerIndex": 2,
+        "explanation": "pop() không truyền chỉ số sẽ xóa và trả về phần tử cuối."
+      },
+      {
+        "question": "a.insert(0, 5) đưa số 5 vào vị trí nào?",
+        "options": [
+          "Đầu danh sách",
+          "Cuối danh sách",
+          "Giữa danh sách",
+          "Báo lỗi"
+        ],
+        "answerIndex": 0,
+        "explanation": "Chỉ số 0 là đầu danh sách."
+      },
+      {
+        "question": "List khác chuỗi ở điểm quan trọng nào?",
+        "options": [
+          "List sửa trực tiếp phần tử được, chuỗi thì không",
+          "List không có len()",
+          "List đánh số từ 1",
+          "Không khác gì"
+        ],
+        "answerIndex": 0,
+        "explanation": "List là mutable, str là immutable."
+      },
+      {
+        "question": "[1, 2] + [3, 4] cho kết quả gì?",
+        "options": [
+          "[4, 6]",
+          "[1, 2, 3, 4]",
+          "10",
+          "Lỗi"
+        ],
+        "answerIndex": 1,
+        "explanation": "Phép + nối hai danh sách."
+      },
+      {
+        "question": "Lệnh nào xóa số 5 đầu tiên trong list a?",
+        "options": [
+          "a.remove(5)",
+          "a.pop(5)",
+          "a.delete(5)",
+          "a.cut(5)"
+        ],
+        "answerIndex": 0,
+        "explanation": "remove(5) xóa theo giá trị 5."
+      }
+    ]
+  }
+}

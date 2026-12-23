@@ -1,0 +1,101 @@
+{
+  "id": "PL.3",
+  "chapterId": "phu-luc",
+  "chapterTitle": "Phụ lục & 10 đề tổng hợp",
+  "order": 39,
+  "kind": "appendix",
+  "title": "Phụ lục 3. Từ điển thuật ngữ Anh – Việt",
+  "subtitle": "Giải thích dễ hiểu mọi từ tiếng Anh em gặp khi học Python",
+  "estimatedMinutes": 10,
+  "theory": [],
+  "examples": [],
+  "scene": {
+    "type": "cabinetMachine",
+    "variant": "cabinet",
+    "title": "Tủ thẻ từ điển thuật ngữ Tin học",
+    "description": "Mỗi thuật ngữ tiếng Anh đều kèm nghĩa tiếng Việt dễ nhớ!",
+    "params": {}
+  },
+  "applyExercises": [],
+  "codingExercises": [],
+  "appendixData": {
+    "kind": "glossary",
+    "glossaryRows": [
+      {
+        "term": "Algorithm",
+        "vietnamese": "Thuật toán",
+        "note": "Dãy bước rõ ràng, có kết thúc để giải bài toán."
+      },
+      {
+        "term": "Variable",
+        "vietnamese": "Biến",
+        "note": "Tên đại diện cho vùng nhớ lưu dữ liệu."
+      },
+      {
+        "term": "Data type",
+        "vietnamese": "Kiểu dữ liệu",
+        "note": "Phân loại giá trị: int, float, str, bool..."
+      },
+      {
+        "term": "Indentation",
+        "vietnamese": "Thụt lề",
+        "note": "4 dấu cách đầu dòng xác định khối lệnh trong Python."
+      },
+      {
+        "term": "Loop",
+        "vietnamese": "Vòng lặp",
+        "note": "Lặp lại khối lệnh bằng for hoặc while."
+      },
+      {
+        "term": "Infinite loop",
+        "vietnamese": "Vòng lặp vô hạn",
+        "note": "Vòng lặp không bao giờ dừng vì điều kiện luôn đúng."
+      },
+      {
+        "term": "Index / Slicing",
+        "vietnamese": "Chỉ số / Cắt lát",
+        "note": "Vị trí phần tử (từ 0) và trích đoạn [a:b:k]."
+      },
+      {
+        "term": "Mutable / Immutable",
+        "vietnamese": "Thay đổi được / Bất biến",
+        "note": "List/dict sửa được; str/tuple không sửa trực tiếp được."
+      },
+      {
+        "term": "Function",
+        "vietnamese": "Hàm",
+        "note": "Khối lệnh có tên định nghĩa bằng def để tái sử dụng."
+      },
+      {
+        "term": "Parameter / Argument",
+        "vietnamese": "Tham số / Đối số",
+        "note": "Biến nhận ở dòng def / Giá trị truyền lúc gọi hàm."
+      },
+      {
+        "term": "Recursion",
+        "vietnamese": "Đệ quy",
+        "note": "Hàm tự gọi lại chính nó với bài toán nhỏ hơn."
+      },
+      {
+        "term": "Exception",
+        "vietnamese": "Ngoại lệ",
+        "note": "Lỗi xảy ra lúc chạy, có thể bắt bằng try–except."
+      },
+      {
+        "term": "Binary Search",
+        "vietnamese": "Tìm kiếm nhị phân",
+        "note": "Chia đôi dãy đã sắp xếp để tìm cực nhanh O(log n)."
+      },
+      {
+        "term": "Prefix Sum",
+        "vietnamese": "Mảng cộng dồn",
+        "note": "Mảng tổng tiền tố giúp tính tổng đoạn trong O(1)."
+      },
+      {
+        "term": "Time Complexity",
+        "vietnamese": "Độ phức tạp thời gian",
+        "note": "Ước lượng tốc độ thuật toán khi dữ liệu n lớn."
+      }
+    ]
+  }
+}

@@ -1,0 +1,480 @@
+{
+  "id": "3.3",
+  "chapterId": "chuong-03",
+  "chapterTitle": "Chương 3. Vòng lặp",
+  "order": 12,
+  "kind": "lesson",
+  "title": "Bài 3.3. Vòng lặp while",
+  "subtitle": "Lặp khi điều kiện còn đúng, tránh lặp vô hạn và thuật toán Euclid",
+  "estimatedMinutes": 25,
+  "warmup": {
+    "story": "Bạn Hải viết chương trình đếm ngược phóng tên lửa:",
+    "code": "dem = 3\nwhile dem > 0:\n    print(dem)",
+    "question": "Điều gì sẽ xảy ra khi Hải bấm Chạy?",
+    "options": [
+      "In 3, 2, 1 rồi dừng",
+      "In số 3 mãi mãi không dừng (lặp vô hạn!)",
+      "Chỉ in số 3 một lần",
+      "Không in gì cả"
+    ],
+    "answerIndex": 1,
+    "explanation": "Hải quên giảm dem -= 1 bên trong vòng lặp! Vì dem mãi bằng 3 (> 0), điều kiện luôn đúng nên bị lặp vô hạn (infinite loop)!"
+  },
+  "theory": [
+    {
+      "heading": "Khi nào dùng while?",
+      "paragraphs": [
+        "Khi chưa biết trước chính xác số lượt lặp mà chỉ biết điều kiện để tiếp tục (ví dụ: lặp đến khi hết chữ số, lặp đến khi đoán đúng số, hoặc tìm ƯCLN), ta dùng vòng lặp while.",
+        "Nguyên tắc vàng của while: bên trong thân vòng lặp PHẢI có lệnh làm thay đổi biến điều kiện để đến một lúc nào đó điều kiện trở thành False!"
+      ],
+      "syntax": {
+        "title": "Vòng lặp while đếm ngược an toàn",
+        "code": "dem = 3\nwhile dem > 0:\n    print(dem)\n    dem -= 1       # Rất quan trọng: làm dem tiến về 0!\nprint(\"Phóng!\")",
+        "caption": "Sách có chế độ bảo vệ: nếu em lỡ viết lặp vô hạn, trình chạy sẽ tự dừng sau vài giây!"
+      },
+      "remember": [
+        "while lặp chừng nào điều kiện còn True.",
+        "Phải thay đổi biến điều kiện bên trong vòng lặp để tránh lặp vô hạn.",
+        "Đếm chữ số của n > 0: lặp while n > 0: n //= 10; dem += 1."
+      ],
+      "understand": [
+        "Thuật toán Euclid tìm ƯCLN(a, b) cực nhanh: chừng nào b != 0 thì thay a, b = b, a % b; khi b == 0 thì a chính là ƯCLN!"
+      ],
+      "commonMistakes": [
+        {
+          "wrong": "Quên cập nhật biến trong while",
+          "right": "Luôn có lệnh như dem -= 1 hoặc n //= 10",
+          "reason": "Không cập nhật sẽ tạo vòng lặp vô hạn."
+        },
+        {
+          "wrong": "while n > 0 với n = 0 (đếm chữ số ra 0)",
+          "right": "Xử lý riêng n == 0 có 1 chữ số!",
+          "reason": "Số 0 có 1 chữ số chứ không phải 0 chữ số."
+        }
+      ],
+      "glossary": [
+        {
+          "term": "while loop",
+          "vietnamese": "Vòng lặp while",
+          "note": "Lặp dựa trên điều kiện đúng/sai."
+        },
+        {
+          "term": "Infinite loop",
+          "vietnamese": "Vòng lặp vô hạn",
+          "note": "Vòng lặp có điều kiện không bao giờ thành False."
+        },
+        {
+          "term": "Euclidean algorithm",
+          "vietnamese": "Thuật toán Euclid",
+          "note": "Cách tìm ước chung lớn nhất bằng phép chia dư."
+        }
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "id": "ex-33-1",
+      "title": "Đếm số chữ số của số nguyên không âm",
+      "description": "Chia nguyên cho 10 ở mỗi lượt để bỏ dần từng chữ số.",
+      "code": "n = int(input())\nif n == 0:\n    dem = 1\nelse:\n    dem = 0\n    while n > 0:\n        dem += 1\n        n //= 10\nprint(dem)",
+      "defaultInput": "2026",
+      "lineExplanations": [
+        {
+          "line": 2,
+          "text": "Trường hợp biên: số 0 có 1 chữ số."
+        },
+        {
+          "line": 6,
+          "text": "Chừng nào n > 0 thì còn chữ số để đếm."
+        },
+        {
+          "line": 8,
+          "text": "n //= 10 bỏ chữ số hàng đơn vị để n nhỏ dần về 0."
+        }
+      ]
+    },
+    {
+      "id": "ex-33-2",
+      "title": "Ước chung lớn nhất bằng thuật toán Euclid",
+      "description": "Tìm ƯCLN(48, 18) chỉ trong 3 lượt lặp!",
+      "code": "a, b = 48, 18\nwhile b != 0:\n    a, b = b, a % b\nprint(a)",
+      "lineExplanations": [
+        {
+          "line": 2,
+          "text": "Lặp khi b khác 0."
+        },
+        {
+          "line": 3,
+          "text": "(48,18) → (18,12) → (12,6) → (6,0)."
+        },
+        {
+          "line": 4,
+          "text": "In ra ƯCLN là 6."
+        }
+      ]
+    }
+  ],
+  "scene": {
+    "type": "numberLine",
+    "variant": "wheel",
+    "title": "Bánh xe quay đến khi đèn đỏ",
+    "description": "Đèn xanh (dem > 0) bánh xe tiếp tục quay; khi dem == 0 đèn đỏ bật và vòng while dừng lại.",
+    "syncedCode": "dem = 4\nwhile dem > 0:\n    print(dem)\n    dem -= 1\nprint(\"Phóng!\")",
+    "customInput": {
+      "label": "Thử nhập số bắt đầu đếm ngược (1–8):",
+      "placeholder": "4",
+      "defaultValue": "4",
+      "hint": "Quan sát đèn xanh chuyển sang đỏ khi dem về 0."
+    },
+    "params": {
+      "start": 4
+    }
+  },
+  "applyExercises": [
+    {
+      "id": "ad-33-1",
+      "type": "mcq",
+      "prompt": "Vòng lặp nào sau đây bị LẶP VÔ HẠN?",
+      "options": [
+        "i = 1\nwhile i <= 5:\n    i += 1",
+        "i = 5\nwhile i > 0:\n    i += 1",
+        "i = 0\nwhile i > 0:\n    i -= 1",
+        "i = 10\nwhile i > 0:\n    i //= 2"
+      ],
+      "answerIndex": 1,
+      "hints": [
+        "i bắt đầu bằng 5 mà cứ tăng thêm 1 thì có bao giờ nhỏ hơn hoặc bằng 0 không?"
+      ],
+      "explanation": "i tăng 5 → 6 → 7... luôn > 0 nên vòng lặp không bao giờ dừng!"
+    },
+    {
+      "id": "ad-33-2",
+      "type": "predict",
+      "prompt": "Đoạn code dưới đây in ra số nào?",
+      "code": "n = 1234\ndem = 0\nwhile n > 0:\n    dem += 1\n    n //= 10\nprint(dem)",
+      "acceptedAnswers": [
+        "4"
+      ],
+      "placeholder": "Nhập kết quả...",
+      "hints": [
+        "1234 → 123 → 12 → 1 → 0."
+      ],
+      "explanation": "1234 có 4 chữ số nên lặp 4 lần và in 4."
+    },
+    {
+      "id": "ad-33-3",
+      "type": "predict",
+      "prompt": "ƯCLN của 36 và 24 là bao nhiêu?",
+      "acceptedAnswers": [
+        "12"
+      ],
+      "placeholder": "Nhập ƯCLN...",
+      "hints": [
+        "(36, 24) → (24, 12) → (12, 0)."
+      ],
+      "explanation": "ƯCLN(36, 24) = 12."
+    },
+    {
+      "id": "ad-33-4",
+      "type": "predict",
+      "prompt": "Đoạn code sau lặp mấy lần?",
+      "code": "x = 1\nwhile x < 10:\n    x *= 2",
+      "acceptedAnswers": [
+        "4"
+      ],
+      "placeholder": "Nhập số lượt...",
+      "hints": [
+        "1 -> 2 -> 4 -> 8 -> 16 (dừng)."
+      ],
+      "explanation": "Lặp 4 lần (x nhận 1, 2, 4, 8 rồi thành 16)."
+    },
+    {
+      "id": "ad-33-5",
+      "type": "mcq",
+      "prompt": "Để tính tổng các chữ số của số nguyên dương n bằng while, mỗi lượt ta lấy chữ số cuối bằng phép nào?",
+      "options": [
+        "n // 10",
+        "n % 10",
+        "n * 10",
+        "n - 10"
+      ],
+      "answerIndex": 1,
+      "hints": [
+        "Chia lấy dư cho 10."
+      ],
+      "explanation": "n % 10 lấy chữ số cuối, n //= 10 bỏ chữ số cuối."
+    }
+  ],
+  "codingExercises": [
+    {
+      "id": "lt-33-1",
+      "level": "luyen-tap",
+      "title": "Đếm số chữ số của n",
+      "prompt": "Nhập số nguyên không âm n. In ra số lượng chữ số của n (chú ý n = 0 có 1 chữ số!).",
+      "starterCode": "n = int(input())\n",
+      "sampleInput": "5029",
+      "tests": [
+        {
+          "input": "5029",
+          "expected": "4",
+          "description": "4 chữ số"
+        },
+        {
+          "input": "0",
+          "expected": "1",
+          "description": "Biên: số 0 có 1 chữ số"
+        },
+        {
+          "input": "7",
+          "expected": "1",
+          "description": "1 chữ số"
+        },
+        {
+          "input": "100000",
+          "expected": "6",
+          "description": "6 chữ số"
+        }
+      ],
+      "hints": [
+        "Xử lý riêng n == 0 thì in 1; nếu n > 0 thì lặp while n > 0: chia 10 và tăng dem.",
+        "if n == 0:\n    print(1)\nelse:\n    dem = 0\n    while n > 0:\n        dem += 1\n        n //= 10\n    print(dem)",
+        "Chia nguyên cho 10 sau mỗi lượt rút gọn 1 chữ số."
+      ],
+      "solutionCode": "n = int(input())\nif n == 0:\n    print(1)\nelse:\n    dem = 0\n    while n > 0:\n        dem += 1\n        n //= 10\n    print(dem)",
+      "solutionExplanation": "Kiểm tra biên n == 0 rồi dùng vòng while chia 10."
+    },
+    {
+      "id": "lt-33-2",
+      "level": "luyen-tap",
+      "title": "Trò chơi đoán số bí mật",
+      "prompt": "Dòng 1 là số bí mật s. Các dòng tiếp theo là các lần đoán của người chơi cho đến khi đoán đúng s. Với mỗi lần đoán: nếu nhỏ hơn s in 'Lon hon', lớn hơn s in 'Nho hon', bằng s in 'Dung roi!' rồi dừng.",
+      "starterCode": "s = int(input())\n# Lặp while đọc số đoán cho đến khi đúng\n",
+      "sampleInput": "10\n5\n15\n10",
+      "tests": [
+        {
+          "input": "10\n5\n15\n10",
+          "expected": "Lon hon\nNho hon\nDung roi!",
+          "description": "Đoán thấp, cao rồi đúng"
+        },
+        {
+          "input": "7\n7",
+          "expected": "Dung roi!",
+          "description": "Biên: đoán đúng ngay lần đầu"
+        },
+        {
+          "input": "20\n1\n2\n20",
+          "expected": "Lon hon\nLon hon\nDung roi!",
+          "description": "Nhiều lần đoán thấp"
+        }
+      ],
+      "hints": [
+        "Đọc số đoán d = int(input()), chừng nào d != s thì in gợi ý và đọc tiếp d.",
+        "d = int(input())\nwhile d != s:\n    if d < s:\n        print(\"Lon hon\")\n    else:\n        print(\"Nho hon\")\n    d = int(input())\nprint(\"Dung roi!\")",
+        "Đọc d mới ở cuối vòng lặp để tránh lặp vô hạn."
+      ],
+      "solutionCode": "s = int(input())\nd = int(input())\nwhile d != s:\n    if d < s:\n        print(\"Lon hon\")\n    else:\n        print(\"Nho hon\")\n    d = int(input())\nprint(\"Dung roi!\")",
+      "solutionExplanation": "Vòng while tiếp tục đến khi d == s rồi in Dung roi!."
+    },
+    {
+      "id": "nc-33-1",
+      "level": "nang-cao",
+      "title": "Tìm ƯCLN bằng thuật toán Euclid",
+      "prompt": "Nhập 2 số nguyên dương a và b (mỗi số 1 dòng). Dùng vòng while và thuật toán Euclid để in ra ước chung lớn nhất của a và b.",
+      "starterCode": "a = int(input())\nb = int(input())\n# Thuật toán Euclid\n",
+      "sampleInput": "48\n18",
+      "tests": [
+        {
+          "input": "48\n18",
+          "expected": "6",
+          "description": "ƯCLN(48, 18) = 6"
+        },
+        {
+          "input": "17\n13",
+          "expected": "1",
+          "description": "Biên: hai số nguyên tố cùng nhau"
+        },
+        {
+          "input": "100\n25",
+          "expected": "25",
+          "description": "Một số chia hết cho số kia"
+        }
+      ],
+      "hints": [
+        "Chừng nào b != 0, thay a, b = b, a % b.",
+        "while b != 0:\n    a, b = b, a % b\nprint(a)",
+        "Thuật toán Euclid chạy cực nhanh ngay cả khi a, b tới hàng tỷ!"
+      ],
+      "solutionCode": "a = int(input())\nb = int(input())\nwhile b != 0:\n    a, b = b, a % b\nprint(a)",
+      "solutionExplanation": "Dựa trên tính chất ƯCLN(a, b) = ƯCLN(b, a % b)."
+    },
+    {
+      "id": "sl-33-1",
+      "level": "sua-loi",
+      "title": "Sửa lỗi vòng while lặp vô hạn",
+      "prompt": "Code dưới bị thiếu cập nhật biến i nên lặp vô hạn! Hãy sửa để tính tổng 1 + 2 + ... + n bằng vòng while.",
+      "starterCode": "n = int(input())\ntong = 0\ni = 1\nwhile i <= n:\n    tong += i\n    # Thiếu lệnh tăng i!\nprint(tong)\n",
+      "sampleInput": "5",
+      "tests": [
+        {
+          "input": "5",
+          "expected": "15",
+          "description": "n = 5 -> 15"
+        },
+        {
+          "input": "0",
+          "expected": "0",
+          "description": "Biên: n = 0"
+        },
+        {
+          "input": "10",
+          "expected": "55",
+          "description": "n = 10 -> 55"
+        }
+      ],
+      "hints": [
+        "Thêm i += 1 bên trong vòng while.",
+        "i += 1",
+        "Luôn cập nhật biến điều kiện trong while!"
+      ],
+      "solutionCode": "n = int(input())\ntong = 0\ni = 1\nwhile i <= n:\n    tong += i\n    i += 1\nprint(tong)",
+      "solutionExplanation": "Thêm i += 1 để vòng while dừng an toàn."
+    },
+    {
+      "id": "ht-33-1",
+      "level": "hoan-thien",
+      "title": "Hoàn thiện tính tổng chữ số bằng while",
+      "prompt": "Nhập số nguyên không âm n. Hoàn thiện vòng while để tính tổng tất cả các chữ số của n.",
+      "starterCode": "n = int(input())\ntong = 0\nwhile n > 0:\n    # TODO: cộng chữ số cuối vào tong rồi bỏ chữ số cuối\n    pass\nprint(tong)\n",
+      "sampleInput": "2026",
+      "tests": [
+        {
+          "input": "2026",
+          "expected": "10",
+          "description": "2+0+2+6 = 10"
+        },
+        {
+          "input": "0",
+          "expected": "0",
+          "description": "Biên: 0"
+        },
+        {
+          "input": "999",
+          "expected": "27",
+          "description": "27"
+        }
+      ],
+      "hints": [
+        "tong += n % 10 và n //= 10.",
+        "tong += n % 10\nn //= 10",
+        "Mỗi lượt lấy % 10 rồi chia nguyên // 10."
+      ],
+      "solutionCode": "n = int(input())\ntong = 0\nwhile n > 0:\n    tong += n % 10\n    n //= 10\nprint(tong)",
+      "solutionExplanation": "Tách từng chữ số bằng while."
+    },
+    {
+      "id": "tt-33-1",
+      "level": "nang-cao",
+      "title": "Thử thách: Tìm lũy thừa nhỏ nhất của 2 lớn hơn hoặc bằng n",
+      "prompt": "Nhập số nguyên dương n. Dùng vòng while tìm và in số dạng 2^k nhỏ nhất sao cho 2^k >= n.",
+      "starterCode": "n = int(input())\n",
+      "sampleInput": "10",
+      "tests": [
+        {
+          "input": "10",
+          "expected": "16",
+          "description": "2^4 = 16 >= 10"
+        },
+        {
+          "input": "8",
+          "expected": "8",
+          "description": "Biên: 8 đã là 2^3"
+        },
+        {
+          "input": "1",
+          "expected": "1",
+          "description": "Biên: 2^0 = 1"
+        }
+      ],
+      "hints": [
+        "Khởi tạo p = 1; while p < n: p *= 2.",
+        "p = 1\nwhile p < n:\n    p *= 2\nprint(p)",
+        "Nhân đôi liên tiếp cho tới khi >= n."
+      ],
+      "solutionCode": "n = int(input())\np = 1\nwhile p < n:\n    p *= 2\nprint(p)",
+      "solutionExplanation": "Vòng while cực gọn khi chưa biết trước số mũ k."
+    }
+  ],
+  "summary": {
+    "keyCards": [
+      {
+        "title": "while",
+        "content": "Lặp khi điều kiện còn True — hợp khi chưa biết trước số lượt."
+      },
+      {
+        "title": "Tránh lặp vô hạn",
+        "content": "Luôn cập nhật biến điều kiện trong vòng lặp."
+      },
+      {
+        "title": "Euclid",
+        "content": "while b != 0: a, b = b, a % b tìm ƯCLN cực nhanh."
+      }
+    ],
+    "selfCheck": [
+      {
+        "question": "Nếu điều kiện while sai ngay từ đầu, thân vòng lặp chạy mấy lần?",
+        "options": [
+          "0 lần",
+          "1 lần",
+          "Vô hạn",
+          "Báo lỗi"
+        ],
+        "answerIndex": 0,
+        "explanation": "while kiểm tra điều kiện trước khi chạy."
+      },
+      {
+        "question": "Nguyên nhân phổ biến nhất gây lặp vô hạn là gì?",
+        "options": [
+          "Dùng số âm",
+          "Quên thay đổi biến điều kiện trong vòng while",
+          "Thiếu lệnh print",
+          "Dùng biến quá dài"
+        ],
+        "answerIndex": 1,
+        "explanation": "Biến điều kiện không đổi khiến điều kiện mãi đúng."
+      },
+      {
+        "question": "n //= 10 có tác dụng gì với số nguyên dương n?",
+        "options": [
+          "Nhân n lên 10",
+          "Bỏ chữ số hàng đơn vị của n",
+          "Lấy chữ số hàng đơn vị",
+          "Đảo ngược n"
+        ],
+        "answerIndex": 1,
+        "explanation": "Chia nguyên cho 10 bỏ chữ số cuối cùng."
+      },
+      {
+        "question": "ƯCLN(15, 25) bằng mấy?",
+        "options": [
+          "1",
+          "5",
+          "15",
+          "75"
+        ],
+        "answerIndex": 1,
+        "explanation": "5 là ước chung lớn nhất của 15 và 25."
+      },
+      {
+        "question": "Khi nào nên ưu tiên for thay vì while?",
+        "options": [
+          "Khi đã biết trước số lượt hoặc dãy giá trị cần duyệt",
+          "Khi muốn lặp vô hạn",
+          "Khi dùng số thực",
+          "Không bao giờ"
+        ],
+        "answerIndex": 0,
+        "explanation": "for gọn và an toàn hơn khi biết trước số lần lặp."
+      }
+    ]
+  }
+}

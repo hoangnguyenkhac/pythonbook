@@ -1,0 +1,500 @@
+{
+  "id": "2.3",
+  "chapterId": "chuong-02",
+  "chapterTitle": "Chương 2. Rẽ nhánh",
+  "order": 9,
+  "kind": "lesson",
+  "title": "Bài 2.3. if–elif–else và lồng nhau",
+  "subtitle": "Rẽ nhiều nhánh theo thứ tự từ trên xuống và câu lệnh if lồng nhau",
+  "estimatedMinutes": 25,
+  "warmup": {
+    "story": "Bạn Tùng viết đoạn code xếp loại học lực như sau rồi nhập diem = 9.0:",
+    "code": "diem = 9.0\nif diem >= 5:\n    print(\"Trung bình\")\nelif diem >= 8:\n    print(\"Giỏi\")",
+    "question": "Chương trình sẽ in ra chữ gì?",
+    "options": [
+      "Giỏi",
+      "Trung bình",
+      "In cả hai chữ",
+      "Không in gì"
+    ],
+    "answerIndex": 1,
+    "explanation": "Ôi không! Vì Python xét từ TRÊN xuống, gặp điều kiện đầu tiên 9.0 >= 5 ĐÚNG nên in ngay 'Trung bình' và DỪNG xét các nhánh dưới! Phải đặt ngưỡng cao (>= 8) lên trên cùng!"
+  },
+  "theory": [
+    {
+      "heading": "Chuỗi if–elif–else và tầm quan trọng của thứ tự",
+      "paragraphs": [
+        "Khi có từ 3 trường hợp trở lên, ta dùng if – elif – else (elif viết tắt của else if — 'ngược lại nếu').",
+        "Python kiểm tra từng điều kiện từ trên xuống. Ngay khi gặp điều kiện ĐÚNG đầu tiên, nó chạy nhánh đó rồi BỎ QUA toàn bộ các elif và else còn lại.",
+        "Ta cũng có thể đặt một câu lệnh if bên trong một câu lệnh if khác (gọi là rẽ nhánh lồng nhau — nested if) để kiểm tra thêm điều kiện phụ."
+      ],
+      "syntax": {
+        "title": "Xếp loại theo thứ tự từ cao xuống thấp",
+        "code": "if diem >= 8:\n    print(\"Giỏi\")\nelif diem >= 6.5:\n    print(\"Khá\")\nelif diem >= 5:\n    print(\"Trung bình\")\nelse:\n    print(\"Chưa đạt\")",
+        "caption": "Thứ tự điều kiện quyết định kết quả!"
+      },
+      "remember": [
+        "elif nghĩa là 'ngược lại nếu'. Có thể có nhiều elif.",
+        "Gặp điều kiện đúng đầu tiên là chạy rồi thoát cả chuỗi if–elif–else.",
+        "Với thang điểm/bậc giá, luôn sắp điều kiện chặt nhất (hoặc cao nhất) lên trước."
+      ],
+      "understand": [
+        "Khác biệt giữa dùng nhiều if rời nhau và if–elif–else: nhiều if rời nhau sẽ kiểm tra TẤT CẢ, còn if–elif–else chỉ chọn TỐI ĐA MỘT nhánh."
+      ],
+      "commonMistakes": [
+        {
+          "wrong": "Đặt diem >= 5 trước diem >= 8",
+          "right": "Đặt diem >= 8 trước diem >= 5",
+          "reason": "Nhánh rộng hơn đặt trên sẽ 'nuốt' luôn nhánh hẹp ở dưới."
+        },
+        {
+          "wrong": "else if diem >= 6.5:",
+          "right": "elif diem >= 6.5:",
+          "reason": "Python dùng từ khóa elif, không viết tách else if."
+        }
+      ],
+      "glossary": [
+        {
+          "term": "elif",
+          "vietnamese": "Ngược lại nếu",
+          "note": "Viết gọn của else if."
+        },
+        {
+          "term": "Nested if",
+          "vietnamese": "if lồng nhau",
+          "note": "Một lệnh if nằm trong nhánh của lệnh if khác."
+        }
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "id": "ex-23-1",
+      "title": "Xếp loại học lực",
+      "description": "Minh họa thang điểm giả định 4 mức.",
+      "code": "diem = float(input())\nif diem >= 8:\n    print(\"Gioi\")\nelif diem >= 6.5:\n    print(\"Kha\")\nelif diem >= 5:\n    print(\"Trung binh\")\nelse:\n    print(\"Chua dat\")",
+      "defaultInput": "7.2",
+      "lineExplanations": [
+        {
+          "line": 2,
+          "text": "Kiểm tra Giỏi trước (>= 8)."
+        },
+        {
+          "line": 4,
+          "text": "Chỉ tới đây khi điểm < 8, nên >= 6.5 nghĩa là từ 6.5 đến dưới 8."
+        },
+        {
+          "line": 6,
+          "text": "Điểm từ 5 đến dưới 6.5."
+        },
+        {
+          "line": 8,
+          "text": "Các trường hợp còn lại (< 5)."
+        }
+      ]
+    },
+    {
+      "id": "ex-23-2",
+      "title": "Phân loại tam giác (if lồng nhau)",
+      "description": "Kiểm tra có lập thành tam giác trước, rồi mới phân loại đều/cân/thường.",
+      "code": "a, b, c = 5, 5, 8\nif a + b > c and a + c > b and b + c > a:\n    if a == b == c:\n        print(\"Tam giac deu\")\n    elif a == b or b == c or a == c:\n        print(\"Tam giac can\")\n    else:\n        print(\"Tam giac thuong\")\nelse:\n    print(\"Khong phai tam giac\")",
+      "lineExplanations": [
+        {
+          "line": 2,
+          "text": "Điều kiện bất đẳng thức tam giác ở vòng ngoài."
+        },
+        {
+          "line": 3,
+          "text": "Tam giác đều phải xét TRƯỚC tam giác cân!"
+        },
+        {
+          "line": 5,
+          "text": "Hai cạnh bằng nhau là tam giác cân."
+        }
+      ]
+    }
+  ],
+  "scene": {
+    "type": "branchTrack",
+    "variant": "chute",
+    "title": "Máng phân loại bóng nhiều tầng",
+    "description": "Quả bóng điểm lăn qua từng cửa điều kiện từ trên xuống; khớp cửa nào rơi ngay vào ngăn đó!",
+    "syncedCode": "diem = 7.5\nif diem >= 8:\n    print(\"Giỏi\")\nelif diem >= 6.5:\n    print(\"Khá\")\nelif diem >= 5:\n    print(\"Trung bình\")\nelse:\n    print(\"Chưa đạt\")",
+    "customInput": {
+      "label": "Thử thả quả bóng điểm khác (0–10):",
+      "placeholder": "7.5",
+      "defaultValue": "7.5",
+      "hint": "Thử nhập 9, 7.5, 5.5 hoặc 4 để xem bóng rơi vào ngăn nào."
+    },
+    "params": {
+      "score": 7.5
+    }
+  },
+  "applyExercises": [
+    {
+      "id": "ad-23-1",
+      "type": "mcq",
+      "prompt": "Khi phân loại tam giác (đều, cân, thường), nên đặt điều kiện nào lên ĐẦU TIÊN?",
+      "options": [
+        "Tam giác thường",
+        "Tam giác cân",
+        "Tam giác đều",
+        "Thứ tự nào cũng được"
+      ],
+      "answerIndex": 2,
+      "hints": [
+        "Tam giác đều cũng có 2 cạnh bằng nhau nên nếu đặt 'cân' lên trước thì sao?"
+      ],
+      "explanation": "Tam giác đều là trường hợp đặc biệt của tam giác cân nên phải kiểm tra 'đều' trước!"
+    },
+    {
+      "id": "ad-23-2",
+      "type": "predict",
+      "prompt": "Nếu x = 0, đoạn code sau in ra gì?",
+      "code": "x = 0\nif x > 0:\n    print(\"Duong\")\nelif x < 0:\n    print(\"Am\")\nelse:\n    print(\"Khong\")",
+      "acceptedAnswers": [
+        "Khong"
+      ],
+      "placeholder": "Nhập kết quả...",
+      "hints": [
+        "0 > 0 sai, 0 < 0 sai → chạy nhánh else."
+      ],
+      "explanation": "Cả if và elif đều sai nên chạy else, in Khong."
+    },
+    {
+      "id": "ad-23-3",
+      "type": "fill",
+      "prompt": "Từ khóa viết gọn của 'else if' trong Python là gì?",
+      "acceptedAnswers": [
+        "elif"
+      ],
+      "placeholder": "4 chữ cái...",
+      "hints": [
+        "Ghép 2 chữ đầu của else và 2 chữ của if."
+      ],
+      "explanation": "Python dùng từ khóa elif."
+    },
+    {
+      "id": "ad-23-4",
+      "type": "mcq",
+      "prompt": "Trong 1 tháng dương lịch, tháng nào có thể có 28 hoặc 29 ngày?",
+      "options": [
+        "Tháng 1",
+        "Tháng 2",
+        "Tháng 4",
+        "Tháng 12"
+      ],
+      "answerIndex": 1,
+      "hints": [
+        "Tháng đặc biệt của năm nhuận."
+      ],
+      "explanation": "Tháng 2 có 29 ngày vào năm nhuận và 28 ngày vào năm thường."
+    },
+    {
+      "id": "ad-23-5",
+      "type": "predict",
+      "prompt": "Nếu n = 15, đoạn code sau in gì?",
+      "code": "n = 15\nif n % 3 == 0:\n    print(\"A\")\nelif n % 5 == 0:\n    print(\"B\")",
+      "acceptedAnswers": [
+        "A"
+      ],
+      "placeholder": "A hay B?",
+      "hints": [
+        "Gặp điều kiện đúng đầu tiên thì dừng!"
+      ],
+      "explanation": "15 chia hết cho 3 nên in A rồi thoát luôn, không xét elif."
+    }
+  ],
+  "codingExercises": [
+    {
+      "id": "lt-23-1",
+      "level": "luyen-tap",
+      "title": "Tính tiền điện bậc thang (bảng giá giả định)",
+      "prompt": "Nhập số kWh điện nguyên dương k. Bảng giá giả định:\n- 50 kWh đầu: 1500 đ/kWh\n- Từ kWh thứ 51 đến 100: 2000 đ/kWh\n- Trên 100 kWh: 2500 đ/kWh\nIn ra tổng số tiền (số nguyên).",
+      "starterCode": "k = int(input())\n# Tính theo từng bậc thang\n",
+      "sampleInput": "120",
+      "tests": [
+        {
+          "input": "30",
+          "expected": "45000",
+          "description": "Bậc 1: 30 * 1500"
+        },
+        {
+          "input": "80",
+          "expected": "135000",
+          "description": "Bậc 2: 50*1500 + 30*2000"
+        },
+        {
+          "input": "120",
+          "expected": "225000",
+          "description": "Bậc 3: 50*1500 + 50*2000 + 20*2500"
+        },
+        {
+          "input": "50",
+          "expected": "75000",
+          "description": "Biên đúng 50 kWh"
+        }
+      ],
+      "hints": [
+        "Chú ý: bậc thang nghĩa là 50 kWh đầu vẫn tính giá 1500, chỉ phần vượt mới tính giá cao hơn!",
+        "if k <= 50:\n    tien = k * 1500\nelif k <= 100:\n    tien = 50 * 1500 + (k - 50) * 2000\nelse:\n    tien = 50 * 1500 + 50 * 2000 + (k - 100) * 2500",
+        "Tách tiền từng bậc rồi cộng dồn giúp tránh nhầm lẫn."
+      ],
+      "solutionCode": "k = int(input())\nif k <= 50:\n    tien = k * 1500\nelif k <= 100:\n    tien = 50 * 1500 + (k - 50) * 2000\nelse:\n    tien = 50 * 1500 + 50 * 2000 + (k - 100) * 2500\nprint(tien)",
+      "solutionExplanation": "Mỗi bậc chỉ áp dụng cho phần kWh rơi vào bậc đó."
+    },
+    {
+      "id": "lt-23-2",
+      "level": "luyen-tap",
+      "title": "Xếp loại học lực",
+      "prompt": "Nhập điểm số thực d (0 đến 10). In:\n- Gioi nếu d >= 8\n- Kha nếu 6.5 <= d < 8\n- Trung binh nếu 5 <= d < 6.5\n- Chua dat nếu d < 5",
+      "starterCode": "d = float(input())\n",
+      "sampleInput": "8.0",
+      "tests": [
+        {
+          "input": "8.0",
+          "expected": "Gioi",
+          "description": "Biên 8.0 → Gioi"
+        },
+        {
+          "input": "6.5",
+          "expected": "Kha",
+          "description": "Biên 6.5 → Kha"
+        },
+        {
+          "input": "5.0",
+          "expected": "Trung binh",
+          "description": "Biên 5.0 → Trung binh"
+        },
+        {
+          "input": "4.9",
+          "expected": "Chua dat",
+          "description": "Dưới 5 → Chua dat"
+        }
+      ],
+      "hints": [
+        "Xét từ mức cao nhất (>= 8) xuống thấp dần.",
+        "if d >= 8:\n    print(\"Gioi\")\nelif d >= 6.5:\n    print(\"Kha\")\nelif d >= 5:\n    print(\"Trung binh\")\nelse:\n    print(\"Chua dat\")",
+        "Đặt đúng thứ tự giúp điều kiện elif rất gọn."
+      ],
+      "solutionCode": "d = float(input())\nif d >= 8:\n    print(\"Gioi\")\nelif d >= 6.5:\n    print(\"Kha\")\nelif d >= 5:\n    print(\"Trung binh\")\nelse:\n    print(\"Chua dat\")",
+      "solutionExplanation": "Kiểm tra lần lượt các ngưỡng từ cao xuống thấp."
+    },
+    {
+      "id": "nc-23-1",
+      "level": "nang-cao",
+      "title": "Phân loại tam giác",
+      "prompt": "Nhập 3 số nguyên dương a, b, c (mỗi số 1 dòng). In ra:\n- Khong phai tam giac (nếu không lập thành tam giác)\n- Deu (nếu 3 cạnh bằng nhau)\n- Can (nếu có đúng 2 cạnh bằng nhau)\n- Thuong (nếu 3 cạnh đôi một khác nhau)",
+      "starterCode": "a = int(input())\nb = int(input())\nc = int(input())\n",
+      "sampleInput": "5\n5\n8",
+      "tests": [
+        {
+          "input": "5\n5\n5",
+          "expected": "Deu",
+          "description": "Tam giác đều"
+        },
+        {
+          "input": "5\n5\n8",
+          "expected": "Can",
+          "description": "Tam giác cân"
+        },
+        {
+          "input": "3\n4\n5",
+          "expected": "Thuong",
+          "description": "Tam giác thường"
+        },
+        {
+          "input": "1\n2\n3",
+          "expected": "Khong phai tam giac",
+          "description": "Biên: 1+2 == 3 không tạo tam giác"
+        }
+      ],
+      "hints": [
+        "Trước tiên kiểm tra bất đẳng thức tam giác: a + b > c and a + c > b and b + c > a.",
+        "Trong nhánh đúng, xét a == b == c (Deu) trước, rồi a == b or b == c or a == c (Can), cuối cùng là Thuong.",
+        "Dùng if lồng nhau để tách rõ điều kiện tồn tại tam giác và điều kiện phân loại."
+      ],
+      "solutionCode": "a = int(input())\nb = int(input())\nc = int(input())\nif a + b > c and a + c > b and b + c > a:\n    if a == b == c:\n        print(\"Deu\")\n    elif a == b or b == c or a == c:\n        print(\"Can\")\n    else:\n        print(\"Thuong\")\nelse:\n    print(\"Khong phai tam giac\")",
+      "solutionExplanation": "Kiểm tra điều kiện tam giác trước, sau đó kiểm tra Deu trước Can."
+    },
+    {
+      "id": "sl-23-1",
+      "level": "sua-loi",
+      "title": "Sửa lỗi thứ tự điều kiện phân loại nhiệt độ",
+      "prompt": "Code dưới bị đặt sai thứ tự nên 38°C lại in 'Mat me'! Hãy sửa để: >= 35 in 'Nong', >= 20 in 'Mat me', còn lại in 'Lanh'.",
+      "starterCode": "t = int(input())\nif t >= 20:\n    print(\"Mat me\")\nelif t >= 35:\n    print(\"Nong\")\nelse:\n    print(\"Lanh\")\n",
+      "sampleInput": "38",
+      "tests": [
+        {
+          "input": "38",
+          "expected": "Nong",
+          "description": "38°C -> Nong"
+        },
+        {
+          "input": "25",
+          "expected": "Mat me",
+          "description": "25°C -> Mat me"
+        },
+        {
+          "input": "15",
+          "expected": "Lanh",
+          "description": "15°C -> Lanh"
+        }
+      ],
+      "hints": [
+        "Đưa điều kiện t >= 35 lên đầu tiên trước t >= 20!",
+        "if t >= 35:\n    print(\"Nong\")\nelif t >= 20:\n    print(\"Mat me\")\nelse:\n    print(\"Lanh\")",
+        "Xếp ngưỡng cao lên trước."
+      ],
+      "solutionCode": "t = int(input())\nif t >= 35:\n    print(\"Nong\")\nelif t >= 20:\n    print(\"Mat me\")\nelse:\n    print(\"Lanh\")",
+      "solutionExplanation": "Đảo đúng thứ tự từ cao xuống thấp."
+    },
+    {
+      "id": "ht-23-1",
+      "level": "hoan-thien",
+      "title": "Hoàn thiện bài toán FizzBuzz mini",
+      "prompt": "Nhập số nguyên dương n. Nếu chia hết cho cả 3 và 5 in 'FizzBuzz', chỉ chia hết cho 3 in 'Fizz', chỉ chia hết cho 5 in 'Buzz', còn lại in chính số n.",
+      "starterCode": "n = int(input())\n# TODO: chú ý đặt điều kiện chia hết cả 3 và 5 lên đầu!\n",
+      "sampleInput": "15",
+      "tests": [
+        {
+          "input": "15",
+          "expected": "FizzBuzz",
+          "description": "Chia hết cả 3 và 5"
+        },
+        {
+          "input": "9",
+          "expected": "Fizz",
+          "description": "Chỉ chia hết 3"
+        },
+        {
+          "input": "10",
+          "expected": "Buzz",
+          "description": "Chỉ chia hết 5"
+        },
+        {
+          "input": "7",
+          "expected": "7",
+          "description": "Không chia hết"
+        }
+      ],
+      "hints": [
+        "Kiểm tra n % 15 == 0 trước tiên.",
+        "if n % 15 == 0: print(\"FizzBuzz\")\nelif n % 3 == 0: print(\"Fizz\")\nelif n % 5 == 0: print(\"Buzz\")\nelse: print(n)",
+        "Bài phỏng vấn lập trình kinh điển!"
+      ],
+      "solutionCode": "n = int(input())\nif n % 15 == 0:\n    print(\"FizzBuzz\")\nelif n % 3 == 0:\n    print(\"Fizz\")\nelif n % 5 == 0:\n    print(\"Buzz\")\nelse:\n    print(n)",
+      "solutionExplanation": "Xét điều kiện hẹp nhất (chia hết 15) đầu tiên."
+    },
+    {
+      "id": "tt-23-1",
+      "level": "nang-cao",
+      "title": "Thử thách: Số ngày trong tháng",
+      "prompt": "Nhập tháng m (1..12) và năm y (2 dòng). In ra số ngày của tháng m trong năm y (nhớ tính năm nhuận cho tháng 2!).",
+      "starterCode": "m = int(input())\ny = int(input())\n",
+      "sampleInput": "2\n2024",
+      "tests": [
+        {
+          "input": "2\n2024",
+          "expected": "29",
+          "description": "Tháng 2 năm nhuận"
+        },
+        {
+          "input": "2\n2023",
+          "expected": "28",
+          "description": "Tháng 2 năm thường"
+        },
+        {
+          "input": "4\n2026",
+          "expected": "30",
+          "description": "Tháng 4 có 30 ngày"
+        },
+        {
+          "input": "7\n2026",
+          "expected": "31",
+          "description": "Tháng 7 có 31 ngày"
+        }
+      ],
+      "hints": [
+        "Tháng 4, 6, 9, 11 có 30 ngày; tháng 2 có 29 nếu nhuận ngược lại 28; còn lại 31.",
+        "if m in (4, 6, 9, 11): print(30)\nelif m == 2:\n    nhuan = (y % 400 == 0) or (y % 4 == 0 and y % 100 != 0)\n    print(29 if nhuan else 28)\nelse: print(31)",
+        "Kết hợp if–elif–else và công thức năm nhuận."
+      ],
+      "solutionCode": "m = int(input())\ny = int(input())\nif m in (4, 6, 9, 11):\n    print(30)\nelif m == 2:\n    if (y % 400 == 0) or (y % 4 == 0 and y % 100 != 0):\n        print(29)\n    else:\n        print(28)\nelse:\n    print(31)",
+      "solutionExplanation": "Phân loại tháng bằng if–elif–else lồng nhau."
+    }
+  ],
+  "summary": {
+    "keyCards": [
+      {
+        "title": "if–elif–else",
+        "content": "Xét từ trên xuống, gặp điều kiện đúng đầu tiên thì dừng."
+      },
+      {
+        "title": "Thứ tự điều kiện",
+        "content": "Luôn đặt trường hợp chặt/cao nhất lên trên."
+      },
+      {
+        "title": "if lồng nhau",
+        "content": "Mỗi tầng lồng nhau thụt thêm 4 dấu cách."
+      }
+    ],
+    "selfCheck": [
+      {
+        "question": "Một chuỗi if–elif–else có thể có bao nhiêu nhánh elif?",
+        "options": [
+          "Tối đa 1",
+          "Tối đa 2",
+          "Bao nhiêu cũng được",
+          "Không được có"
+        ],
+        "answerIndex": 2,
+        "explanation": "Có thể có 0, 1 hoặc nhiều nhánh elif."
+      },
+      {
+        "question": "Khi 2 nhánh elif đều có điều kiện đúng, nhánh nào chạy?",
+        "options": [
+          "Nhánh ở trên cùng",
+          "Nhánh ở dưới cùng",
+          "Cả hai",
+          "Báo lỗi"
+        ],
+        "answerIndex": 0,
+        "explanation": "Chỉ nhánh đúng ĐẦU TIÊN từ trên xuống được chạy."
+      },
+      {
+        "question": "Ba cạnh 2, 3, 6 có tạo thành tam giác không?",
+        "options": [
+          "Có, tam giác thường",
+          "Không vì 2 + 3 < 6",
+          "Có, tam giác cân",
+          "Không xác định"
+        ],
+        "answerIndex": 1,
+        "explanation": "Tổng hai cạnh bất kỳ phải lớn hơn cạnh còn lại."
+      },
+      {
+        "question": "Nhánh else nằm ở vị trí nào?",
+        "options": [
+          "Đầu tiên",
+          "Giữa các elif",
+          "Cuối cùng",
+          "Đâu cũng được"
+        ],
+        "answerIndex": 2,
+        "explanation": "else luôn đứng cuối cùng để đón các trường hợp còn lại."
+      },
+      {
+        "question": "Nếu thay elif bằng if riêng biệt thì điều gì đổi?",
+        "options": [
+          "Không đổi gì",
+          "Nhiều nhánh có thể cùng chạy",
+          "Báo lỗi cú pháp",
+          "Chạy nhanh hơn"
+        ],
+        "answerIndex": 1,
+        "explanation": "Các lệnh if độc lập đều được kiểm tra hết."
+      }
+    ]
+  }
+}

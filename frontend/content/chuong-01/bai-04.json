@@ -1,0 +1,476 @@
+{
+  "id": "1.4",
+  "chapterId": "chuong-01",
+  "chapterTitle": "Chương 1. Biến, dữ liệu và phép toán",
+  "order": 6,
+  "kind": "lesson",
+  "title": "Bài 1.4. Phép toán",
+  "subtitle": "Các phép + - * / // % **, thứ tự ưu tiên, += và số thực 0.1 + 0.2",
+  "estimatedMinutes": 20,
+  "warmup": {
+    "story": "Có 17 viên kẹo chia đều vào 5 đĩa. Bạn muốn biết mỗi đĩa được mấy viên nguyên và dư ra mấy viên.",
+    "code": "print(17 // 5)\nprint(17 % 5)",
+    "question": "Hai dòng trên in ra lần lượt hai số nào?",
+    "options": [
+      "3.4 và 2",
+      "3 và 2",
+      "2 và 3",
+      "4 và 1"
+    ],
+    "answerIndex": 1,
+    "explanation": "17 chia 5 được thương nguyên 3 (17 // 5 = 3) và còn dư 2 viên (17 % 5 = 2)!"
+  },
+  "theory": [
+    {
+      "heading": "Các phép toán số học và thứ tự ưu tiên",
+      "paragraphs": [
+        "Ngoài cộng (+), trừ (-), nhân (*), chia (/), Python có 3 phép cực kỳ hữu ích: chia lấy nguyên (//), chia lấy dư (%) và lũy thừa (**).",
+        "Thứ tự ưu tiên giống Toán học: ngoặc () trước → lũy thừa ** → nhân chia (*, /, //, %) → cộng trừ (+, -). Ta cũng có phép gán rút gọn như x += 3 (tức là x = x + 3)."
+      ],
+      "syntax": {
+        "title": "Phép chia và lũy thừa trong Python",
+        "code": "print(17 / 5)    # 3.4 (luôn ra float)\nprint(17 // 5)   # 3   (thương nguyên)\nprint(17 % 5)    # 2   (số dư)\nprint(2 ** 3)    # 8   (2 mũ 3)\nx = 10\nx += 5           # x trở thành 15",
+        "caption": "Lưu ý: 10 / 2 cũng cho ra 5.0 (số thực float)!"
+      },
+      "remember": [
+        "/ luôn cho kết quả số thực (float), ví dụ 6 / 2 = 3.0.",
+        "// chia lấy phần nguyên; % chia lấy số dư; ** là lũy thừa.",
+        "x += k tương đương x = x + k (tương tự -=, *=)."
+      ],
+      "understand": [
+        "Máy tính lưu số thực theo hệ nhị phân nên 0.1 + 0.2 thực tế ra 0.30000000000000004 (không đúng bằng 0.3!). Vì vậy khi so sánh số thực ta thường làm tròn hoặc kiểm tra sai số nhỏ.",
+        "Phép % 10 lấy chữ số hàng đơn vị của số nguyên dương, còn // 10 bỏ chữ số hàng đơn vị!"
+      ],
+      "commonMistakes": [
+        {
+          "wrong": "2 ^ 3 (tưởng là 2 mũ 3)",
+          "right": "2 ** 3",
+          "reason": "Trong Python lũy thừa là ** (còn ^ là phép XOR nhị phân)."
+        },
+        {
+          "wrong": "0.1 + 0.2 == 0.3",
+          "right": "round(0.1 + 0.2, 2) == 0.3",
+          "reason": "Sai số dấu phẩy động của số thực nhị phân."
+        }
+      ],
+      "glossary": [
+        {
+          "term": "Floor division (//)",
+          "vietnamese": "Chia lấy nguyên",
+          "note": "Lấy phần thương nguyên làm tròn xuống."
+        },
+        {
+          "term": "Modulo (%)",
+          "vietnamese": "Chia lấy dư",
+          "note": "Lấy phần dư của phép chia."
+        },
+        {
+          "term": "Exponentiation (**)",
+          "vietnamese": "Lũy thừa",
+          "note": "a ** b là a mũ b."
+        }
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "id": "ex-14-1",
+      "title": "Đổi giây sang giờ, phút, giây",
+      "description": "Ứng dụng thực tế của // và %.",
+      "code": "s = 3665\ngio = s // 3600\ncon_lai = s % 3600\nphut = con_lai // 60\ngiay = con_lai % 60\nprint(gio, phut, giay)",
+      "lineExplanations": [
+        {
+          "line": 2,
+          "text": "1 giờ = 3600 giây → chia nguyên lấy số giờ (1)."
+        },
+        {
+          "line": 3,
+          "text": "Số giây còn dư sau khi tách giờ (65)."
+        },
+        {
+          "line": 4,
+          "text": "Chia nguyên cho 60 lấy số phút (1)."
+        },
+        {
+          "line": 5,
+          "text": "Phần dư còn lại chính là số giây (5)."
+        }
+      ]
+    },
+    {
+      "id": "ex-14-2",
+      "title": "Bí mật của 0.1 + 0.2",
+      "description": "Xem tận mắt sai số nhỏ của số thực trong máy tính.",
+      "code": "print(0.1 + 0.2)\nprint(0.1 + 0.2 == 0.3)\nprint(round(0.1 + 0.2, 2) == 0.3)",
+      "lineExplanations": [
+        {
+          "line": 1,
+          "text": "In ra 0.30000000000000004!"
+        },
+        {
+          "line": 2,
+          "text": "So sánh == trực tiếp trả về False."
+        },
+        {
+          "line": 3,
+          "text": "Làm tròn bằng round(..., 2) trả về True."
+        }
+      ]
+    }
+  ],
+  "scene": {
+    "type": "variableBoxes",
+    "variant": "candy",
+    "title": "Chia kẹo vào đĩa — Thương // và Số dư %",
+    "description": "Quan sát viên kẹo chia đều vào các đĩa và phần dư nằm ở khay ngoài.",
+    "syncedCode": "keo = 17\ndia = 5\nmoi_dia = keo // dia\ncon_du = keo % dia",
+    "customInput": {
+      "label": "Thử nhập: số_kẹo số_đĩa (ví dụ 23 4):",
+      "placeholder": "17 5",
+      "defaultValue": "17 5",
+      "hint": "Nhập hai số nguyên dương cách nhau bởi dấu cách."
+    },
+    "params": {
+      "total": 17,
+      "plates": 5
+    }
+  },
+  "applyExercises": [
+    {
+      "id": "ad-14-1",
+      "type": "predict",
+      "prompt": "Kết quả của biểu thức 2 + 3 * 4 ** 2 là bao nhiêu?",
+      "code": "print(2 + 3 * 4 ** 2)",
+      "acceptedAnswers": [
+        "50"
+      ],
+      "placeholder": "Nhập kết quả...",
+      "hints": [
+        "Tính 4 ** 2 = 16 trước, rồi nhân 3 được 48, cuối cùng cộng 2."
+      ],
+      "explanation": "4**2 = 16 → 3*16 = 48 → 2 + 48 = 50."
+    },
+    {
+      "id": "ad-14-2",
+      "type": "predict",
+      "prompt": "Giá trị của 25 % 4 là bao nhiêu?",
+      "acceptedAnswers": [
+        "1"
+      ],
+      "placeholder": "Nhập số dư...",
+      "hints": [
+        "25 = 4 * 6 + 1."
+      ],
+      "explanation": "25 chia 4 được 6 dư 1."
+    },
+    {
+      "id": "ad-14-3",
+      "type": "mcq",
+      "prompt": "Kết quả của phép chia 8 / 2 trong Python là gì?",
+      "options": [
+        "4 (kiểu int)",
+        "4.0 (kiểu float)",
+        "0",
+        "Báo lỗi"
+      ],
+      "answerIndex": 1,
+      "hints": [
+        "Phép / trong Python luôn trả về số thực!"
+      ],
+      "explanation": "8 / 2 cho 4.0 (float). Nếu muốn số nguyên 4 hãy dùng 8 // 2."
+    },
+    {
+      "id": "ad-14-4",
+      "type": "predict",
+      "prompt": "Kết quả của 2 ** 3 ** 2 (ưu tiên từ phải sang trái) là gì? (Tính 3**2 trước!)",
+      "acceptedAnswers": [
+        "512"
+      ],
+      "placeholder": "Nhập số...",
+      "hints": [
+        "3 ** 2 = 9, sau đó 2 ** 9 = 512."
+      ],
+      "explanation": "Lũy thừa ** kết hợp từ phải sang trái: 2 ** (3 ** 2) = 512."
+    },
+    {
+      "id": "ad-14-5",
+      "type": "predict",
+      "prompt": "Giá trị của 100 % 10 là bao nhiêu?",
+      "acceptedAnswers": [
+        "0"
+      ],
+      "placeholder": "Nhập số...",
+      "hints": [
+        "100 chia hết cho 10."
+      ],
+      "explanation": "Chia hết nên số dư bằng 0."
+    }
+  ],
+  "codingExercises": [
+    {
+      "id": "lt-14-1",
+      "level": "luyen-tap",
+      "title": "Đổi giây sang giờ, phút, giây",
+      "prompt": "Nhập số nguyên không âm s là tổng số giây. In ra 3 số: giờ, phút, giây trên cùng một dòng cách nhau bởi dấu cách.",
+      "starterCode": "s = int(input())\n# Tách giờ, phút, giây bằng // và %\n",
+      "sampleInput": "3665",
+      "tests": [
+        {
+          "input": "3665",
+          "expected": "1 1 5",
+          "description": "3665 giây = 1h 1m 5s"
+        },
+        {
+          "input": "0",
+          "expected": "0 0 0",
+          "description": "Biên: 0 giây"
+        },
+        {
+          "input": "7320",
+          "expected": "2 2 0",
+          "description": "Không dư giây"
+        }
+      ],
+      "hints": [
+        "1 giờ = 3600 giây, 1 phút = 60 giây.",
+        "gio = s // 3600\nphut = (s % 3600) // 60\ngiay = s % 60\nprint(gio, phut, giay)",
+        "Chia nguyên cho 3600 lấy giờ, lấy dư rồi chia 60 lấy phút, cuối cùng % 60 lấy giây."
+      ],
+      "solutionCode": "s = int(input())\ngio = s // 3600\nphut = (s % 3600) // 60\ngiay = s % 60\nprint(gio, phut, giay)",
+      "solutionExplanation": "Kết hợp // và % để phân tách từng đơn vị thời gian."
+    },
+    {
+      "id": "lt-14-2",
+      "level": "luyen-tap",
+      "title": "Chia kẹo cho các bạn",
+      "prompt": "Nhập số kẹo k và số bạn n (n > 0, mỗi số 1 dòng). In ra 2 số trên cùng dòng: mỗi bạn nhận được bao nhiêu viên và còn dư bao nhiêu viên.",
+      "starterCode": "k = int(input())\nn = int(input())\n",
+      "sampleInput": "17\n5",
+      "tests": [
+        {
+          "input": "17\n5",
+          "expected": "3 2",
+          "description": "17 chia 5 được 3 dư 2"
+        },
+        {
+          "input": "20\n4",
+          "expected": "5 0",
+          "description": "Chia hết, dư 0"
+        },
+        {
+          "input": "3\n7",
+          "expected": "0 3",
+          "description": "Biên: kẹo ít hơn số bạn"
+        }
+      ],
+      "hints": [
+        "Mỗi bạn được k // n viên, dư k % n viên.",
+        "print(k // n, k % n)",
+        "Dùng trực tiếp // và %."
+      ],
+      "solutionCode": "k = int(input())\nn = int(input())\nprint(k // n, k % n)",
+      "solutionExplanation": "Thương nguyên là k // n, phần dư là k % n."
+    },
+    {
+      "id": "nc-14-1",
+      "level": "nang-cao",
+      "title": "Tổng các chữ số của số có 3 chữ số",
+      "prompt": "Nhập một số nguyên dương n có đúng 3 chữ số (từ 100 đến 999). Tính và in ra tổng 3 chữ số của n.",
+      "starterCode": "n = int(input())\n# Tách hàng trăm, hàng chục, hàng đơn vị bằng // và %\n",
+      "sampleInput": "475",
+      "tests": [
+        {
+          "input": "475",
+          "expected": "16",
+          "description": "4 + 7 + 5 = 16"
+        },
+        {
+          "input": "100",
+          "expected": "1",
+          "description": "Biên nhỏ nhất: 100 → 1"
+        },
+        {
+          "input": "999",
+          "expected": "27",
+          "description": "Biên lớn nhất: 999 → 27"
+        }
+      ],
+      "hints": [
+        "Hàng trăm = n // 100, hàng đơn vị = n % 10.",
+        "tram = n // 100\nchuc = (n // 10) % 10\ndon_vi = n % 10\nprint(tram + chuc + don_vi)",
+        "n // 10 bỏ chữ số cuối, lấy % 10 lần nữa ra chữ số hàng chục."
+      ],
+      "solutionCode": "n = int(input())\ntram = n // 100\nchuc = (n // 10) % 10\ndon_vi = n % 10\nprint(tram + chuc + don_vi)",
+      "solutionExplanation": "Kỹ thuật tách chữ số bằng // 10 và % 10 dùng rất nhiều trong đề thi Tin học!"
+    },
+    {
+      "id": "sl-14-1",
+      "level": "sua-loi",
+      "title": "Sửa lỗi chia lấy nguyên bị ra số thực",
+      "prompt": "Có n viên bi chia đều cho 4 bạn. Code dưới dùng '/' nên ra số thập phân! Hãy sửa để in số bi nguyên mỗi bạn nhận được.",
+      "starterCode": "n = int(input())\nprint(n / 4)\n",
+      "sampleInput": "15",
+      "tests": [
+        {
+          "input": "15",
+          "expected": "3",
+          "description": "15 // 4 = 3"
+        },
+        {
+          "input": "8",
+          "expected": "2",
+          "description": "8 // 4 = 2"
+        },
+        {
+          "input": "3",
+          "expected": "0",
+          "description": "Biên: 3 // 4 = 0"
+        }
+      ],
+      "hints": [
+        "Đổi / thành // để chia lấy phần nguyên.",
+        "print(n // 4)",
+        "// luôn trả về thương nguyên."
+      ],
+      "solutionCode": "n = int(input())\nprint(n // 4)",
+      "solutionExplanation": "Dùng // thay cho /."
+    },
+    {
+      "id": "ht-14-1",
+      "level": "hoan-thien",
+      "title": "Hoàn thiện tính số trang sách cần in",
+      "prompt": "Có n bài tập, mỗi trang in tối đa k bài (n >= 1, k >= 1, 2 dòng). Hoàn thiện công thức tính số trang tối thiểu cần dùng (mẹo: (n + k - 1) // k!).",
+      "starterCode": "n = int(input())\nk = int(input())\n# TODO: tính số trang tối thiểu cần dùng\n",
+      "sampleInput": "10\n3",
+      "tests": [
+        {
+          "input": "10\n3",
+          "expected": "4",
+          "description": "10 bài, 3 bài/trang -> 4 trang"
+        },
+        {
+          "input": "9\n3",
+          "expected": "3",
+          "description": "Biên chia hết: 9/3 = 3 trang"
+        },
+        {
+          "input": "1\n5",
+          "expected": "1",
+          "description": "Biên: 1 bài -> 1 trang"
+        }
+      ],
+      "hints": [
+        "Công thức làm tròn lên nguyên cực hay: (n + k - 1) // k!",
+        "print((n + k - 1) // k)",
+        "Tránh được cả if lẫn số thực!"
+      ],
+      "solutionCode": "n = int(input())\nk = int(input())\nprint((n + k - 1) // k)",
+      "solutionExplanation": "Mẹo chia nguyên làm tròn lên rất phổ biến trong thi Tin học."
+    },
+    {
+      "id": "tt-14-1",
+      "level": "nang-cao",
+      "title": "Thử thách: Đảo ngược số có 3 chữ số",
+      "prompt": "Nhập số nguyên dương n có đúng 3 chữ số (100..999, chữ số cuối khác 0). Tách chữ số bằng // và % rồi in số đảo ngược của n.",
+      "starterCode": "n = int(input())\n",
+      "sampleInput": "475",
+      "tests": [
+        {
+          "input": "475",
+          "expected": "574",
+          "description": "475 -> 574"
+        },
+        {
+          "input": "123",
+          "expected": "321",
+          "description": "123 -> 321"
+        },
+        {
+          "input": "901",
+          "expected": "109",
+          "description": "Biên có chữ số 0 ở giữa"
+        }
+      ],
+      "hints": [
+        "a = n // 100, b = (n // 10) % 10, c = n % 10 -> số đảo là c * 100 + b * 10 + a.",
+        "a = n // 100\nb = (n // 10) % 10\nc = n % 10\nprint(c * 100 + b * 10 + a)",
+        "Ghép ngược 3 chữ số lại thành số nguyên mới."
+      ],
+      "solutionCode": "n = int(input())\na = n // 100\nb = (n // 10) % 10\nc = n % 10\nprint(c * 100 + b * 10 + a)",
+      "solutionExplanation": "Tách và ghép ngược 3 chữ số bằng // và %."
+    }
+  ],
+  "summary": {
+    "keyCards": [
+      {
+        "title": "3 phép đặc biệt",
+        "content": "// chia nguyên, % chia dư, ** lũy thừa."
+      },
+      {
+        "title": "Thứ tự ưu tiên",
+        "content": "() → ** → *, /, //, % → +, -."
+      },
+      {
+        "title": "Số thực",
+        "content": "Phép / luôn ra float; 0.1 + 0.2 có sai số nhỏ nên nhớ round()."
+      }
+    ],
+    "selfCheck": [
+      {
+        "question": "19 // 4 bằng mấy?",
+        "options": [
+          "4.75",
+          "4",
+          "3",
+          "5"
+        ],
+        "answerIndex": 1,
+        "explanation": "Thương nguyên của 19 chia 4 là 4."
+      },
+      {
+        "question": "19 % 4 bằng mấy?",
+        "options": [
+          "4",
+          "3",
+          "1",
+          "0"
+        ],
+        "answerIndex": 1,
+        "explanation": "19 = 4 * 4 + 3 nên dư 3."
+      },
+      {
+        "question": "3 ** 2 bằng mấy?",
+        "options": [
+          "6",
+          "9",
+          "8",
+          "5"
+        ],
+        "answerIndex": 1,
+        "explanation": "3 ** 2 là 3 mũ 2 = 9."
+      },
+      {
+        "question": "Nếu x = 5, sau lệnh x += 3 thì x bằng?",
+        "options": [
+          "3",
+          "5",
+          "8",
+          "15"
+        ],
+        "answerIndex": 2,
+        "explanation": "x += 3 nghĩa là x = x + 3 = 8."
+      },
+      {
+        "question": "Chữ số hàng đơn vị của số dương n là biểu thức nào?",
+        "options": [
+          "n // 10",
+          "n % 10",
+          "n / 10",
+          "n ** 10"
+        ],
+        "answerIndex": 1,
+        "explanation": "Chia lấy dư cho 10 luôn cho chữ số tận cùng."
+      }
+    ]
+  }
+}

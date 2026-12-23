@@ -1,0 +1,494 @@
+{
+  "id": "1.1",
+  "chapterId": "chuong-01",
+  "chapterTitle": "Chương 1. Biến, dữ liệu và phép toán",
+  "order": 3,
+  "kind": "lesson",
+  "title": "Bài 1.1. Biến và phép gán",
+  "subtitle": "Hộp đựng giá trị, quy tắc đặt tên biến và hoán đổi a, b = b, a",
+  "estimatedMinutes": 20,
+  "warmup": {
+    "story": "Hãy tưởng tượng x là một chiếc hộp dán nhãn trên bàn. Ta chạy lần lượt 2 lệnh:",
+    "code": "x = 5\nx = x + 3\nprint(x)",
+    "question": "Màn hình sẽ in ra số nào?",
+    "options": [
+      "5",
+      "3",
+      "8",
+      "Báo lỗi vì x không thể bằng x + 3"
+    ],
+    "answerIndex": 2,
+    "explanation": "Trong Python, dấu = là PHÉP GÁN (không phải dấu bằng trong Toán!). Máy tính tính vế phải (5 + 3 = 8) trước rồi cất số 8 vào lại hộp x."
+  },
+  "theory": [
+    {
+      "heading": "Biến là gì và phép gán =",
+      "paragraphs": [
+        "Biến (variable) giống như một chiếc hộp có dán nhãn tên để cất giữ dữ liệu. Khi gán giá trị mới cho cùng một biến, giá trị mới sẽ thay thế giá trị cũ.",
+        "Python còn cho phép gán nhiều biến trên cùng một dòng, rất tiện để đổi chỗ hai biến: a, b = b, a."
+      ],
+      "syntax": {
+        "title": "Gán giá trị và hoán đổi",
+        "code": "a = 5\nb = 9\na, b = b, a   # Đổi chỗ giá trị hai hộp a và b\nprint(a, b)   # 9 5",
+        "caption": "Vế phải luôn được tính xong trước rồi mới gán sang vế trái."
+      },
+      "remember": [
+        "Tên biến chỉ gồm chữ cái, chữ số và gạch dưới (_), KHÔNG bắt đầu bằng chữ số và KHÔNG có dấu cách.",
+        "Không đặt tên biến trùng từ khóa Python (như if, for, while, class).",
+        "Dấu = nghĩa là gán giá trị bên phải vào biến bên trái.",
+        "Gán giá trị mới sẽ ghi đè (thay thế) giá trị cũ."
+      ],
+      "understand": [
+        "Trong Toán học x = x + 1 là vô lý, nhưng trong lập trình nó có nghĩa là 'lấy giá trị hiện tại của x cộng thêm 1 rồi lưu lại vào x'.",
+        "Lệnh a, b = b, a giúp đổi chỗ hai biến mà không cần biến tạm."
+      ],
+      "commonMistakes": [
+        {
+          "wrong": "1diem = 10",
+          "right": "diem_1 = 10",
+          "reason": "Tên biến không được bắt đầu bằng chữ số."
+        },
+        {
+          "wrong": "ho ten = 'An'",
+          "right": "ho_ten = 'An'",
+          "reason": "Tên biến không được chứa dấu cách, hãy dùng gạch dưới _."
+        },
+        {
+          "wrong": "5 = x",
+          "right": "x = 5",
+          "reason": "Tên biến luôn nằm bên trái dấu =."
+        }
+      ],
+      "glossary": [
+        {
+          "term": "Variable",
+          "vietnamese": "Biến",
+          "note": "Tên gọi đại diện cho ô nhớ lưu giá trị."
+        },
+        {
+          "term": "Assignment",
+          "vietnamese": "Phép gán",
+          "note": "Đưa giá trị vào biến bằng dấu =."
+        },
+        {
+          "term": "Swap",
+          "vietnamese": "Hoán đổi",
+          "note": "Đổi chỗ giá trị giữa hai biến."
+        }
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "id": "ex-11-1",
+      "title": "Gán mới thay giá trị cũ",
+      "description": "Theo dõi giá trị trong hộp diem qua từng dòng lệnh.",
+      "code": "diem = 7\nprint(diem)\ndiem = 10\nprint(diem)",
+      "lineExplanations": [
+        {
+          "line": 1,
+          "text": "Tạo hộp diem và đặt số 7 vào."
+        },
+        {
+          "line": 2,
+          "text": "In ra 7."
+        },
+        {
+          "line": 3,
+          "text": "Đặt số 10 vào hộp diem (số 7 cũ bị thay thế)."
+        },
+        {
+          "line": 4,
+          "text": "In ra 10."
+        }
+      ]
+    },
+    {
+      "id": "ex-11-2",
+      "title": "Đổi chỗ hai biến cực gọn",
+      "description": "Cách hoán đổi đặc trưng của Python.",
+      "code": "a = 5\nb = 9\na, b = b, a\nprint(a, b)",
+      "lineExplanations": [
+        {
+          "line": 1,
+          "text": "Hộp a chứa 5."
+        },
+        {
+          "line": 2,
+          "text": "Hộp b chứa 9."
+        },
+        {
+          "line": 3,
+          "text": "Đọc cặp (9, 5) rồi đặt đồng thời vào a và b."
+        },
+        {
+          "line": 4,
+          "text": "In ra: 9 5."
+        }
+      ]
+    }
+  ],
+  "scene": {
+    "type": "variableBoxes",
+    "variant": "swap",
+    "title": "Hộp biến có dán nhãn & hoán đổi",
+    "description": "Giá trị bay vào từng hộp theo từng dòng lệnh gán.",
+    "syncedCode": "a = 5\nb = 9\na, b = b, a\nprint(a, b)",
+    "customInput": {
+      "label": "Thử hai số a và b (cách nhau bằng dấu cách):",
+      "placeholder": "5 9",
+      "defaultValue": "5 9",
+      "hint": "Ví dụ: 12 34 rồi bấm Thử ngay."
+    },
+    "params": {
+      "a": 5,
+      "b": 9
+    }
+  },
+  "applyExercises": [
+    {
+      "id": "ad-11-1",
+      "type": "mcq",
+      "prompt": "Tên biến nào sau đây HỢP LỆ trong Python?",
+      "options": [
+        "2_hoc_sinh",
+        "diem toan",
+        "diem_toan_6a",
+        "for"
+      ],
+      "answerIndex": 2,
+      "hints": [
+        "Không bắt đầu bằng số, không có dấu cách và không trùng từ khóa."
+      ],
+      "explanation": "diem_toan_6a dùng chữ cái, chữ số ở giữa/cuối và dấu gạch dưới nên hoàn toàn hợp lệ."
+    },
+    {
+      "id": "ad-11-2",
+      "type": "predict",
+      "prompt": "Đoạn code dưới đây in ra số nào?",
+      "code": "a = 4\nb = a + 2\na = b * 2\nprint(a)",
+      "acceptedAnswers": [
+        "12"
+      ],
+      "placeholder": "Nhập kết quả...",
+      "hints": [
+        "Tính từng dòng: dòng 2 thì b = 4 + 2 = 6.",
+        "Dòng 3: a = 6 * 2."
+      ],
+      "explanation": "a = 4 → b = 6 → a = 12. Kết quả in ra là 12."
+    },
+    {
+      "id": "ad-11-3",
+      "type": "fill",
+      "prompt": "Điền vế phải để đổi chỗ giá trị hai biến x và y trên 1 dòng: x, y = ______",
+      "acceptedAnswers": [
+        "y, x",
+        "y,x"
+      ],
+      "placeholder": "Điền vế phải...",
+      "hints": [
+        "Ta muốn x nhận giá trị của y, còn y nhận giá trị của x."
+      ],
+      "explanation": "x, y = y, x sẽ hoán đổi giá trị của hai biến x và y."
+    },
+    {
+      "id": "ad-11-4",
+      "type": "predict",
+      "prompt": "Sau 3 dòng lệnh sau, b bằng mấy?",
+      "code": "a = 5\nb = a\na = 100\nprint(b)",
+      "acceptedAnswers": [
+        "5"
+      ],
+      "placeholder": "Nhập số...",
+      "hints": [
+        "Sửa a sau đó không làm đổi giá trị số nguyên đã cất trong b!"
+      ],
+      "explanation": "b giữ giá trị 5 đã được sao chép từ a lúc dòng 2."
+    },
+    {
+      "id": "ad-11-5",
+      "type": "mcq",
+      "prompt": "Tên biến nào sau đây vi phạm quy tắc Python?",
+      "options": [
+        "diem_tb",
+        "_x",
+        "lop-6a",
+        "so2"
+      ],
+      "answerIndex": 2,
+      "hints": [
+        "Dấu gạch ngang '-' bị hiểu là phép trừ!"
+      ],
+      "explanation": "Tên biến chỉ dùng gạch dưới _, không dùng gạch ngang -."
+    }
+  ],
+  "codingExercises": [
+    {
+      "id": "lt-11-1",
+      "level": "luyen-tap",
+      "title": "Đổi chỗ hai biến bằng biến tạm",
+      "prompt": "Nhập 2 số nguyên a và b (mỗi số 1 dòng). Hãy đổi chỗ giá trị của a và b bằng một biến tạm (tam), rồi in ra a và b trên cùng một dòng cách nhau bởi dấu cách.",
+      "starterCode": "a = int(input())\nb = int(input())\n# Dùng biến tam để đổi chỗ a và b\n\nprint(a, b)\n",
+      "sampleInput": "3\n8",
+      "tests": [
+        {
+          "input": "3\n8",
+          "expected": "8 3",
+          "description": "Hai số dương"
+        },
+        {
+          "input": "0\n-5",
+          "expected": "-5 0",
+          "description": "Có số 0 và số âm"
+        },
+        {
+          "input": "7\n7",
+          "expected": "7 7",
+          "description": "Hai số bằng nhau"
+        }
+      ],
+      "hints": [
+        "Giống đổ nước giữa hai cốc: rót cốc a sang cốc rỗng tam, rót b sang a, rồi rót tam sang b.",
+        "tam = a\na = b\nb = tam",
+        "Biến tam giúp không bị mất giá trị cũ của a khi gán a = b."
+      ],
+      "solutionCode": "a = int(input())\nb = int(input())\ntam = a\na = b\nb = tam\nprint(a, b)",
+      "solutionExplanation": "Lưu a vào tam trước khi ghi đè a = b, sau đó gán b = tam."
+    },
+    {
+      "id": "lt-11-2",
+      "level": "luyen-tap",
+      "title": "Cập nhật điểm thưởng",
+      "prompt": "Nhập điểm ban đầu d (số nguyên). Nhân đôi điểm đó, rồi cộng thêm 5 điểm thưởng. In ra điểm cuối cùng.",
+      "starterCode": "d = int(input())\n# Cập nhật biến d rồi in ra\n",
+      "sampleInput": "10",
+      "tests": [
+        {
+          "input": "10",
+          "expected": "25",
+          "description": "d = 10 → 25"
+        },
+        {
+          "input": "0",
+          "expected": "5",
+          "description": "Biên: d = 0 → 5"
+        },
+        {
+          "input": "7",
+          "expected": "19",
+          "description": "d = 7 → 19"
+        }
+      ],
+      "hints": [
+        "Cập nhật biến d = d * 2 trước, rồi d = d + 5.",
+        "d = d * 2\nd = d + 5\nprint(d)",
+        "Ta cập nhật trực tiếp lên chính biến d."
+      ],
+      "solutionCode": "d = int(input())\nd = d * 2\nd = d + 5\nprint(d)",
+      "solutionExplanation": "Mỗi lệnh gán mới sẽ thay giá trị cũ của d bằng giá trị mới."
+    },
+    {
+      "id": "nc-11-1",
+      "level": "nang-cao",
+      "title": "Xoay vòng giá trị ba biến",
+      "prompt": "Nhập 3 số nguyên a, b, c (mỗi số 1 dòng). Xoay vòng sang phải sao cho: a nhận giá trị cũ của c, b nhận giá trị cũ của a, c nhận giá trị cũ của b. In a, b, c trên 1 dòng.",
+      "starterCode": "a = int(input())\nb = int(input())\nc = int(input())\n# Xoay vòng a, b, c\n\nprint(a, b, c)\n",
+      "sampleInput": "1\n2\n3",
+      "tests": [
+        {
+          "input": "1\n2\n3",
+          "expected": "3 1 2",
+          "description": "1 2 3 → 3 1 2"
+        },
+        {
+          "input": "10\n20\n30",
+          "expected": "30 10 20",
+          "description": "10 20 30 → 30 10 20"
+        },
+        {
+          "input": "-1\n0\n5",
+          "expected": "5 -1 0",
+          "description": "Có số âm và 0"
+        }
+      ],
+      "hints": [
+        "Có thể dùng gán nhiều biến trên 1 dòng trong Python!",
+        "a, b, c = c, a, b",
+        "Gán đồng thời a, b, c = c, a, b giúp không phải dùng biến tạm."
+      ],
+      "solutionCode": "a = int(input())\nb = int(input())\nc = int(input())\na, b, c = c, a, b\nprint(a, b, c)",
+      "solutionExplanation": "Python tính toàn bộ vế phải (c, a, b) trước rồi gán lần lượt vào a, b, c."
+    },
+    {
+      "id": "sl-11-1",
+      "level": "sua-loi",
+      "title": "Sửa lỗi hoán đổi bị mất giá trị",
+      "prompt": "Đoạn code dưới bị sai nên sau khi chạy cả hai số đều giống nhau! Hãy sửa để đổi chỗ a và b đúng.",
+      "starterCode": "a = int(input())\nb = int(input())\na = b\nb = a\nprint(a, b)\n",
+      "sampleInput": "4\n9",
+      "tests": [
+        {
+          "input": "4\n9",
+          "expected": "9 4",
+          "description": "4 và 9 -> 9 4"
+        },
+        {
+          "input": "-1\n8",
+          "expected": "8 -1",
+          "description": "Có số âm"
+        },
+        {
+          "input": "0\n5",
+          "expected": "5 0",
+          "description": "Có số 0"
+        }
+      ],
+      "hints": [
+        "Dùng a, b = b, a hoặc thêm biến tạm tam = a.",
+        "a, b = b, a",
+        "Gán trực tiếp a = b làm mất giá trị cũ của a."
+      ],
+      "solutionCode": "a = int(input())\nb = int(input())\na, b = b, a\nprint(a, b)",
+      "solutionExplanation": "Dùng gán đồng thời a, b = b, a."
+    },
+    {
+      "id": "ht-11-1",
+      "level": "hoan-thien",
+      "title": "Hoàn thiện bộ đếm điểm bóng rổ",
+      "prompt": "Nhập số quả 2 điểm (x) và số quả 3 điểm (y) trên 2 dòng. Hoàn thiện để tính tổng điểm và in ra.",
+      "starterCode": "x = int(input())\ny = int(input())\n# TODO: tính tong_diem từ x và y\n\nprint(tong_diem)\n",
+      "sampleInput": "4\n2",
+      "tests": [
+        {
+          "input": "4\n2",
+          "expected": "14",
+          "description": "4*2 + 2*3 = 14"
+        },
+        {
+          "input": "0\n0",
+          "expected": "0",
+          "description": "Biên: 0 quả"
+        },
+        {
+          "input": "5\n3",
+          "expected": "19",
+          "description": "10 + 9 = 19"
+        }
+      ],
+      "hints": [
+        "tong_diem = x * 2 + y * 3.",
+        "tong_diem = x * 2 + y * 3",
+        "Tính tổng từ 2 biến."
+      ],
+      "solutionCode": "x = int(input())\ny = int(input())\ntong_diem = x * 2 + y * 3\nprint(tong_diem)",
+      "solutionExplanation": "Đặt tên biến rõ nghĩa giúp code dễ hiểu."
+    },
+    {
+      "id": "tt-11-1",
+      "level": "luyen-tap",
+      "title": "Thử thách: Đổi chỗ không dùng biến tạm bằng cộng trừ",
+      "prompt": "Nhập 2 số nguyên a, b (2 dòng). Hoán đổi a và b rồi in tổng (a + b) trên dòng 1 và cặp (a, b) sau khi đổi trên dòng 2.",
+      "starterCode": "a = int(input())\nb = int(input())\n",
+      "sampleInput": "7\n3",
+      "tests": [
+        {
+          "input": "7\n3",
+          "expected": "10\n3 7",
+          "description": "7 và 3"
+        },
+        {
+          "input": "-5\n5",
+          "expected": "0\n5 -5",
+          "description": "Tổng bằng 0"
+        },
+        {
+          "input": "12\n20",
+          "expected": "32\n20 12",
+          "description": "Hai số dương"
+        }
+      ],
+      "hints": [
+        "Hoán đổi a, b = b, a rồi in a + b và in a, b.",
+        "a, b = b, a\nprint(a + b)\nprint(a, b)",
+        "In hai dòng theo đúng thứ tự yêu cầu."
+      ],
+      "solutionCode": "a = int(input())\nb = int(input())\na, b = b, a\nprint(a + b)\nprint(a, b)",
+      "solutionExplanation": "Luyện gán biến và hiển thị kết quả."
+    }
+  ],
+  "summary": {
+    "keyCards": [
+      {
+        "title": "Quy tắc tên biến",
+        "content": "Chỉ gồm chữ, số, gạch dưới _; không bắt đầu bằng số."
+      },
+      {
+        "title": "Phép gán =",
+        "content": "Tính vế phải trước, cất kết quả vào biến bên trái.",
+        "code": "x = x + 1"
+      },
+      {
+        "title": "Hoán đổi nhanh",
+        "content": "Đổi chỗ hai biến trong 1 dòng lệnh.",
+        "code": "a, b = b, a"
+      }
+    ],
+    "selfCheck": [
+      {
+        "question": "Tên biến nào KHÔNG hợp lệ?",
+        "options": [
+          "_so",
+          "so_1",
+          "1so",
+          "soLon"
+        ],
+        "answerIndex": 2,
+        "explanation": "Tên biến không được bắt đầu bằng chữ số."
+      },
+      {
+        "question": "Sau hai lệnh x = 3 rồi x = 7, x có giá trị mấy?",
+        "options": [
+          "3",
+          "7",
+          "10",
+          "37"
+        ],
+        "answerIndex": 1,
+        "explanation": "Giá trị mới 7 thay thế giá trị cũ 3."
+      },
+      {
+        "question": "Lệnh a, b = 10, 20 làm gì?",
+        "options": [
+          "Báo lỗi",
+          "Gán a = 10 và b = 20",
+          "Cộng 10 và 20",
+          "So sánh a và b"
+        ],
+        "answerIndex": 1,
+        "explanation": "Đây là phép gán nhiều biến cùng lúc."
+      },
+      {
+        "question": "Sau a = 2; b = 5; a = b; b = a thì a và b bằng mấy?",
+        "options": [
+          "5 và 2",
+          "5 và 5",
+          "2 và 2",
+          "2 và 5"
+        ],
+        "answerIndex": 1,
+        "explanation": "Khi gán a = b thì a thành 5 (mất số 2), nên b = a cũng thành 5!"
+      },
+      {
+        "question": "Trong Python, dấu = là gì?",
+        "options": [
+          "So sánh bằng",
+          "Phép gán",
+          "Phép nhân",
+          "Chú thích"
+        ],
+        "answerIndex": 1,
+        "explanation": "Dấu = là gán, còn so sánh bằng là ==."
+      }
+    ]
+  }
+}

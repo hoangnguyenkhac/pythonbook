@@ -1,0 +1,460 @@
+{
+  "id": "6.5",
+  "chapterId": "chuong-06",
+  "chapterTitle": "Chương 6. Hàm và thư viện",
+  "order": 24,
+  "kind": "lesson",
+  "title": "Bài 6.5. Đệ quy (Tự chọn)",
+  "subtitle": "Hàm tự gọi lại chính nó, điểm dừng (base case) và bài toán Tháp Hà Nội",
+  "estimatedMinutes": 25,
+  "warmup": {
+    "story": "Hãy tưởng tượng một con búp bê Nga Matryoshka: mở con lớn thấy con nhỏ hơn, mở tiếp đến khi gặp con nhỏ nhất không mở được nữa!",
+    "code": "def gt(n):\n    if n == 0:\n        return 1\n    return n * gt(n - 1)\nprint(gt(4))",
+    "question": "Nếu ta XÓA hai dòng `if n == 0: return 1`, chuyện gì sẽ xảy ra khi gọi gt(4)?",
+    "options": [
+      "Trả về 0",
+      "Hàm tự gọi mãi gt(3)→gt(2)→gt(1)→gt(0)→gt(-1)... cho đến khi báo lỗi RecursionError!",
+      "Vẫn trả về 24",
+      "Chỉ chạy 4 lần rồi dừng"
+    ],
+    "answerIndex": 1,
+    "explanation": "Mọi hàm đệ quy BẮT BUỘC phải có điểm dừng (base case) và bước gọi phải tiến dần về điểm dừng!"
+  },
+  "theory": [
+    {
+      "heading": "Đệ quy (Recursion) là gì?",
+      "paragraphs": [
+        "Đệ quy là kỹ thuật một hàm tự gọi lại chính nó với bài toán kích thước NHỎ HƠN. Ví dụ: n! = n × (n - 1)!, còn 0! = 1.",
+        "Mọi hàm đệ quy đều gồm 2 phần bắt buộc: (1) Điểm dừng (base case) — trường hợp nhỏ nhất trả kết quả ngay; (2) Lời gọi đệ quy — đưa bài toán lớn về bài toán nhỏ hơn tiến gần tới điểm dừng."
+      ],
+      "syntax": {
+        "title": "Giai thừa và Tháp Hà Nội bằng đệ quy",
+        "code": "def hanoi(n, nguon, dich, trung_gian):\n    if n == 1:\n        print(nguon, '->', dich)\n        return\n    hanoi(n - 1, nguon, trung_gian, dich)\n    print(nguon, '->', dich)\n    hanoi(n - 1, trung_gian, dich, nguon)",
+        "caption": "Tháp Hà Nội n đĩa cần đúng 2^n − 1 bước chuyển!"
+      },
+      "remember": [
+        "Luôn có điểm dừng (base case) rõ ràng.",
+        "Tham số trong lời gọi đệ quy phải nhỏ dần tiến về điểm dừng.",
+        "Thiếu điểm dừng gây RecursionError (tràn ngăn xếp lời gọi)."
+      ],
+      "understand": [
+        "Để chuyển n đĩa từ A sang C: chuyển (n-1) đĩa trên từ A sang B → chuyển đĩa lớn nhất từ A sang C → chuyển (n-1) đĩa từ B sang C!"
+      ],
+      "commonMistakes": [
+        {
+          "wrong": "Quên return trước lời gọi đệ quy (ví dụ chỉ viết gt(n - 1))",
+          "right": "return n * gt(n - 1)",
+          "reason": "Không return sẽ trả về None."
+        }
+      ],
+      "glossary": [
+        {
+          "term": "Recursion",
+          "vietnamese": "Đệ quy",
+          "note": "Hàm tự gọi lại chính nó trên bài toán con nhỏ hơn."
+        },
+        {
+          "term": "Base case",
+          "vietnamese": "Điểm dừng",
+          "note": "Trường hợp cơ sở không gọi đệ quy nữa."
+        }
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "id": "ex-65-1",
+      "title": "Tính giai thừa đệ quy",
+      "description": "4! = 4 × 3! = 4 × 3 × 2! = 24.",
+      "code": "def gt(n):\n    if n <= 1:\n        return 1\n    return n * gt(n - 1)\nprint(gt(5))",
+      "lineExplanations": [
+        {
+          "line": 2,
+          "text": "Điểm dừng: 0! = 1 và 1! = 1."
+        },
+        {
+          "line": 4,
+          "text": "Lời gọi đệ quy giảm n đi 1."
+        }
+      ]
+    },
+    {
+      "id": "ex-65-2",
+      "title": "Tháp Hà Nội 3 đĩa",
+      "description": "In ra đúng 7 bước chuyển đĩa từ A sang C.",
+      "code": "def hanoi(n, a, c, b):\n    if n == 1:\n        print(f\"{a} -> {c}\")\n        return\n    hanoi(n - 1, a, b, c)\n    print(f\"{a} -> {c}\")\n    hanoi(n - 1, b, c, a)\n\nhanoi(3, \"A\", \"C\", \"B\")",
+      "lineExplanations": [
+        {
+          "line": 5,
+          "text": "Chuyển n-1 đĩa nhỏ sang cọc trung gian B."
+        },
+        {
+          "line": 6,
+          "text": "Chuyển đĩa to nhất từ A sang C."
+        },
+        {
+          "line": 7,
+          "text": "Chuyển n-1 đĩa từ B sang C."
+        }
+      ]
+    }
+  ],
+  "scene": {
+    "type": "cabinetMachine",
+    "variant": "hanoi",
+    "title": "Tháp Hà Nội 3D — Ba cọc và các đĩa",
+    "description": "Quan sát thuật toán đệ quy di chuyển từng đĩa giữa 3 cọc A, B, C mà không bao giờ đặt đĩa lớn lên đĩa nhỏ!",
+    "syncedCode": "def hanoi(n, A, C, B):\n    if n == 1: move(A, C); return\n    hanoi(n - 1, A, B, C)\n    move(A, C)\n    hanoi(n - 1, B, C, A)",
+    "customInput": {
+      "label": "Thử số đĩa n (2 đến 4):",
+      "placeholder": "3",
+      "defaultValue": "3",
+      "hint": "2 đĩa = 3 bước, 3 đĩa = 7 bước, 4 đĩa = 15 bước!"
+    },
+    "params": {
+      "n": 3
+    }
+  },
+  "applyExercises": [
+    {
+      "id": "ad-65-1",
+      "type": "predict",
+      "prompt": "Tháp Hà Nội với 4 đĩa cần ít nhất bao nhiêu bước chuyển? (Gợi ý: 2^n - 1)",
+      "acceptedAnswers": [
+        "15"
+      ],
+      "placeholder": "Nhập số bước...",
+      "hints": [
+        "2^4 - 1 = 16 - 1."
+      ],
+      "explanation": "Với n = 4 cần đúng 15 bước."
+    },
+    {
+      "id": "ad-65-2",
+      "type": "mcq",
+      "prompt": "Nếu hàm đệ quy không có điểm dừng, Python báo lỗi gì?",
+      "options": [
+        "ZeroDivisionError",
+        "RecursionError",
+        "KeyError",
+        "IndexError"
+      ],
+      "answerIndex": 1,
+      "hints": [
+        "Tên lỗi chứa từ 'Recursion'."
+      ],
+      "explanation": "Python giới hạn độ sâu đệ quy (~1000) và báo RecursionError."
+    },
+    {
+      "id": "ad-65-3",
+      "type": "predict",
+      "prompt": "Với def f(n): return 0 if n == 0 else n + f(n - 1), gọi f(3) sẽ gọi hàm f tổng cộng MẤY lần (tính cả lần đầu)?",
+      "acceptedAnswers": [
+        "4"
+      ],
+      "placeholder": "Nhập số lần gọi...",
+      "hints": [
+        "f(3) → f(2) → f(1) → f(0)."
+      ],
+      "explanation": "Gọi 4 lần: f(3), f(2), f(1) và điểm dừng f(0)."
+    },
+    {
+      "id": "ad-65-4",
+      "type": "predict",
+      "prompt": "Tháp Hà Nội với 5 đĩa cần ít nhất bao nhiêu bước chuyển?",
+      "acceptedAnswers": [
+        "31"
+      ],
+      "placeholder": "Nhập số bước...",
+      "hints": [
+        "2^5 - 1 = 32 - 1."
+      ],
+      "explanation": "31 bước."
+    },
+    {
+      "id": "ad-65-5",
+      "type": "predict",
+      "prompt": "Với hàm đệ quy đếm chữ số f(n) = 1 nếu n < 10 else 1 + f(n // 10), kết quả f(502) bằng mấy?",
+      "acceptedAnswers": [
+        "3"
+      ],
+      "placeholder": "Nhập số...",
+      "hints": [
+        "502 -> 50 -> 5 (3 chữ số)."
+      ],
+      "explanation": "3."
+    }
+  ],
+  "codingExercises": [
+    {
+      "id": "lt-65-1",
+      "level": "luyen-tap",
+      "title": "Tính tổng 1 đến n bằng đệ quy",
+      "prompt": "Viết hàm đệ quy tong(n) trả về 1 + 2 + ... + n (với n >= 0, tong(0) = 0). Nhập n và in tong(n).",
+      "starterCode": "def tong(n):\n    # Điểm dừng và lời gọi đệ quy\n    pass\n\nn = int(input())\nprint(tong(n))\n",
+      "sampleInput": "5",
+      "tests": [
+        {
+          "input": "5",
+          "expected": "15",
+          "description": "1+2+3+4+5 = 15"
+        },
+        {
+          "input": "0",
+          "expected": "0",
+          "description": "Biên: điểm dừng n = 0"
+        },
+        {
+          "input": "10",
+          "expected": "55",
+          "description": "n = 10 → 55"
+        }
+      ],
+      "hints": [
+        "Nếu n == 0 trả về 0; ngược lại trả về n + tong(n - 1).",
+        "def tong(n):\n    if n == 0:\n        return 0\n    return n + tong(n - 1)",
+        "Mỗi lần gọi giảm n đi 1 cho tới điểm dừng 0."
+      ],
+      "solutionCode": "def tong(n):\n    if n == 0:\n        return 0\n    return n + tong(n - 1)\n\nn = int(input())\nprint(tong(n))",
+      "solutionExplanation": "Điểm dừng n == 0, công thức truy hồi tong(n) = n + tong(n - 1)."
+    },
+    {
+      "id": "lt-65-2",
+      "level": "luyen-tap",
+      "title": "Số Fibonacci thứ n bằng đệ quy",
+      "prompt": "Dãy Fibonacci: F(0)=0, F(1)=1, F(n)=F(n-1)+F(n-2). Nhập n (0 <= n <= 20), dùng hàm đệ quy tính và in F(n).",
+      "starterCode": "def fib(n):\n    pass\n\nn = int(input())\nprint(fib(n))\n",
+      "sampleInput": "6",
+      "tests": [
+        {
+          "input": "6",
+          "expected": "8",
+          "description": "0,1,1,2,3,5,8 → F(6)=8"
+        },
+        {
+          "input": "0",
+          "expected": "0",
+          "description": "Biên: F(0)=0"
+        },
+        {
+          "input": "1",
+          "expected": "1",
+          "description": "Biên: F(1)=1"
+        },
+        {
+          "input": "10",
+          "expected": "55",
+          "description": "F(10)=55"
+        }
+      ],
+      "hints": [
+        "Hai điểm dừng: nếu n <= 1 return n.",
+        "def fib(n):\n    if n <= 1:\n        return n\n    return fib(n - 1) + fib(n - 2)",
+        "Công thức đệ quy thể hiện trực tiếp định nghĩa toán học!"
+      ],
+      "solutionCode": "def fib(n):\n    if n <= 1:\n        return n\n    return fib(n - 1) + fib(n - 2)\n\nn = int(input())\nprint(fib(n))",
+      "solutionExplanation": "Hai trường hợp cơ sở n=0 và n=1 ngăn gọi âm."
+    },
+    {
+      "id": "nc-65-1",
+      "level": "nang-cao",
+      "title": "Giải bài toán Tháp Hà Nội",
+      "prompt": "Nhập số đĩa n (1 <= n <= 5). In ra danh sách tối thiểu các bước chuyển đĩa từ cọc A sang cọc C (dùng cọc B làm trung gian), mỗi dòng dạng: A -> C.",
+      "starterCode": "def hanoi(n, nguon, dich, trung):\n    pass\n\nn = int(input())\nhanoi(n, 'A', 'C', 'B')\n",
+      "sampleInput": "2",
+      "tests": [
+        {
+          "input": "1",
+          "expected": "A -> C",
+          "description": "Biên: 1 đĩa"
+        },
+        {
+          "input": "2",
+          "expected": "A -> B\nA -> C\nB -> C",
+          "description": "2 đĩa (3 bước)"
+        },
+        {
+          "input": "3",
+          "expected": "A -> C\nA -> B\nC -> B\nA -> C\nB -> A\nB -> C\nA -> C",
+          "description": "3 đĩa (7 bước)"
+        }
+      ],
+      "hints": [
+        "Nếu n == 1: in nguon -> dich rồi return.",
+        "hanoi(n - 1, nguon, trung, dich)\nprint(f\"{nguon} -> {dich}\")\nhanoi(n - 1, trung, dich, nguon)",
+        "Ba dòng đệ quy giải quyết trọn vẹn bài toán kinh điển!"
+      ],
+      "solutionCode": "def hanoi(n, nguon, dich, trung):\n    if n == 1:\n        print(f\"{nguon} -> {dich}\")\n        return\n    hanoi(n - 1, nguon, trung, dich)\n    print(f\"{nguon} -> {dich}\")\n    hanoi(n - 1, trung, dich, nguon)\n\nn = int(input())\nhanoi(n, \"A\", \"C\", \"B\")",
+      "solutionExplanation": "Chuyển n-1 đĩa sang cọc phụ, đưa đĩa đáy về đích, rồi chuyển n-1 đĩa sang đích."
+    },
+    {
+      "id": "sl-65-1",
+      "level": "sua-loi",
+      "title": "Sửa lỗi thiếu điểm dừng gây RecursionError",
+      "prompt": "Hàm giai thừa đệ quy dưới đây bị thiếu điểm dừng! Hãy thêm điểm dừng n <= 1 -> return 1 để tính đúng n!.",
+      "starterCode": "def gt(n):\n    return n * gt(n - 1)\n\nn = int(input())\nprint(gt(n))\n",
+      "sampleInput": "5",
+      "tests": [
+        {
+          "input": "5",
+          "expected": "120",
+          "description": "5! = 120"
+        },
+        {
+          "input": "0",
+          "expected": "1",
+          "description": "Biên: 0! = 1"
+        },
+        {
+          "input": "1",
+          "expected": "1",
+          "description": "Biên: 1! = 1"
+        }
+      ],
+      "hints": [
+        "Thêm if n <= 1: return 1 ở đầu hàm.",
+        "if n <= 1:\n    return 1",
+        "Điểm dừng là bắt buộc trong mọi hàm đệ quy."
+      ],
+      "solutionCode": "def gt(n):\n    if n <= 1:\n        return 1\n    return n * gt(n - 1)\n\nn = int(input())\nprint(gt(n))",
+      "solutionExplanation": "Bổ sung base case n <= 1."
+    },
+    {
+      "id": "ht-65-1",
+      "level": "hoan-thien",
+      "title": "Hoàn thiện tính lũy thừa a^b bằng đệ quy",
+      "prompt": "Nhập a, b (b >= 0, 2 dòng). Hoàn thiện hàm đệ quy mu(a, b) với điểm dừng b == 0 trả về 1.",
+      "starterCode": "def mu(a, b):\n    if b == 0:\n        return 1\n    # TODO: lời gọi đệ quy\n\na = int(input())\nb = int(input())\nprint(mu(a, b))\n",
+      "sampleInput": "2\n6",
+      "tests": [
+        {
+          "input": "2\n6",
+          "expected": "64",
+          "description": "2^6 = 64"
+        },
+        {
+          "input": "5\n0",
+          "expected": "1",
+          "description": "Biên: 5^0 = 1"
+        },
+        {
+          "input": "3\n3",
+          "expected": "27",
+          "description": "3^3 = 27"
+        }
+      ],
+      "hints": [
+        "return a * mu(a, b - 1).",
+        "return a * mu(a, b - 1)",
+        "Giảm số mũ b đi 1 ở mỗi bước."
+      ],
+      "solutionCode": "def mu(a, b):\n    if b == 0:\n        return 1\n    return a * mu(a, b - 1)\n\na = int(input())\nb = int(input())\nprint(mu(a, b))",
+      "solutionExplanation": "a^b = a * a^(b-1)."
+    },
+    {
+      "id": "tt-65-1",
+      "level": "nang-cao",
+      "title": "Thử thách: Tìm ƯCLN bằng đệ quy Euclid",
+      "prompt": "Nhập 2 số nguyên dương a, b (2 dòng). Viết hàm đệ quy ucln(a, b): nếu b == 0 trả về a, ngược lại trả về ucln(b, a % b).",
+      "starterCode": "def ucln(a, b):\n    pass\n\na = int(input())\nb = int(input())\nprint(ucln(a, b))\n",
+      "sampleInput": "48\n18",
+      "tests": [
+        {
+          "input": "48\n18",
+          "expected": "6",
+          "description": "ƯCLN(48, 18) = 6"
+        },
+        {
+          "input": "17\n13",
+          "expected": "1",
+          "description": "Nguyên tố cùng nhau"
+        },
+        {
+          "input": "25\n100",
+          "expected": "25",
+          "description": "25 chia hết 100"
+        }
+      ],
+      "hints": [
+        "if b == 0: return a; return ucln(b, a % b).",
+        "if b == 0:\n    return a\nreturn ucln(b, a % b)",
+        "Bản đệ quy 3 dòng cực thanh lịch của Euclid."
+      ],
+      "solutionCode": "def ucln(a, b):\n    if b == 0:\n        return a\n    return ucln(b, a % b)\n\na = int(input())\nb = int(input())\nprint(ucln(a, b))",
+      "solutionExplanation": "Thuật toán Euclid dạng đệ quy."
+    }
+  ],
+  "summary": {
+    "keyCards": [
+      {
+        "title": "Hai phần bắt buộc",
+        "content": "Điểm dừng (base case) + lời gọi đệ quy nhỏ dần."
+      },
+      {
+        "title": "Tháp Hà Nội",
+        "content": "n đĩa cần 2^n - 1 bước chuyển."
+      },
+      {
+        "title": "Cảnh báo",
+        "content": "Thiếu điểm dừng sẽ báo RecursionError."
+      }
+    ],
+    "selfCheck": [
+      {
+        "question": "Hàm đệ quy là gì?",
+        "options": [
+          "Hàm tự gọi lại chính nó",
+          "Vòng lặp while",
+          "Hàm không có tham số",
+          "Thư viện toán học"
+        ],
+        "answerIndex": 0,
+        "explanation": "Đệ quy là hàm gọi chính nó trên bài toán nhỏ hơn."
+      },
+      {
+        "question": "Thành phần nào giúp đệ quy dừng lại?",
+        "options": [
+          "break",
+          "Điểm dừng (base case)",
+          "import",
+          "print"
+        ],
+        "answerIndex": 1,
+        "explanation": "Điểm dừng trả kết quả trực tiếp không gọi thêm."
+      },
+      {
+        "question": "Tháp Hà Nội 3 đĩa cần mấy bước?",
+        "options": [
+          "3",
+          "6",
+          "7",
+          "8"
+        ],
+        "answerIndex": 2,
+        "explanation": "2^3 - 1 = 7 bước."
+      },
+      {
+        "question": "Giai thừa 3! tính theo đệ quy bằng?",
+        "options": [
+          "3 * gt(2)",
+          "3 + gt(2)",
+          "gt(4)",
+          "3"
+        ],
+        "answerIndex": 0,
+        "explanation": "n! = n * (n - 1)!."
+      },
+      {
+        "question": "Mọi bài toán đệ quy có viết lại bằng vòng lặp được không?",
+        "options": [
+          "Có",
+          "Không",
+          "Chỉ trong Python",
+          "Chỉ với số chẵn"
+        ],
+        "answerIndex": 0,
+        "explanation": "Đệ quy giúp code ngắn đẹp, nhưng luôn có cách viết bằng vòng lặp."
+      }
+    ]
+  }
+}

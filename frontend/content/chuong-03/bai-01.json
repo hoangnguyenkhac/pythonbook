@@ -1,0 +1,511 @@
+{
+  "id": "3.1",
+  "chapterId": "chuong-03",
+  "chapterTitle": "Chương 3. Vòng lặp",
+  "order": 10,
+  "kind": "lesson",
+  "title": "Bài 3.1. Vòng lặp for và range",
+  "subtitle": "Lặp với số lượt biết trước, range(a, b, k) không gồm b và bước âm",
+  "estimatedMinutes": 25,
+  "warmup": {
+    "story": "Thay vì chép lại lệnh print(\"Hi\") nhiều lần, ta dùng vòng lặp for:",
+    "code": "for i in range(3):\n    print(\"Hi\")",
+    "question": "Đoạn code trên in chữ \"Hi\" mấy lần?",
+    "options": [
+      "2 lần",
+      "3 lần",
+      "4 lần",
+      "Lặp mãi không dừng"
+    ],
+    "answerIndex": 1,
+    "explanation": "range(3) tạo ra 3 giá trị: 0, 1, 2. Với mỗi giá trị đó, biến i nhận một lượt và in 'Hi', nên in đúng 3 lần!"
+  },
+  "theory": [
+    {
+      "heading": "Vòng lặp for và hàm range()",
+      "paragraphs": [
+        "for lặp lại khối lệnh thụt lề bên trong, mỗi lượt biến đếm i nhận một giá trị mới từ range().",
+        "Hàm range có 3 dạng: range(b) đi từ 0 đến b − 1; range(a, b) đi từ a đến b − 1; range(a, b, k) đi từ a đến trước b với bước nhảy k (k có thể âm để đếm lùi!)."
+      ],
+      "syntax": {
+        "title": "Cú pháp for và 3 dạng của range",
+        "code": "for i in range(1, 6):       # 1, 2, 3, 4, 5 (KHÔNG lấy 6)\n    print(i)\n\nfor i in range(10, 0, -2):  # 10, 8, 6, 4, 2 (bước âm)\n    print(i)",
+        "caption": "Luôn nhớ: range(a, b) lấy a nhưng KHÔNG lấy b!"
+      },
+      "remember": [
+        "range(a, b) lấy a, KHÔNG lấy b (muốn lấy đến n phải viết range(a, n + 1)).",
+        "range(3) cho dãy 0, 1, 2 (bắt đầu từ 0).",
+        "Bước nhảy k có thể âm để đếm ngược, ví dụ range(5, 0, -1) → 5, 4, 3, 2, 1."
+      ],
+      "understand": [
+        "Biến đếm i không bắt buộc phải tên là i, nhưng i (viết tắt của index) là thói quen phổ biến của lập trình viên.",
+        "Nếu muốn chỉ lặp 5 lần mà không cần dùng giá trị i, ta vẫn viết for i in range(5):."
+      ],
+      "commonMistakes": [
+        {
+          "wrong": "for i in range(1, n): # muốn in đến n",
+          "right": "for i in range(1, n + 1):",
+          "reason": "range(1, n) dừng ở n - 1, bị thiếu số n!"
+        },
+        {
+          "wrong": "range(10, 0, 2)",
+          "right": "range(10, 0, -2)",
+          "reason": "Đếm lùi từ 10 về 0 phải dùng bước nhảy âm (-2)."
+        }
+      ],
+      "glossary": [
+        {
+          "term": "Loop",
+          "vietnamese": "Vòng lặp",
+          "note": "Cấu trúc lặp đi lặp lại một khối lệnh."
+        },
+        {
+          "term": "range",
+          "vietnamese": "Dãy số nguyên",
+          "note": "Sinh dãy số đều nhau theo (start, stop, step)."
+        },
+        {
+          "term": "Step",
+          "vietnamese": "Bước nhảy",
+          "note": "Khoảng cách giữa hai giá trị liên tiếp."
+        }
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "id": "ex-31-1",
+      "title": "Tính tổng 1 + 2 + 3 + 4",
+      "description": "Bài mẫu chuẩn: cộng dồn từng giá trị i từ range(1, 5).",
+      "code": "tong = 0\nfor i in range(1, 5):\n    tong += i\nprint(tong)",
+      "lineExplanations": [
+        {
+          "line": 1,
+          "text": "Khởi tạo tổng ban đầu bằng 0."
+        },
+        {
+          "line": 2,
+          "text": "i lần lượt nhận các giá trị 1, 2, 3, 4 (không lấy 5)."
+        },
+        {
+          "line": 3,
+          "text": "Cộng dần: 0→1→3→6→10."
+        },
+        {
+          "line": 4,
+          "text": "In ra kết quả 10."
+        }
+      ]
+    },
+    {
+      "id": "ex-31-2",
+      "title": "Đếm lùi với bước âm",
+      "description": "In các số chẵn giảm dần từ 10 xuống 2.",
+      "code": "for i in range(10, 0, -2):\n    print(i)",
+      "lineExplanations": [
+        {
+          "line": 1,
+          "text": "Bắt đầu tại 10, mỗi bước giảm 2, dừng trước 0."
+        },
+        {
+          "line": 2,
+          "text": "In lần lượt: 10, 8, 6, 4, 2."
+        }
+      ]
+    }
+  ],
+  "scene": {
+    "type": "numberLine",
+    "variant": "jump",
+    "title": "Nhân vật nhảy trên trục số",
+    "description": "Quan sát nhân vật nhảy từng bước theo range(a, b, k) và dừng lại ngay trước điểm b!",
+    "syncedCode": "for i in range(1, 6):\n    print(i)",
+    "customInput": {
+      "label": "Thử đổi range(start, stop, step) — nhập 2 hoặc 3 số:",
+      "placeholder": "1 6 1 (hoặc 10 0 -2)",
+      "defaultValue": "1 6 1",
+      "hint": "Ví dụ: 2 10 2 để nhảy bước 2, hoặc 10 0 -2 để nhảy lùi!"
+    },
+    "params": {
+      "start": 1,
+      "stop": 6,
+      "step": 1
+    }
+  },
+  "applyExercises": [
+    {
+      "id": "ad-31-1",
+      "type": "fill",
+      "prompt": "Điền vào chỗ trống để in dãy 2, 4, 6, 8:\nfor i in range(2, ___, 2):\n    print(i)",
+      "acceptedAnswers": [
+        "9",
+        "10"
+      ],
+      "placeholder": "Nhập một số nguyên...",
+      "hints": [
+        "Nhớ rằng range(a, b, 2) KHÔNG lấy giá trị b.",
+        "Ta muốn lấy 8 nhưng không lấy 10, nên b có thể là 9 hoặc 10!"
+      ],
+      "explanation": "Cả 9 và 10 đều đúng! range(2, 9, 2) và range(2, 10, 2) đều sinh ra 2, 4, 6, 8."
+    },
+    {
+      "id": "ad-31-2",
+      "type": "predict",
+      "prompt": "Dãy số của range(10, 0, -2) là gì? (Viết cách nhau bởi dấu phẩy, ví dụ: 5, 4, 3)",
+      "code": "for i in range(10, 0, -2):\n    print(i)",
+      "acceptedAnswers": [
+        "10, 8, 6, 4, 2",
+        "10,8,6,4,2",
+        "10 8 6 4 2"
+      ],
+      "placeholder": "10, ...",
+      "hints": [
+        "Bắt đầu từ 10, mỗi lần trừ 2, và KHÔNG lấy số 0!"
+      ],
+      "explanation": "range(10, 0, -2) cho ra: 10, 8, 6, 4, 2."
+    },
+    {
+      "id": "ad-31-3",
+      "type": "mcq",
+      "prompt": "Muốn in các số từ 1 đến n (gồm cả n), dòng for nào đúng?",
+      "options": [
+        "for i in range(1, n):",
+        "for i in range(1, n + 1):",
+        "for i in range(0, n):",
+        "for i in range(n, 1):"
+      ],
+      "answerIndex": 1,
+      "hints": [
+        "Cận trên trong range không được lấy, nên cần cộng thêm 1."
+      ],
+      "explanation": "range(1, n + 1) chạy từ 1 đến đúng n."
+    },
+    {
+      "id": "ad-31-4",
+      "type": "predict",
+      "prompt": "range(5, 1, -1) có bao nhiêu phần tử?",
+      "acceptedAnswers": [
+        "4"
+      ],
+      "placeholder": "Nhập số lượng...",
+      "hints": [
+        "5, 4, 3, 2 (không lấy 1)."
+      ],
+      "explanation": "Gồm 4 số: 5, 4, 3, 2."
+    },
+    {
+      "id": "ad-31-5",
+      "type": "fill",
+      "prompt": "Điền bước nhảy để in 0, 5, 10, 15: range(0, 16, ___)",
+      "acceptedAnswers": [
+        "5"
+      ],
+      "placeholder": "Nhập bước nhảy...",
+      "hints": [
+        "Mỗi số cách nhau 5 đơn vị."
+      ],
+      "explanation": "Bước nhảy là 5."
+    }
+  ],
+  "codingExercises": [
+    {
+      "id": "lt-31-1",
+      "level": "luyen-tap",
+      "title": "Tổng các số chẵn từ 1 đến n",
+      "prompt": "Nhập số nguyên dương n. Tính và in tổng tất cả các số chẵn từ 1 đến n.",
+      "starterCode": "n = int(input())\ntong = 0\n# Dùng vòng for với bước nhảy 2 (hoặc kiểm tra i % 2 == 0)\n\nprint(tong)\n",
+      "sampleInput": "6",
+      "tests": [
+        {
+          "input": "6",
+          "expected": "12",
+          "description": "n = 6 → 2 + 4 + 6 = 12"
+        },
+        {
+          "input": "1",
+          "expected": "0",
+          "description": "Biên: n = 1 không có số chẵn nào → 0"
+        },
+        {
+          "input": "10",
+          "expected": "30",
+          "description": "n = 10 → 2+4+6+8+10 = 30"
+        }
+      ],
+      "hints": [
+        "Ý tưởng: bắt đầu từ 2, nhảy từng bước 2 đến n (nhớ cận trên là n + 1), cộng dồn vào tong.",
+        "tong = 0\nfor i in range(2, n + 1, 2):\n    tong += i\nprint(tong)",
+        "Khi n = 1 thì range(2, 2, 2) rỗng nên tong giữ nguyên là 0 — hoàn toàn đúng!"
+      ],
+      "solutionCode": "n = int(input())\ntong = 0\nfor i in range(2, n + 1, 2):\n    tong += i\nprint(tong)",
+      "solutionExplanation": "range(2, n + 1, 2) đi qua đúng tất cả các số chẵn từ 2 đến n."
+    },
+    {
+      "id": "lt-31-2",
+      "level": "luyen-tap",
+      "title": "In bảng cửu chương n",
+      "prompt": "Nhập số nguyên n (1 <= n <= 9). In bảng cửu chương của n từ 1 đến 10 theo mẫu:\nn x 1 = ...",
+      "starterCode": "n = int(input())\n# Lặp i từ 1 đến 10 và in từng dòng\n",
+      "sampleInput": "3",
+      "tests": [
+        {
+          "input": "2",
+          "expected": "2 x 1 = 2\n2 x 2 = 4\n2 x 3 = 6\n2 x 4 = 8\n2 x 5 = 10\n2 x 6 = 12\n2 x 7 = 14\n2 x 8 = 16\n2 x 9 = 18\n2 x 10 = 20",
+          "description": "Bảng cửu chương 2"
+        },
+        {
+          "input": "5",
+          "expected": "5 x 1 = 5\n5 x 2 = 10\n5 x 3 = 15\n5 x 4 = 20\n5 x 5 = 25\n5 x 6 = 30\n5 x 7 = 35\n5 x 8 = 40\n5 x 9 = 45\n5 x 10 = 50",
+          "description": "Bảng cửu chương 5"
+        },
+        {
+          "input": "1",
+          "expected": "1 x 1 = 1\n1 x 2 = 2\n1 x 3 = 3\n1 x 4 = 4\n1 x 5 = 5\n1 x 6 = 6\n1 x 7 = 7\n1 x 8 = 8\n1 x 9 = 9\n1 x 10 = 10",
+          "description": "Biên: bảng cửu chương 1"
+        }
+      ],
+      "hints": [
+        "Cho i chạy trong range(1, 11) và dùng f-string để in.",
+        "for i in range(1, 11):\n    print(f\"{n} x {i} = {n * i}\")",
+        "range(1, 11) cho đủ 10 dòng từ 1 đến 10."
+      ],
+      "solutionCode": "n = int(input())\nfor i in range(1, 11):\n    print(f\"{n} x {i} = {n * i}\")",
+      "solutionExplanation": "Dùng vòng lặp kết hợp f-string in gọn cả bảng cửu chương."
+    },
+    {
+      "id": "nc-31-1",
+      "level": "nang-cao",
+      "title": "Tổng các số chia hết cho 3 hoặc 5",
+      "prompt": "Nhập số nguyên dương n. Tính và in tổng các số từ 1 đến n chia hết cho 3 hoặc chia hết cho 5. (Chú ý: số như 15 chỉ cộng MỘT lần!).",
+      "starterCode": "n = int(input())\ntong = 0\n# Duyệt i từ 1 đến n, nếu chia hết cho 3 hoặc 5 thì cộng vào tong\n\nprint(tong)\n",
+      "sampleInput": "10",
+      "tests": [
+        {
+          "input": "10",
+          "expected": "33",
+          "description": "n = 10 → 3+5+6+9+10 = 33"
+        },
+        {
+          "input": "15",
+          "expected": "60",
+          "description": "n = 15 (15 chỉ tính 1 lần) → 60"
+        },
+        {
+          "input": "2",
+          "expected": "0",
+          "description": "Biên: n = 2 → 0"
+        }
+      ],
+      "hints": [
+        "Duyệt i từ 1 đến n, kiểm tra điều kiện i % 3 == 0 or i % 5 == 0.",
+        "tong = 0\nfor i in range(1, n + 1):\n    if i % 3 == 0 or i % 5 == 0:\n        tong += i\nprint(tong)",
+        "Dùng toán tử or đảm bảo bội chung như 15 chỉ được cộng đúng một lần!"
+      ],
+      "solutionCode": "n = int(input())\ntong = 0\nfor i in range(1, n + 1):\n    if i % 3 == 0 or i % 5 == 0:\n        tong += i\nprint(tong)",
+      "solutionExplanation": "Kiểm tra điều kiện or trong vòng for cho kết quả chính xác và không trùng lặp."
+    },
+    {
+      "id": "nc-31-2",
+      "level": "nang-cao",
+      "title": "Tổng xen kẽ 1 − 2 + 3 − 4 + ... ± n",
+      "prompt": "Nhập số nguyên dương n. Tính tổng S = 1 - 2 + 3 - 4 + ... (số lẻ cộng vào, số chẵn trừ đi) đến n.",
+      "starterCode": "n = int(input())\ntong = 0\n",
+      "sampleInput": "4",
+      "tests": [
+        {
+          "input": "4",
+          "expected": "-2",
+          "description": "1 - 2 + 3 - 4 = -2"
+        },
+        {
+          "input": "5",
+          "expected": "3",
+          "description": "1 - 2 + 3 - 4 + 5 = 3"
+        },
+        {
+          "input": "1",
+          "expected": "1",
+          "description": "Biên: n = 1 → 1"
+        }
+      ],
+      "hints": [
+        "Trong vòng for i từ 1 đến n: nếu i lẻ (i % 2 == 1) thì cộng i, nếu i chẵn thì trừ i.",
+        "for i in range(1, n + 1):\n    if i % 2 == 1:\n        tong += i\n    else:\n        tong -= i",
+        "Kết hợp vòng for và if–else để đổi dấu theo tính chẵn lẻ."
+      ],
+      "solutionCode": "n = int(input())\ntong = 0\nfor i in range(1, n + 1):\n    if i % 2 == 1:\n        tong += i\n    else:\n        tong -= i\nprint(tong)",
+      "solutionExplanation": "Mỗi lượt kiểm tra i chẵn hay lẻ để cộng hoặc trừ vào tổng."
+    },
+    {
+      "id": "sl-31-1",
+      "level": "sua-loi",
+      "title": "Sửa lỗi thiếu số cuối n trong range",
+      "prompt": "Code dưới muốn tính tổng 1 + 2 + ... + n nhưng bị thiếu mất số n! Hãy sửa lại cho đúng.",
+      "starterCode": "n = int(input())\ntong = 0\nfor i in range(1, n):\n    tong += i\nprint(tong)\n",
+      "sampleInput": "5",
+      "tests": [
+        {
+          "input": "5",
+          "expected": "15",
+          "description": "1+2+3+4+5 = 15"
+        },
+        {
+          "input": "1",
+          "expected": "1",
+          "description": "Biên: n = 1"
+        },
+        {
+          "input": "10",
+          "expected": "55",
+          "description": "n = 10 -> 55"
+        }
+      ],
+      "hints": [
+        "range(1, n) dừng ở n - 1, phải sửa thành range(1, n + 1).",
+        "for i in range(1, n + 1):",
+        "Lỗi off-by-one phổ biến nhất với range()."
+      ],
+      "solutionCode": "n = int(input())\ntong = 0\nfor i in range(1, n + 1):\n    tong += i\nprint(tong)",
+      "solutionExplanation": "Đổi cận trên thành n + 1."
+    },
+    {
+      "id": "ht-31-1",
+      "level": "hoan-thien",
+      "title": "Hoàn thiện đếm ngược phóng tên lửa",
+      "prompt": "Nhập số nguyên dương n. Hoàn thiện vòng for với bước âm để in từ n xuống 1 (mỗi số 1 dòng), cuối cùng in 'Phong!'.",
+      "starterCode": "n = int(input())\n# TODO: for i in range(...)\n\nprint(\"Phong!\")\n",
+      "sampleInput": "3",
+      "tests": [
+        {
+          "input": "3",
+          "expected": "3\n2\n1\nPhong!",
+          "description": "Đếm ngược 3..1"
+        },
+        {
+          "input": "1",
+          "expected": "1\nPhong!",
+          "description": "Biên: n = 1"
+        },
+        {
+          "input": "5",
+          "expected": "5\n4\n3\n2\n1\nPhong!",
+          "description": "5..1"
+        }
+      ],
+      "hints": [
+        "Dùng range(n, 0, -1).",
+        "for i in range(n, 0, -1):\n    print(i)\nprint(\"Phong!\")",
+        "Cận dừng 0 để lấy được số 1."
+      ],
+      "solutionCode": "n = int(input())\nfor i in range(n, 0, -1):\n    print(i)\nprint(\"Phong!\")",
+      "solutionExplanation": "Vòng for với bước âm -1."
+    },
+    {
+      "id": "tt-31-1",
+      "level": "luyen-tap",
+      "title": "Thử thách: Tổng bình phương 1² + 2² + ... + n²",
+      "prompt": "Nhập số nguyên dương n. Tính và in tổng 1² + 2² + ... + n².",
+      "starterCode": "n = int(input())\n",
+      "sampleInput": "3",
+      "tests": [
+        {
+          "input": "3",
+          "expected": "14",
+          "description": "1 + 4 + 9 = 14"
+        },
+        {
+          "input": "1",
+          "expected": "1",
+          "description": "Biên: 1"
+        },
+        {
+          "input": "5",
+          "expected": "55",
+          "description": "1+4+9+16+25 = 55"
+        }
+      ],
+      "hints": [
+        "Mỗi lượt cộng i * i vào biến tong.",
+        "tong = 0\nfor i in range(1, n + 1):\n    tong += i * i\nprint(tong)",
+        "Luyện cộng dồn biểu thức trong for."
+      ],
+      "solutionCode": "n = int(input())\ntong = 0\nfor i in range(1, n + 1):\n    tong += i * i\nprint(tong)",
+      "solutionExplanation": "Cộng dồn i * i qua từng lượt lặp."
+    }
+  ],
+  "summary": {
+    "keyCards": [
+      {
+        "title": "range(a, b)",
+        "content": "Lấy từ a đến b - 1, KHÔNG lấy b.",
+        "code": "range(1, n + 1)"
+      },
+      {
+        "title": "Bước nhảy k",
+        "content": "range(a, b, k) hỗ trợ bước dương và bước âm.",
+        "code": "range(10, 0, -2)"
+      },
+      {
+        "title": "Cộng dồn",
+        "content": "Khởi tạo tong = 0 trước vòng for."
+      }
+    ],
+    "selfCheck": [
+      {
+        "question": "range(4) sinh ra các số nào?",
+        "options": [
+          "1, 2, 3, 4",
+          "0, 1, 2, 3",
+          "0, 1, 2, 3, 4",
+          "1, 2, 3"
+        ],
+        "answerIndex": 1,
+        "explanation": "range(4) bắt đầu từ 0 và dừng trước 4."
+      },
+      {
+        "question": "for i in range(5): lặp mấy lần?",
+        "options": [
+          "4",
+          "5",
+          "6",
+          "1"
+        ],
+        "answerIndex": 1,
+        "explanation": "0, 1, 2, 3, 4 là đúng 5 lượt."
+      },
+      {
+        "question": "range(1, 10, 3) sinh ra dãy nào?",
+        "options": [
+          "1, 4, 7",
+          "1, 4, 7, 10",
+          "3, 6, 9",
+          "1, 3, 5, 7, 9"
+        ],
+        "answerIndex": 0,
+        "explanation": "1 → 4 → 7 (số tiếp theo là 10 không lấy)."
+      },
+      {
+        "question": "Để đếm ngược 5, 4, 3, 2, 1 ta viết gì?",
+        "options": [
+          "range(5, 1, -1)",
+          "range(5, 0, -1)",
+          "range(5, 0, 1)",
+          "range(1, 5, -1)"
+        ],
+        "answerIndex": 1,
+        "explanation": "Cận dừng phải là 0 để lấy được số 1."
+      },
+      {
+        "question": "range(5, 2) (không có bước âm) sinh ra gì?",
+        "options": [
+          "5, 4, 3",
+          "Dãy rỗng (không lặp lần nào)",
+          "Lỗi cú pháp",
+          "2, 3, 4"
+        ],
+        "answerIndex": 1,
+        "explanation": "Bước mặc định là +1 nên từ 5 không thể tiến tới 2, vòng lặp chạy 0 lượt."
+      }
+    ]
+  }
+}

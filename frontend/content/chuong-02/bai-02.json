@@ -1,0 +1,470 @@
+{
+  "id": "2.2",
+  "chapterId": "chuong-02",
+  "chapterTitle": "Chương 2. Rẽ nhánh",
+  "order": 8,
+  "kind": "lesson",
+  "title": "Bài 2.2. Câu lệnh if, if–else",
+  "subtitle": "Dấu hai chấm :, thụt lề 4 dấu cách và rẽ nhánh hai đường",
+  "estimatedMinutes": 20,
+  "warmup": {
+    "story": "Đoàn tàu chạy tới ngã ba đường ray: nếu điểm >= 5 thì rẽ nhánh 'Đỗ', ngược lại rẽ nhánh 'Cố gắng thêm'.",
+    "code": "diem = 4\nif diem >= 5:\n    print(\"Đỗ\")\nelse:\n    print(\"Cố gắng thêm\")\nprint(\"Kết thúc\")",
+    "question": "Chương trình in ra những dòng nào?",
+    "options": [
+      "Chỉ in: Đỗ",
+      "In: Cố gắng thêm và Kết thúc",
+      "In cả 3 dòng",
+      "Chỉ in: Cố gắng thêm"
+    ],
+    "answerIndex": 1,
+    "explanation": "Vì 4 >= 5 là False, tàu đi vào nhánh else in 'Cố gắng thêm'. Dòng print('Kết thúc') KHÔNG thụt lề nên luôn chạy sau khi xong if–else!"
+  },
+  "theory": [
+    {
+      "heading": "Cấu trúc rẽ nhánh if và if–else",
+      "paragraphs": [
+        "Câu lệnh if cho phép máy tính tự ra quyết định. Nếu điều kiện đúng (True), các lệnh thụt lề bên dưới if sẽ chạy; nếu sai (False), các lệnh bên dưới else sẽ chạy.",
+        "Trong Python, thụt lề (indentation — chuẩn 4 dấu cách) chính là cách đánh dấu khối lệnh thuộc về if hay else!"
+      ],
+      "syntax": {
+        "title": "Cú pháp if–else",
+        "code": "if dieu_kien:\n    # Khối lệnh khi ĐÚNG (thụt vào 4 dấu cách)\nelse:\n    # Khối lệnh khi SAI (thụt vào 4 dấu cách)",
+        "caption": "Đừng quên dấu hai chấm (:) ở cuối dòng if và dòng else!"
+      },
+      "remember": [
+        "Cuối dòng if và else BẮT BUỘC có dấu hai chấm (:).",
+        "Các lệnh trong nhánh phải thụt vào đúng 4 dấu cách.",
+        "Trong if–else, CHỈ DUY NHẤT MỘT nhánh được thực hiện."
+      ],
+      "understand": [
+        "Lệnh nào không thụt lề ở phía sau sẽ luôn chạy bất kể điều kiện đúng hay sai."
+      ],
+      "commonMistakes": [
+        {
+          "wrong": "if x > 0\n    print(x)",
+          "right": "if x > 0:\n    print(x)",
+          "reason": "Thiếu dấu hai chấm : gây SyntaxError."
+        },
+        {
+          "wrong": "if x > 0:\nprint(x)",
+          "right": "if x > 0:\n    print(x)",
+          "reason": "Không thụt lề gây IndentationError."
+        }
+      ],
+      "glossary": [
+        {
+          "term": "Branching",
+          "vietnamese": "Rẽ nhánh",
+          "note": "Chọn một hướng thực hiện dựa trên điều kiện."
+        },
+        {
+          "term": "Indentation",
+          "vietnamese": "Thụt lề",
+          "note": "Khoảng trắng đầu dòng (4 dấu cách) xác định khối lệnh."
+        }
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "id": "ex-22-1",
+      "title": "Kiểm tra đỗ hay trượt",
+      "description": "Rẽ nhánh theo điểm thi.",
+      "code": "diem = float(input())\nif diem >= 5:\n    print(\"Do\")\nelse:\n    print(\"Chua dat\")",
+      "defaultInput": "7.5",
+      "lineExplanations": [
+        {
+          "line": 1,
+          "text": "Đọc điểm từ người dùng."
+        },
+        {
+          "line": 2,
+          "text": "Kiểm tra điều kiện diem >= 5."
+        },
+        {
+          "line": 3,
+          "text": "Chạy khi điều kiện True."
+        },
+        {
+          "line": 5,
+          "text": "Chạy khi điều kiện False."
+        }
+      ]
+    },
+    {
+      "id": "ex-22-2",
+      "title": "Kiểm tra chẵn hay lẻ",
+      "description": "Dùng phép chia dư % 2 trong điều kiện if.",
+      "code": "n = int(input())\nif n % 2 == 0:\n    print(\"Chan\")\nelse:\n    print(\"Le\")",
+      "defaultInput": "9",
+      "lineExplanations": [
+        {
+          "line": 2,
+          "text": "Nếu chia 2 dư 0 thì là số chẵn."
+        },
+        {
+          "line": 5,
+          "text": "Ngược lại là số lẻ."
+        }
+      ]
+    }
+  ],
+  "scene": {
+    "type": "branchTrack",
+    "variant": "train",
+    "title": "Tàu rẽ đường ray theo điều kiện if–else",
+    "description": "Thay đổi điểm số để xem đoàn tàu rẽ sang nhánh trái (if) hay nhánh phải (else).",
+    "syncedCode": "diem = 7\nif diem >= 5:\n    print(\"Đỗ!\")\nelse:\n    print(\"Cần cố gắng thêm!\")",
+    "customInput": {
+      "label": "Thử nhập điểm (0 đến 10):",
+      "placeholder": "7",
+      "defaultValue": "7",
+      "hint": "Thử nhập 3.5 rồi thử nhập 8 để xem tàu đổi đường ray!"
+    },
+    "params": {
+      "score": 7
+    }
+  },
+  "applyExercises": [
+    {
+      "id": "ad-22-1",
+      "type": "fill",
+      "prompt": "Điền điều kiện để kiểm tra x là số dương:\nif ______:\n    print(\"So duong\")",
+      "acceptedAnswers": [
+        "x > 0",
+        "x>0"
+      ],
+      "placeholder": "Điền điều kiện...",
+      "hints": [
+        "Số dương là số lớn hơn 0."
+      ],
+      "explanation": "Điều kiện số dương là x > 0."
+    },
+    {
+      "id": "ad-22-2",
+      "type": "mcq",
+      "prompt": "Đoạn code dưới đây bị lỗi gì?\nif a > b\n    print(a)",
+      "options": [
+        "NameError",
+        "SyntaxError (thiếu dấu :)",
+        "ZeroDivisionError",
+        "Không có lỗi"
+      ],
+      "answerIndex": 1,
+      "hints": [
+        "Nhìn vào cuối dòng if a > b."
+      ],
+      "explanation": "Cuối dòng if bắt buộc có dấu hai chấm :."
+    },
+    {
+      "id": "ad-22-3",
+      "type": "predict",
+      "prompt": "Nếu n = 10, đoạn code sau in ra số nào?",
+      "code": "n = 10\nif n > 5:\n    n = n + 2\nelse:\n    n = n - 2\nprint(n)",
+      "acceptedAnswers": [
+        "12"
+      ],
+      "placeholder": "Nhập số...",
+      "hints": [
+        "10 > 5 là True nên chỉ chạy nhánh if."
+      ],
+      "explanation": "Nhánh if cộng 2 thành 12, bỏ qua nhánh else."
+    },
+    {
+      "id": "ad-22-4",
+      "type": "predict",
+      "prompt": "Nếu x = 3, đoạn code sau in mấy dòng?",
+      "code": "x = 3\nif x > 5:\n    print(\"A\")\nprint(\"B\")",
+      "acceptedAnswers": [
+        "1",
+        "1 dòng"
+      ],
+      "placeholder": "Nhập số dòng...",
+      "hints": [
+        "print('B') nằm ngoài if nên vẫn chạy!"
+      ],
+      "explanation": "Chỉ in 1 dòng là B."
+    },
+    {
+      "id": "ad-22-5",
+      "type": "fill",
+      "prompt": "Điền dấu còn thiếu ở cuối dòng: if n % 2 == 0___",
+      "acceptedAnswers": [
+        ":"
+      ],
+      "placeholder": "1 ký tự...",
+      "hints": [
+        "Dấu hai chấm."
+      ],
+      "explanation": "Cuối dòng if luôn có dấu :."
+    }
+  ],
+  "codingExercises": [
+    {
+      "id": "lt-22-1",
+      "level": "luyen-tap",
+      "title": "Tìm số lớn hơn trong hai số",
+      "prompt": "Nhập 2 số nguyên a và b (mỗi số 1 dòng). In ra số lớn hơn (không dùng hàm max).",
+      "starterCode": "a = int(input())\nb = int(input())\n# Dùng if-else để in số lớn hơn\n",
+      "sampleInput": "15\n9",
+      "tests": [
+        {
+          "input": "15\n9",
+          "expected": "15",
+          "description": "a lớn hơn b"
+        },
+        {
+          "input": "4\n12",
+          "expected": "12",
+          "description": "b lớn hơn a"
+        },
+        {
+          "input": "-5\n-5",
+          "expected": "-5",
+          "description": "Biên: hai số bằng nhau"
+        }
+      ],
+      "hints": [
+        "Nếu a >= b thì in a, ngược lại in b.",
+        "if a >= b:\n    print(a)\nelse:\n    print(b)",
+        "Dùng >= xử lý luôn trường hợp hai số bằng nhau."
+      ],
+      "solutionCode": "a = int(input())\nb = int(input())\nif a >= b:\n    print(a)\nelse:\n    print(b)",
+      "solutionExplanation": "Kiểm tra a >= b rồi rẽ nhánh in giá trị lớn hơn."
+    },
+    {
+      "id": "lt-22-2",
+      "level": "luyen-tap",
+      "title": "Trị tuyệt đối của một số",
+      "prompt": "Nhập một số nguyên x. In ra giá trị tuyệt đối của x (không dùng hàm abs).",
+      "starterCode": "x = int(input())\n# Nếu x < 0 thì đổi dấu -x\n",
+      "sampleInput": "-7",
+      "tests": [
+        {
+          "input": "-7",
+          "expected": "7",
+          "description": "Số âm"
+        },
+        {
+          "input": "12",
+          "expected": "12",
+          "description": "Số dương"
+        },
+        {
+          "input": "0",
+          "expected": "0",
+          "description": "Biên: số 0"
+        }
+      ],
+      "hints": [
+        "Nếu x < 0 thì in -x, ngược lại in x.",
+        "if x < 0:\n    print(-x)\nelse:\n    print(x)",
+        "Đổi dấu số âm bằng -x."
+      ],
+      "solutionCode": "x = int(input())\nif x < 0:\n    print(-x)\nelse:\n    print(x)",
+      "solutionExplanation": "Giá trị tuyệt đối của số âm là số đối của nó."
+    },
+    {
+      "id": "nc-22-1",
+      "level": "nang-cao",
+      "title": "Tìm số lớn nhất trong ba số (không dùng max)",
+      "prompt": "Nhập 3 số nguyên a, b, c (mỗi số 1 dòng). In ra số lớn nhất mà KHÔNG dùng hàm max().",
+      "starterCode": "a = int(input())\nb = int(input())\nc = int(input())\n",
+      "sampleInput": "8\n25\n14",
+      "tests": [
+        {
+          "input": "8\n25\n14",
+          "expected": "25",
+          "description": "Số giữa lớn nhất"
+        },
+        {
+          "input": "-10\n-3\n-20",
+          "expected": "-3",
+          "description": "Cả 3 số âm"
+        },
+        {
+          "input": "5\n5\n5",
+          "expected": "5",
+          "description": "Biên: cả 3 bằng nhau"
+        }
+      ],
+      "hints": [
+        "Đặt kq = a; nếu b > kq thì kq = b; nếu c > kq thì kq = c.",
+        "kq = a\nif b > kq:\n    kq = b\nif c > kq:\n    kq = c\nprint(kq)",
+        "Cách dùng biến kq rất gọn và mở rộng được cho 4, 5 số!"
+      ],
+      "solutionCode": "a = int(input())\nb = int(input())\nc = int(input())\nkq = a\nif b > kq:\n    kq = b\nif c > kq:\n    kq = c\nprint(kq)",
+      "solutionExplanation": "Hai lệnh if độc lập cập nhật dần giá trị lớn nhất."
+    },
+    {
+      "id": "sl-22-1",
+      "level": "sua-loi",
+      "title": "Sửa lỗi thiếu dấu hai chấm và thụt lề",
+      "prompt": "Sửa đoạn code dưới để nhập số nguyên n: nếu n >= 0 in 'Khong am', ngược lại in 'So am'.",
+      "starterCode": "n = int(input())\nif n >= 0\nprint(\"Khong am\")\nelse\nprint(\"So am\")\n",
+      "sampleInput": "-3",
+      "tests": [
+        {
+          "input": "-3",
+          "expected": "So am",
+          "description": "Số âm"
+        },
+        {
+          "input": "0",
+          "expected": "Khong am",
+          "description": "Biên: 0 là không âm"
+        },
+        {
+          "input": "7",
+          "expected": "Khong am",
+          "description": "Số dương"
+        }
+      ],
+      "hints": [
+        "Thêm dấu : sau if và else, thụt vào 4 dấu cách cho 2 lệnh print.",
+        "if n >= 0:\n    print(\"Khong am\")\nelse:\n    print(\"So am\")",
+        "Sửa SyntaxError và IndentationError."
+      ],
+      "solutionCode": "n = int(input())\nif n >= 0:\n    print(\"Khong am\")\nelse:\n    print(\"So am\")",
+      "solutionExplanation": "Đúng dấu : và thụt lề 4 dấu cách."
+    },
+    {
+      "id": "ht-22-1",
+      "level": "hoan-thien",
+      "title": "Hoàn thiện tính tiền giảm giá hóa đơn",
+      "prompt": "Nhập tổng tiền T (số nguyên). Nếu T >= 200000 thì giảm 20000, ngược lại giữ nguyên. In số tiền phải trả.",
+      "starterCode": "T = int(input())\n# TODO: dùng if để giảm giá khi T >= 200000\n\nprint(T)\n",
+      "sampleInput": "250000",
+      "tests": [
+        {
+          "input": "250000",
+          "expected": "230000",
+          "description": "Đủ điều kiện giảm 20000"
+        },
+        {
+          "input": "200000",
+          "expected": "180000",
+          "description": "Biên đúng 200000"
+        },
+        {
+          "input": "150000",
+          "expected": "150000",
+          "description": "Chưa đủ giảm"
+        }
+      ],
+      "hints": [
+        "if T >= 200000: T -= 20000.",
+        "if T >= 200000:\n    T -= 20000",
+        "Không cần else vì không giảm thì giữ nguyên T."
+      ],
+      "solutionCode": "T = int(input())\nif T >= 200000:\n    T -= 20000\nprint(T)",
+      "solutionExplanation": "Dùng if đơn khi chỉ cần xử lý 1 nhánh."
+    },
+    {
+      "id": "tt-22-1",
+      "level": "nang-cao",
+      "title": "Thử thách: Số chẵn nhỏ nhất >= n",
+      "prompt": "Nhập một số nguyên n. Nếu n đã chẵn thì in n, nếu n lẻ thì in n + 1.",
+      "starterCode": "n = int(input())\n",
+      "sampleInput": "7",
+      "tests": [
+        {
+          "input": "7",
+          "expected": "8",
+          "description": "7 lẻ -> 8"
+        },
+        {
+          "input": "6",
+          "expected": "6",
+          "description": "6 chẵn -> 6"
+        },
+        {
+          "input": "-3",
+          "expected": "-2",
+          "description": "Biên số âm: -3 lẻ -> -2"
+        }
+      ],
+      "hints": [
+        "Kiểm tra n % 2 == 0.",
+        "if n % 2 == 0:\n    print(n)\nelse:\n    print(n + 1)",
+        "Đúng với cả số nguyên âm!"
+      ],
+      "solutionCode": "n = int(input())\nif n % 2 == 0:\n    print(n)\nelse:\n    print(n + 1)",
+      "solutionExplanation": "Rẽ nhánh dựa vào tính chẵn lẻ."
+    }
+  ],
+  "summary": {
+    "keyCards": [
+      {
+        "title": "Cú pháp",
+        "content": "Luôn có dấu : sau if và else; thụt lề 4 dấu cách."
+      },
+      {
+        "title": "Hai nhánh",
+        "content": "Chỉ một trong hai nhánh if hoặc else được thực thi."
+      },
+      {
+        "title": "Lệnh ngoài khối",
+        "content": "Lệnh thẳng hàng với if sẽ luôn chạy sau khi rẽ nhánh xong."
+      }
+    ],
+    "selfCheck": [
+      {
+        "question": "Chuẩn thụt lề trong Python là mấy dấu cách?",
+        "options": [
+          "1",
+          "2",
+          "4",
+          "8"
+        ],
+        "answerIndex": 2,
+        "explanation": "Chuẩn PEP 8 khuyến nghị 4 dấu cách."
+      },
+      {
+        "question": "Một câu lệnh if có bắt buộc phải có else không?",
+        "options": [
+          "Bắt buộc",
+          "Không bắt buộc",
+          "Phải có ít nhất 2 else",
+          "Chỉ khi dùng số nguyên"
+        ],
+        "answerIndex": 1,
+        "explanation": "Ta có thể dùng if đứng một mình nếu không cần xử lý trường hợp sai."
+      },
+      {
+        "question": "Trong if–else, có thể chạy cả hai nhánh cùng lúc không?",
+        "options": [
+          "Có",
+          "Không bao giờ",
+          "Chỉ khi điều kiện là 0",
+          "Tùy phiên bản"
+        ],
+        "answerIndex": 1,
+        "explanation": "Điều kiện chỉ có thể True hoặc False nên chỉ 1 nhánh chạy."
+      },
+      {
+        "question": "Quên thụt lề sau if gây lỗi nào?",
+        "options": [
+          "IndentationError",
+          "NameError",
+          "TypeError",
+          "ValueError"
+        ],
+        "answerIndex": 0,
+        "explanation": "IndentationError là lỗi thụt lề."
+      },
+      {
+        "question": "Để kiểm tra a khác 0 ta viết điều kiện nào?",
+        "options": [
+          "a <> 0",
+          "a != 0",
+          "a =! 0",
+          "not a = 0"
+        ],
+        "answerIndex": 1,
+        "explanation": "Phép khác trong Python là !=."
+      }
+    ]
+  }
+}

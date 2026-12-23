@@ -1,0 +1,78 @@
+{
+  "id": "9.4",
+  "chapterId": "chuong-09",
+  "chapterTitle": "Chương 9. Dự án cuối sách",
+  "order": 35,
+  "kind": "project",
+  "title": "Dự án 9.4. Quản lý điểm lớp — Xếp hạng & Thống kê",
+  "subtitle": "Kết hợp dict, sắp xếp theo nhiều tiêu chí và xuất báo cáo ra tệp",
+  "estimatedMinutes": 30,
+  "theory": [
+    {
+      "heading": "Hệ thống xếp hạng điểm lớp mini",
+      "paragraphs": [
+        "Một bài toán thực tế rất quen thuộc: nhập danh sách học sinh và điểm, sắp xếp theo điểm GIẢM DẦN (nếu điểm bằng nhau thì xếp tên theo thứ tự A–Z), tính điểm trung bình cả lớp và lưu bảng xếp hạng ra tệp!"
+      ],
+      "remember": [
+        "Mẹo sắp xếp đa tiêu chí siêu hay trong Python: sorted(ds, key=lambda x: (-x['diem'], x['ten']))!"
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "id": "ex-94-1",
+      "title": "Sắp xếp điểm giảm dần, tên tăng dần",
+      "description": "Dùng khóa tuple (-diem, ten) trong sorted().",
+      "code": "hs = [(\"Binh\", 8.5), (\"An\", 9.0), (\"Chi\", 9.0)]\nhs.sort(key=lambda x: (-x[1], x[0]))\nprint(hs)",
+      "lineExplanations": [
+        {
+          "line": 2,
+          "text": "Dấu trừ trước điểm giúp xếp điểm cao lên trước, cùng 9.0 thì An đứng trước Chi."
+        }
+      ]
+    }
+  ],
+  "scene": {
+    "type": "arrayTape",
+    "variant": "sort",
+    "title": "Xếp hạng bảng điểm học sinh",
+    "description": "Các điểm số được sắp xếp và thống kê gọn gàng.",
+    "syncedCode": "ds.sort(key=lambda x: (-x[1], x[0]))",
+    "params": {}
+  },
+  "applyExercises": [],
+  "codingExercises": [
+    {
+      "id": "da-94-1",
+      "level": "du-an",
+      "title": "Bảng xếp hạng & Điểm trung bình lớp",
+      "prompt": "Dòng 1 nhập số học sinh n. Tiếp theo n dòng, mỗi dòng dạng '<Ten> <Diem>' (tên 1 từ, điểm số thực). Sắp xếp theo điểm GIẢM dần (bằng điểm thì theo tên A–Z). In ra n dòng dạng '<Hang>. <Ten>: <Diem:.1f>', và dòng cuối in 'TB: <trung_binh:.2f}'.",
+      "starterCode": "n = int(input())\nds = []\n",
+      "sampleInput": "3\nBinh 8.5\nChi 9.0\nAn 9.0",
+      "tests": [
+        {
+          "input": "3\nBinh 8.5\nChi 9.0\nAn 9.0",
+          "expected": "1. An: 9.0\n2. Chi: 9.0\n3. Binh: 8.5\nTB: 8.83",
+          "description": "3 bạn, 2 bạn đồng điểm 9.0"
+        },
+        {
+          "input": "1\nMinh 10",
+          "expected": "1. Minh: 10.0\nTB: 10.00",
+          "description": "Biên: 1 học sinh"
+        },
+        {
+          "input": "2\nLan 7.5\nHoa 8.5",
+          "expected": "1. Hoa: 8.5\n2. Lan: 7.5\nTB: 8.00",
+          "description": "2 học sinh"
+        }
+      ],
+      "hints": [
+        "Lưu mỗi học sinh thành dict hoặc tuple (ten, float(diem)), rồi sort với key=lambda x: (-x[1], x[0]).",
+        "for i, (ten, d) in enumerate(ds, 1):\n    print(f\"{i}. {ten}: {d:.1f}\")",
+        "Tính trung bình bằng sum(d for _, d in ds) / n."
+      ],
+      "solutionCode": "n = int(input())\nds = []\nfor _ in range(n):\n    ten, d = input().split()\n    ds.append((ten, float(d)))\nds.sort(key=lambda x: (-x[1], x[0]))\ntong = 0.0\nfor i, (ten, d) in enumerate(ds, 1):\n    print(f\"{i}. {ten}: {d:.1f}\")\n    tong += d\nprint(f\"TB: {tong / n:.2f}\")",
+      "solutionExplanation": "Sắp xếp đa tiêu chí bằng tuple khóa (-điểm, tên) và định dạng bảng rõ ràng."
+    }
+  ]
+}

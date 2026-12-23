@@ -1,0 +1,82 @@
+{
+  "id": "PL.2",
+  "chapterId": "phu-luc",
+  "chapterTitle": "Phụ lục & 10 đề tổng hợp",
+  "order": 38,
+  "kind": "appendix",
+  "title": "Phụ lục 2. Bảng lỗi thường gặp và cách sửa",
+  "subtitle": "Cẩm nang gỡ lỗi nhanh cho học sinh THCS",
+  "estimatedMinutes": 10,
+  "theory": [],
+  "examples": [],
+  "scene": {
+    "type": "cabinetMachine",
+    "variant": "errorLens",
+    "title": "Kính lúp tra cứu 8 loại lỗi Python",
+    "description": "Đọc dòng cuối thông báo lỗi rồi đối chiếu ngay với bảng bên trái!",
+    "params": {}
+  },
+  "applyExercises": [],
+  "codingExercises": [],
+  "appendixData": {
+    "kind": "errors",
+    "errorRows": [
+      {
+        "errorType": "SyntaxError",
+        "vietnamese": "Lỗi cú pháp",
+        "cause": "Thiếu dấu :, thiếu ngoặc ), quên đóng nháy",
+        "badCode": "if x > 5\n    print(x)",
+        "fixCode": "if x > 5:\n    print(x)"
+      },
+      {
+        "errorType": "IndentationError",
+        "vietnamese": "Lỗi thụt lề",
+        "cause": "Thụt lề không đều hoặc quên thụt sau dấu :",
+        "badCode": "for i in range(3):\nprint(i)",
+        "fixCode": "for i in range(3):\n    print(i)"
+      },
+      {
+        "errorType": "NameError",
+        "vietnamese": "Lỗi tên biến/hàm",
+        "cause": "Chưa khai báo biến, hoặc gõ sai hoa–thường",
+        "badCode": "Print(\"Hi\")",
+        "fixCode": "print(\"Hi\")"
+      },
+      {
+        "errorType": "TypeError",
+        "vietnamese": "Lỗi kiểu dữ liệu",
+        "cause": "Cộng chuỗi với số, gọi len(123), sửa s[0]",
+        "badCode": "\"Tuoi: \" + 12",
+        "fixCode": "\"Tuoi: \" + str(12)"
+      },
+      {
+        "errorType": "ValueError",
+        "vietnamese": "Lỗi giá trị",
+        "cause": "Ép kiểu chuỗi không hợp lệ như int('abc') hay int('3.5')",
+        "badCode": "int(\"3.5\")",
+        "fixCode": "int(float(\"3.5\"))"
+      },
+      {
+        "errorType": "IndexError",
+        "vietnamese": "Lỗi vượt chỉ số",
+        "cause": "Truy cập vị trí >= len(a)",
+        "badCode": "a = [1, 2]; print(a[2])",
+        "fixCode": "a = [1, 2]; print(a[-1])"
+      },
+      {
+        "errorType": "KeyError",
+        "vietnamese": "Lỗi thiếu khóa dict",
+        "cause": "Tra khóa chưa có bằng d[k]",
+        "badCode": "d = {\"a\": 1}; print(d[\"b\"])",
+        "fixCode": "d = {\"a\": 1}; print(d.get(\"b\", 0))"
+      },
+      {
+        "errorType": "ZeroDivisionError",
+        "vietnamese": "Lỗi chia cho 0",
+        "cause": "Mẫu số bằng 0 trong /, //, %",
+        "badCode": "10 / 0",
+        "fixCode": "if b != 0: 10 / b"
+      }
+    ]
+  }
+}

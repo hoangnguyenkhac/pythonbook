@@ -1,0 +1,488 @@
+{
+  "id": "1.2",
+  "chapterId": "chuong-01",
+  "chapterTitle": "Chương 1. Biến, dữ liệu và phép toán",
+  "order": 4,
+  "kind": "lesson",
+  "title": "Bài 1.2. Kiểu dữ liệu",
+  "subtitle": "Phân biệt int, float, str, bool, hàm type() và ép kiểu",
+  "estimatedMinutes": 20,
+  "warmup": {
+    "story": "Quan sát hai phép cộng nhìn rất giống nhau sau đây:",
+    "code": "print(\"5\" + \"3\")\nprint(5 + 3)",
+    "question": "Kết quả in ra trên 2 dòng lần lượt là gì?",
+    "options": [
+      "8 và 8",
+      "53 và 8",
+      "53 và 53",
+      "Báo lỗi cả hai dòng"
+    ],
+    "answerIndex": 1,
+    "explanation": "\"5\" là chuỗi (str) nên \"5\" + \"3\" ghép chữ thành \"53\". Còn 5 là số nguyên (int) nên 5 + 3 cộng toán học ra 8!"
+  },
+  "theory": [
+    {
+      "heading": "4 kiểu dữ liệu cơ bản trong Python",
+      "paragraphs": [
+        "Mọi giá trị trong Python đều thuộc một kiểu dữ liệu (data type). Ở cấp THCS, em cần nắm chắc 4 kiểu cơ bản: int (số nguyên), float (số thực), str (chuỗi ký tự) và bool (đúng/sai: True hoặc False).",
+        "Ta dùng hàm type(x) để xem kiểu của x, và dùng int(), float(), str() để chuyển đổi kiểu (ép kiểu)."
+      ],
+      "syntax": {
+        "title": "Kiểm tra và đổi kiểu dữ liệu",
+        "code": "tuoi = 12             # int\nchieu_cao = 1.52      # float\nten = \"An\"            # str\ndat = True            # bool\nprint(type(tuoi))     # <class 'int'>\nso = int(\"25\") + 5    # 30",
+        "caption": "Chữ True và False phải viết hoa chữ cái đầu."
+      },
+      "remember": [
+        "int: số nguyên (..., -2, 0, 15). float: số có dấu chấm thập phân (3.5, 2.0).",
+        "str: chuỗi nằm trong dấu nháy. bool: chỉ có True hoặc False.",
+        "\"5\" (str) hoàn toàn khác 5 (int)!",
+        "Đổi kiểu bằng int(), float(), str()."
+      ],
+      "understand": [
+        "int(\"3.5\") sẽ báo ValueError vì chuỗi \"3.5\" có dấu chấm không phải dạng số nguyên trực tiếp. Muốn đổi sang số nguyên phải viết int(float(\"3.5\")) → 3.",
+        "Không thể cộng trực tiếp str với int (ví dụ \"Tuổi: \" + 12 sẽ lỗi TypeError), cần viết \"Tuổi: \" + str(12)."
+      ],
+      "commonMistakes": [
+        {
+          "wrong": "\"Tuổi: \" + 12",
+          "right": "\"Tuổi: \" + str(12)",
+          "reason": "Không cộng trực tiếp chuỗi với số nguyên."
+        },
+        {
+          "wrong": "int(\"3.5\")",
+          "right": "int(float(\"3.5\"))",
+          "reason": "int() không tự nhận chuỗi chứa dấu chấm thập phân."
+        }
+      ],
+      "glossary": [
+        {
+          "term": "int (integer)",
+          "vietnamese": "Số nguyên",
+          "note": "Số không có phần thập phân."
+        },
+        {
+          "term": "float",
+          "vietnamese": "Số thực",
+          "note": "Số có dấu chấm thập phân."
+        },
+        {
+          "term": "bool (boolean)",
+          "vietnamese": "Kiểu logic",
+          "note": "Chỉ nhận True hoặc False."
+        },
+        {
+          "term": "Type casting",
+          "vietnamese": "Ép kiểu / Đổi kiểu",
+          "note": "Chuyển đổi qua lại giữa int, float, str."
+        }
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "id": "ex-12-1",
+      "title": "Sự khác nhau giữa \"5\" và 5",
+      "description": "Dấu + nối chuỗi khi gặp str, và cộng số khi gặp int.",
+      "code": "print(\"5\" + \"3\")\nprint(5 + 3)\nprint(type(\"5\"), type(5))",
+      "lineExplanations": [
+        {
+          "line": 1,
+          "text": "Ghép hai chuỗi tạo thành \"53\"."
+        },
+        {
+          "line": 2,
+          "text": "Cộng hai số nguyên tạo thành 8."
+        },
+        {
+          "line": 3,
+          "text": "Hiển thị kiểu str và kiểu int."
+        }
+      ]
+    },
+    {
+      "id": "ex-12-2",
+      "title": "Ghép tên và tuổi thành câu",
+      "description": "Đổi số tuổi sang str trước khi nối chuỗi.",
+      "code": "ten = \"Bình\"\ntuoi = 13\ncau = ten + \" năm nay \" + str(tuoi) + \" tuổi.\"\nprint(cau)",
+      "lineExplanations": [
+        {
+          "line": 1,
+          "text": "Biến ten kiểu str."
+        },
+        {
+          "line": 2,
+          "text": "Biến tuoi kiểu int."
+        },
+        {
+          "line": 3,
+          "text": "Dùng str(tuoi) để nối được với các chuỗi khác."
+        },
+        {
+          "line": 4,
+          "text": "In ra câu hoàn chỉnh."
+        }
+      ]
+    }
+  ],
+  "scene": {
+    "type": "variableBoxes",
+    "variant": "types",
+    "title": "Băng chuyền phân loại 4 ngăn dữ liệu",
+    "description": "Quan sát từng giá trị được phân vào đúng ngăn int, float, str hoặc bool.",
+    "syncedCode": "a = 12       # int\nb = 3.14     # float\nc = \"5\"      # str\nd = True     # bool",
+    "customInput": {
+      "label": "Thử thả thêm 1 giá trị lên băng chuyền:",
+      "placeholder": "Ví dụ: 9.5 hoặc True hoặc Xin chao",
+      "defaultValue": "9.5",
+      "hint": "Nhập số nguyên, số thập phân, True/False hoặc chữ."
+    },
+    "params": {}
+  },
+  "applyExercises": [
+    {
+      "id": "ad-12-1",
+      "type": "mcq",
+      "prompt": "Giá trị \"12.5\" thuộc kiểu dữ liệu nào?",
+      "options": [
+        "int",
+        "float",
+        "str",
+        "bool"
+      ],
+      "answerIndex": 2,
+      "hints": [
+        "Nhìn kỹ cặp dấu nháy kép ở hai đầu!"
+      ],
+      "explanation": "Bất cứ thứ gì nằm trong cặp dấu nháy đều là chuỗi (str), kể cả nhìn giống số."
+    },
+    {
+      "id": "ad-12-2",
+      "type": "predict",
+      "prompt": "Kết quả của lệnh print(int(4.9)) là gì?",
+      "code": "print(int(4.9))",
+      "acceptedAnswers": [
+        "4"
+      ],
+      "placeholder": "Nhập kết quả...",
+      "hints": [
+        "int() cắt bỏ phần thập phân, KHÔNG làm tròn lên!"
+      ],
+      "explanation": "int(4.9) bỏ phần .9 và cho ra 4."
+    },
+    {
+      "id": "ad-12-3",
+      "type": "mcq",
+      "prompt": "Vì sao lệnh int(\"3.5\") bị báo lỗi ValueError?",
+      "options": [
+        "Vì 3.5 quá lớn",
+        "Vì int() chỉ chuyển trực tiếp chuỗi số nguyên, không nhận dấu chấm \".\"",
+        "Vì Python không có số thập phân",
+        "Vì thiếu dấu chấm phẩy"
+      ],
+      "answerIndex": 1,
+      "hints": [
+        "Muốn sửa phải đổi sang float trước rồi mới sang int."
+      ],
+      "explanation": "Chuỗi \"3.5\" chứa dấu chấm nên phải viết int(float(\"3.5\"))."
+    },
+    {
+      "id": "ad-12-4",
+      "type": "predict",
+      "prompt": "Kết quả của str(2) + str(5) là gì?",
+      "acceptedAnswers": [
+        "25",
+        "\"25\""
+      ],
+      "placeholder": "Nhập kết quả...",
+      "hints": [
+        "str(2) là '2', nối với '5'."
+      ],
+      "explanation": "Ghép 2 chuỗi tạo thành \"25\"."
+    },
+    {
+      "id": "ad-12-5",
+      "type": "mcq",
+      "prompt": "Giá trị bool(0) trong Python trả về gì?",
+      "options": [
+        "True",
+        "False",
+        "0",
+        "Lỗi"
+      ],
+      "answerIndex": 1,
+      "hints": [
+        "Số 0 tương ứng với Sai (False), số khác 0 là Đúng (True)."
+      ],
+      "explanation": "bool(0) là False."
+    }
+  ],
+  "codingExercises": [
+    {
+      "id": "lt-12-1",
+      "level": "luyen-tap",
+      "title": "Ghép tên và tuổi thành câu",
+      "prompt": "Nhập tên (dòng 1) và tuổi là số nguyên (dòng 2). In ra câu đúng mẫu: <Ten> nam nay <Tuoi> tuoi.",
+      "starterCode": "ten = input()\ntuoi = int(input())\n# Ghép chuỗi và in ra kết quả\n",
+      "sampleInput": "An\n12",
+      "tests": [
+        {
+          "input": "An\n12",
+          "expected": "An nam nay 12 tuoi.",
+          "description": "Tên An, 12 tuổi"
+        },
+        {
+          "input": "Hoa\n15",
+          "expected": "Hoa nam nay 15 tuoi.",
+          "description": "Tên Hoa, 15 tuổi"
+        },
+        {
+          "input": "Minh Khoi\n11",
+          "expected": "Minh Khoi nam nay 11 tuoi.",
+          "description": "Tên có dấu cách"
+        }
+      ],
+      "hints": [
+        "Dùng str(tuoi) khi ghép bằng dấu +.",
+        "print(ten + \" nam nay \" + str(tuoi) + \" tuoi.\")",
+        "Ép kiểu tuoi sang chuỗi bằng str(tuoi) để nối chuỗi không bị TypeError."
+      ],
+      "solutionCode": "ten = input()\ntuoi = int(input())\nprint(ten + \" nam nay \" + str(tuoi) + \" tuoi.\")",
+      "solutionExplanation": "str(tuoi) đổi số nguyên thành chuỗi rồi nối với các phần chữ."
+    },
+    {
+      "id": "lt-12-2",
+      "level": "luyen-tap",
+      "title": "Cộng hai số nhập dưới dạng chuỗi",
+      "prompt": "Nhập 2 chuỗi biểu diễn số nguyên trên 2 dòng. Dòng 1 in kết quả ghép chuỗi, dòng 2 in tổng hai số nguyên đó.",
+      "starterCode": "a = input()\nb = input()\n# Dòng 1: ghép chuỗi a + b\n# Dòng 2: cộng số nguyên int(a) + int(b)\n",
+      "sampleInput": "5\n3",
+      "tests": [
+        {
+          "input": "5\n3",
+          "expected": "53\n8",
+          "description": "5 và 3"
+        },
+        {
+          "input": "10\n20",
+          "expected": "1020\n30",
+          "description": "10 và 20"
+        },
+        {
+          "input": "0\n9",
+          "expected": "09\n9",
+          "description": "Biên: có số 0 ở đầu"
+        }
+      ],
+      "hints": [
+        "a và b ban đầu đã là str sẵn rồi.",
+        "print(a + b)\nprint(int(a) + int(b))",
+        "So sánh trực tiếp kết quả cộng str và cộng int."
+      ],
+      "solutionCode": "a = input()\nb = input()\nprint(a + b)\nprint(int(a) + int(b))",
+      "solutionExplanation": "a + b nối hai chuỗi, còn int(a) + int(b) thực hiện phép cộng số học."
+    },
+    {
+      "id": "nc-12-1",
+      "level": "nang-cao",
+      "title": "Xử lý chuỗi số thập phân an toàn",
+      "prompt": "Nhập một chuỗi biểu diễn số thực (ví dụ \"3.5\" hoặc \"7.9\"). Hãy chuyển đổi đúng cách để in ra phần nguyên của nó (bỏ phần thập phân) mà không gây lỗi int(\"3.5\")!",
+      "starterCode": "s = input()\n# Chuyển s sang float rồi sang int và in ra\n",
+      "sampleInput": "3.5",
+      "tests": [
+        {
+          "input": "3.5",
+          "expected": "3",
+          "description": "3.5 → 3"
+        },
+        {
+          "input": "9.99",
+          "expected": "9",
+          "description": "9.99 → 9"
+        },
+        {
+          "input": "12",
+          "expected": "12",
+          "description": "Biên: chuỗi không có dấu chấm"
+        }
+      ],
+      "hints": [
+        "Gọi float(s) trước rồi bọc int(...) bên ngoài.",
+        "print(int(float(s)))",
+        "float(\"3.5\") cho 3.5, sau đó int(3.5) cho 3."
+      ],
+      "solutionCode": "s = input()\nprint(int(float(s)))",
+      "solutionExplanation": "float() đọc được cả số nguyên lẫn số thập phân dạng chuỗi, rồi int() lấy phần nguyên."
+    },
+    {
+      "id": "sl-12-1",
+      "level": "sua-loi",
+      "title": "Sửa lỗi TypeError khi ghép số và chữ",
+      "prompt": "Code dưới báo TypeError vì cộng str với int. Hãy sửa để nhập tên (dòng 1) và số quyển vở (dòng 2), in: '<Ten> co <So> quyen vo'.",
+      "starterCode": "ten = input()\nso = int(input())\nprint(ten + \" co \" + so + \" quyen vo\")\n",
+      "sampleInput": "Lan\n5",
+      "tests": [
+        {
+          "input": "Lan\n5",
+          "expected": "Lan co 5 quyen vo",
+          "description": "Lan có 5 quyển"
+        },
+        {
+          "input": "Nam\n0",
+          "expected": "Nam co 0 quyen vo",
+          "description": "Biên: 0 quyển"
+        },
+        {
+          "input": "An\n12",
+          "expected": "An co 12 quyen vo",
+          "description": "12 quyển"
+        }
+      ],
+      "hints": [
+        "Đổi so thành str(so) khi nối bằng dấu +.",
+        "print(ten + \" co \" + str(so) + \" quyen vo\")",
+        "Ép kiểu int -> str."
+      ],
+      "solutionCode": "ten = input()\nso = int(input())\nprint(ten + \" co \" + str(so) + \" quyen vo\")",
+      "solutionExplanation": "Dùng str(so) để nối chuỗi hợp lệ."
+    },
+    {
+      "id": "ht-12-1",
+      "level": "hoan-thien",
+      "title": "Hoàn thiện tính tổng 2 số thực nhập từ chuỗi",
+      "prompt": "Nhập 2 chuỗi số thực (2 dòng). Hoàn thiện để in tổng nguyên (bỏ phần thập phân của tổng).",
+      "starterCode": "s1 = input()\ns2 = input()\n# TODO: đổi sang float, cộng lại rồi lấy int()\n",
+      "sampleInput": "2.7\n3.6",
+      "tests": [
+        {
+          "input": "2.7\n3.6",
+          "expected": "6",
+          "description": "2.7 + 3.6 = 6.3 -> 6"
+        },
+        {
+          "input": "1.2\n1.2",
+          "expected": "2",
+          "description": "2.4 -> 2"
+        },
+        {
+          "input": "5\n4.9",
+          "expected": "9",
+          "description": "9.9 -> 9"
+        }
+      ],
+      "hints": [
+        "t = float(s1) + float(s2), sau đó in int(t).",
+        "print(int(float(s1) + float(s2)))",
+        "Cộng dưới dạng float trước rồi mới ép int."
+      ],
+      "solutionCode": "s1 = input()\ns2 = input()\nprint(int(float(s1) + float(s2)))",
+      "solutionExplanation": "Kết hợp float() và int()."
+    },
+    {
+      "id": "tt-12-1",
+      "level": "nang-cao",
+      "title": "Thử thách: Nhân bản chuỗi theo số nguyên",
+      "prompt": "Nhập một chuỗi s (dòng 1) và số nguyên dương k (dòng 2). In ra chuỗi s lặp lại đúng k lần liền nhau (ví dụ 'Ha' và 3 -> 'HaHaHa').",
+      "starterCode": "s = input()\nk = int(input())\n",
+      "sampleInput": "Ha\n3",
+      "tests": [
+        {
+          "input": "Ha\n3",
+          "expected": "HaHaHa",
+          "description": "Lặp 3 lần"
+        },
+        {
+          "input": "*\n5",
+          "expected": "*****",
+          "description": "5 dấu sao"
+        },
+        {
+          "input": "Py\n1",
+          "expected": "Py",
+          "description": "Biên: 1 lần"
+        }
+      ],
+      "hints": [
+        "Trong Python, chuỗi * số_nguyên sẽ lặp chuỗi đó k lần!",
+        "print(s * k)",
+        "Chỉ 1 phép nhân str * int!"
+      ],
+      "solutionCode": "s = input()\nk = int(input())\nprint(s * k)",
+      "solutionExplanation": "Phép nhân giữa str và int lặp chuỗi rất tiện."
+    }
+  ],
+  "summary": {
+    "keyCards": [
+      {
+        "title": "4 kiểu cốt lõi",
+        "content": "int (nguyên), float (thực), str (chuỗi), bool (True/False)."
+      },
+      {
+        "title": "Xem kiểu",
+        "content": "Dùng type(bien) để kiểm tra kiểu dữ liệu.",
+        "code": "type(3.14)"
+      },
+      {
+        "title": "Ép kiểu",
+        "content": "Dùng int(), float(), str() để chuyển đổi kiểu.",
+        "code": "int(float(\"3.5\"))"
+      }
+    ],
+    "selfCheck": [
+      {
+        "question": "type(5.0) trả về kiểu nào?",
+        "options": [
+          "int",
+          "float",
+          "str",
+          "bool"
+        ],
+        "answerIndex": 1,
+        "explanation": "Có dấu chấm thập phân nên 5.0 là float."
+      },
+      {
+        "question": "Kết quả của \"2\" + \"4\" là?",
+        "options": [
+          "6",
+          "24",
+          "Lỗi",
+          "8"
+        ],
+        "answerIndex": 1,
+        "explanation": "Nối hai chuỗi tạo thành \"24\"."
+      },
+      {
+        "question": "Kiểu bool có mấy giá trị?",
+        "options": [
+          "1",
+          "2 (True và False)",
+          "10",
+          "Vô số"
+        ],
+        "answerIndex": 1,
+        "explanation": "bool chỉ có True và False."
+      },
+      {
+        "question": "Lệnh nào gây lỗi TypeError?",
+        "options": [
+          "\"A\" + \"B\"",
+          "3 + 4.5",
+          "\"Điểm: \" + 9",
+          "int('8') + 2"
+        ],
+        "answerIndex": 2,
+        "explanation": "Không cộng trực tiếp str với int."
+      },
+      {
+        "question": "Cách đúng để đổi \"7.8\" thành số nguyên 7 là?",
+        "options": [
+          "int(\"7.8\")",
+          "int(float(\"7.8\"))",
+          "str(\"7.8\")",
+          "bool(\"7.8\")"
+        ],
+        "answerIndex": 1,
+        "explanation": "Đổi sang float trước rồi mới đổi sang int."
+      }
+    ]
+  }
+}

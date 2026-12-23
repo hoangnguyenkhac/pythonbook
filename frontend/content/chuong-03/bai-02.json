@@ -1,0 +1,511 @@
+{
+  "id": "3.2",
+  "chapterId": "chuong-03",
+  "chapterTitle": "Chương 3. Vòng lặp",
+  "order": 11,
+  "kind": "lesson",
+  "title": "Bài 3.2. Biến tích lũy và biến đếm",
+  "subtitle": "Khởi tạo tổng từ 0, tích từ 1, tính giai thừa, đếm ước và số nguyên tố",
+  "estimatedMinutes": 25,
+  "warmup": {
+    "story": "Bạn Quân muốn tính tích 1 × 2 × 3 × 4 nên viết:",
+    "code": "tich = 0\nfor i in range(1, 5):\n    tich *= i\nprint(tich)",
+    "question": "Kết quả in ra là bao nhiêu?",
+    "options": [
+      "24",
+      "10",
+      "0",
+      "4"
+    ],
+    "answerIndex": 2,
+    "explanation": "Ối! Vì Quân khởi tạo tich = 0, mà 0 nhân với số nào cũng bằng 0! Với phép nhân (tích), ta PHẢI khởi tạo từ 1!"
+  },
+  "theory": [
+    {
+      "heading": "Khởi tạo biến tích lũy và biến đếm",
+      "paragraphs": [
+        "Biến tích lũy (accumulator) gom dần kết quả qua mỗi lượt lặp: tính TỔNG hoặc ĐẾM thì khởi tạo bằng 0; tính TÍCH (như giai thừa n!) phải khởi tạo bằng 1.",
+        "Luôn đặt lệnh khởi tạo TRƯỚC vòng lặp. Nếu đặt bên trong vòng lặp, biến sẽ bị đặt lại mỗi lượt!"
+      ],
+      "syntax": {
+        "title": "Mẫu tính tổng, tích và đếm ước",
+        "code": "n = 5\ntong = 0\ntich = 1\ndem_uoc = 0\nfor i in range(1, n + 1):\n    tong += i\n    tich *= i\n    if n % i == 0:\n        dem_uoc += 1",
+        "caption": "Tổng & Đếm bắt đầu từ 0; Tích bắt đầu từ 1."
+      },
+      "remember": [
+        "Tổng (sum) và Đếm (count) khởi tạo = 0.",
+        "Tích (product) khởi tạo = 1.",
+        "Số nguyên tố là số nguyên lớn hơn 1 có ĐÚNG 2 ước (1 và chính nó).",
+        "Số hoàn hảo là số dương bằng tổng các ước nhỏ hơn nó (ví dụ 6 = 1 + 2 + 3)."
+      ],
+      "understand": [
+        "Số 1 KHÔNG phải số nguyên tố vì nó chỉ có 1 ước duy nhất."
+      ],
+      "commonMistakes": [
+        {
+          "wrong": "for i in range(1, 5):\n    tong = 0\n    tong += i",
+          "right": "tong = 0\nfor i in range(1, 5):\n    tong += i",
+          "reason": "Đặt tong = 0 bên trong vòng lặp sẽ xóa sạch kết quả sau mỗi lượt!"
+        }
+      ],
+      "glossary": [
+        {
+          "term": "Accumulator",
+          "vietnamese": "Biến tích lũy",
+          "note": "Biến cộng dồn hoặc nhân dồn giá trị qua các vòng lặp."
+        },
+        {
+          "term": "Counter",
+          "vietnamese": "Biến đếm",
+          "note": "Biến tăng thêm 1 mỗi khi thỏa điều kiện."
+        },
+        {
+          "term": "Factorial (n!)",
+          "vietnamese": "Giai thừa",
+          "note": "Tích 1 × 2 × ... × n (quy ước 0! = 1)."
+        }
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "id": "ex-32-1",
+      "title": "Tính giai thừa n!",
+      "description": "Khởi tạo tich = 1 nên kể cả n = 0 cũng cho đúng 0! = 1.",
+      "code": "n = 5\ntich = 1\nfor i in range(1, n + 1):\n    tich *= i\nprint(tich)",
+      "lineExplanations": [
+        {
+          "line": 2,
+          "text": "Khởi tạo tich = 1 (phần tử trung hòa phép nhân)."
+        },
+        {
+          "line": 4,
+          "text": "Nhân dần: 1 → 2 → 6 → 24 → 120."
+        }
+      ]
+    },
+    {
+      "id": "ex-32-2",
+      "title": "Đếm số ước dương của n",
+      "description": "Duyệt i từ 1 đến n, nếu n % i == 0 thì tăng dem lên 1.",
+      "code": "n = 12\ndem = 0\nfor i in range(1, n + 1):\n    if n % i == 0:\n        dem += 1\nprint(dem)",
+      "lineExplanations": [
+        {
+          "line": 2,
+          "text": "Khởi tạo biến đếm dem = 0."
+        },
+        {
+          "line": 4,
+          "text": "Kiểm tra i có phải ước của 12 không."
+        },
+        {
+          "line": 6,
+          "text": "12 có 6 ước: 1, 2, 3, 4, 6, 12."
+        }
+      ]
+    }
+  ],
+  "scene": {
+    "type": "numberLine",
+    "variant": "marbles",
+    "title": "Ống đựng bi đầy dần theo vòng lặp",
+    "description": "Mỗi lượt i, thả thêm i viên bi vào ống để thấy biến tong tích lũy dần.",
+    "syncedCode": "tong = 0\nfor i in range(1, 6):\n    tong += i\nprint(tong)",
+    "customInput": {
+      "label": "Thử nhập n (1 đến 10):",
+      "placeholder": "5",
+      "defaultValue": "5",
+      "hint": "Xem ống bi đầy lên khi tính 1 + 2 + ... + n."
+    },
+    "params": {
+      "n": 5
+    }
+  },
+  "applyExercises": [
+    {
+      "id": "ad-32-1",
+      "type": "fill",
+      "prompt": "Điền giá trị khởi tạo để tính tích các số từ 1 đến n:\ntich = ___\nfor i in range(1, n + 1):\n    tich *= i",
+      "acceptedAnswers": [
+        "1"
+      ],
+      "placeholder": "0 hay 1?",
+      "hints": [
+        "Số nào nhân với x vẫn bằng x?"
+      ],
+      "explanation": "Phép nhân luôn khởi tạo từ 1."
+    },
+    {
+      "id": "ad-32-2",
+      "type": "mcq",
+      "prompt": "Trong các số sau, số nào KHÔNG phải số nguyên tố?",
+      "options": [
+        "2",
+        "3",
+        "1",
+        "7"
+      ],
+      "answerIndex": 2,
+      "hints": [
+        "Số nguyên tố phải lớn hơn 1 và có đúng 2 ước dương."
+      ],
+      "explanation": "Số 1 chỉ có 1 ước nên không phải số nguyên tố."
+    },
+    {
+      "id": "ad-32-3",
+      "type": "predict",
+      "prompt": "Số 6 có mấy ước dương?",
+      "acceptedAnswers": [
+        "4"
+      ],
+      "placeholder": "Nhập số lượng ước...",
+      "hints": [
+        "Liệt kê các số chia hết cho 6: 1, 2, ..."
+      ],
+      "explanation": "Các ước dương của 6 là 1, 2, 3, 6 → có 4 ước."
+    },
+    {
+      "id": "ad-32-4",
+      "type": "predict",
+      "prompt": "Có bao nhiêu số lẻ từ 1 đến 9 (gồm cả 1 và 9)?",
+      "acceptedAnswers": [
+        "5"
+      ],
+      "placeholder": "Nhập số...",
+      "hints": [
+        "1, 3, 5, 7, 9."
+      ],
+      "explanation": "Có 5 số lẻ."
+    },
+    {
+      "id": "ad-32-5",
+      "type": "mcq",
+      "prompt": "Số nguyên tố chẵn duy nhất là số nào?",
+      "options": [
+        "0",
+        "2",
+        "4",
+        "Không có"
+      ],
+      "answerIndex": 1,
+      "hints": [
+        "Mọi số chẵn > 2 đều chia hết cho 2."
+      ],
+      "explanation": "Số 2 là số nguyên tố chẵn duy nhất."
+    }
+  ],
+  "codingExercises": [
+    {
+      "id": "lt-32-1",
+      "level": "luyen-tap",
+      "title": "Tính giai thừa n!",
+      "prompt": "Nhập số nguyên không âm n (0 <= n <= 12). Tính và in n! (biết 0! = 1).",
+      "starterCode": "n = int(input())\n",
+      "sampleInput": "5",
+      "tests": [
+        {
+          "input": "5",
+          "expected": "120",
+          "description": "5! = 120"
+        },
+        {
+          "input": "0",
+          "expected": "1",
+          "description": "Biên: 0! = 1"
+        },
+        {
+          "input": "1",
+          "expected": "1",
+          "description": "Biên: 1! = 1"
+        },
+        {
+          "input": "7",
+          "expected": "5040",
+          "description": "7! = 5040"
+        }
+      ],
+      "hints": [
+        "Khởi tạo gt = 1, nhân dồn i từ 1 đến n.",
+        "gt = 1\nfor i in range(1, n + 1):\n    gt *= i\nprint(gt)",
+        "Với n = 0, vòng lặp không chạy nên gt giữ đúng giá trị 1."
+      ],
+      "solutionCode": "n = int(input())\ngt = 1\nfor i in range(1, n + 1):\n    gt *= i\nprint(gt)",
+      "solutionExplanation": "Khởi tạo gt = 1 rồi nhân lần lượt từ 1 đến n."
+    },
+    {
+      "id": "lt-32-2",
+      "level": "luyen-tap",
+      "title": "Đếm số ước dương của n",
+      "prompt": "Nhập số nguyên dương n. Đếm và in ra số lượng ước dương của n.",
+      "starterCode": "n = int(input())\n",
+      "sampleInput": "12",
+      "tests": [
+        {
+          "input": "12",
+          "expected": "6",
+          "description": "12 có 6 ước"
+        },
+        {
+          "input": "1",
+          "expected": "1",
+          "description": "Biên: 1 chỉ có 1 ước"
+        },
+        {
+          "input": "13",
+          "expected": "2",
+          "description": "Số nguyên tố có đúng 2 ước"
+        }
+      ],
+      "hints": [
+        "Duyệt i từ 1 đến n, mỗi khi n % i == 0 thì tăng biến dem.",
+        "dem = 0\nfor i in range(1, n + 1):\n    if n % i == 0:\n        dem += 1\nprint(dem)",
+        "Biến dem luôn khởi tạo từ 0."
+      ],
+      "solutionCode": "n = int(input())\ndem = 0\nfor i in range(1, n + 1):\n    if n % i == 0:\n        dem += 1\nprint(dem)",
+      "solutionExplanation": "Duyệt mọi i từ 1 đến n và đếm những i mà n chia hết."
+    },
+    {
+      "id": "nc-32-1",
+      "level": "nang-cao",
+      "title": "Kiểm tra số nguyên tố",
+      "prompt": "Nhập số nguyên n. In CO nếu n là số nguyên tố, ngược lại in KHONG.",
+      "starterCode": "n = int(input())\n",
+      "sampleInput": "17",
+      "tests": [
+        {
+          "input": "17",
+          "expected": "CO",
+          "description": "17 là số nguyên tố"
+        },
+        {
+          "input": "1",
+          "expected": "KHONG",
+          "description": "Biên: 1 không phải nguyên tố"
+        },
+        {
+          "input": "2",
+          "expected": "CO",
+          "description": "Biên: 2 là số nguyên tố chẵn duy nhất"
+        },
+        {
+          "input": "9",
+          "expected": "KHONG",
+          "description": "9 = 3*3 là hợp số"
+        }
+      ],
+      "hints": [
+        "Cách đơn giản: đếm số ước của n; n là nguyên tố khi n >= 2 và số ước đúng bằng 2.",
+        "dem = 0\nfor i in range(1, n + 1):\n    if n % i == 0:\n        dem += 1\nif dem == 2:\n    print(\"CO\")\nelse:\n    print(\"KHONG\")",
+        "Với n <= 1 thì dem < 2 nên tự động in KHONG!"
+      ],
+      "solutionCode": "n = int(input())\ndem = 0\nfor i in range(1, n + 1):\n    if n % i == 0:\n        dem += 1\nif dem == 2:\n    print(\"CO\")\nelse:\n    print(\"KHONG\")",
+      "solutionExplanation": "Số nguyên tố có đúng 2 ước dương (với n <= 1 vòng lặp đếm được 0 hoặc 1)."
+    },
+    {
+      "id": "nc-32-2",
+      "level": "nang-cao",
+      "title": "Kiểm tra số hoàn hảo",
+      "prompt": "Số nguyên dương n gọi là số hoàn hảo nếu tổng các ước dương nhỏ hơn n đúng bằng n (ví dụ 6 = 1 + 2 + 3). Nhập n, in CO nếu là số hoàn hảo, ngược lại in KHONG.",
+      "starterCode": "n = int(input())\n",
+      "sampleInput": "28",
+      "tests": [
+        {
+          "input": "6",
+          "expected": "CO",
+          "description": "6 = 1 + 2 + 3"
+        },
+        {
+          "input": "28",
+          "expected": "CO",
+          "description": "28 = 1+2+4+7+14"
+        },
+        {
+          "input": "1",
+          "expected": "KHONG",
+          "description": "Biên: 1 có tổng ước nhỏ hơn là 0"
+        },
+        {
+          "input": "12",
+          "expected": "KHONG",
+          "description": "12 có tổng ước thực sự 16 != 12"
+        }
+      ],
+      "hints": [
+        "Tính tổng các ước i trong range(1, n) (không gồm chính n).",
+        "tong = 0\nfor i in range(1, n):\n    if n % i == 0:\n        tong += i\nprint(\"CO\" if n > 0 and tong == n else \"KHONG\")",
+        "So sánh tong == n để kết luận."
+      ],
+      "solutionCode": "n = int(input())\ntong = 0\nfor i in range(1, n):\n    if n % i == 0:\n        tong += i\nif n > 0 and tong == n:\n    print(\"CO\")\nelse:\n    print(\"KHONG\")",
+      "solutionExplanation": "Cộng dồn mọi ước thực sự nhỏ hơn n rồi so sánh với n."
+    },
+    {
+      "id": "sl-32-1",
+      "level": "sua-loi",
+      "title": "Sửa lỗi khởi tạo biến tích bằng 0",
+      "prompt": "Code tính lũy thừa a^b dưới đây luôn in 0! Hãy sửa lỗi khởi tạo để tính đúng a^b (với b >= 0) bằng vòng lặp.",
+      "starterCode": "a = int(input())\nb = int(input())\nkq = 0\nfor _ in range(b):\n    kq *= a\nprint(kq)\n",
+      "sampleInput": "2\n5",
+      "tests": [
+        {
+          "input": "2\n5",
+          "expected": "32",
+          "description": "2^5 = 32"
+        },
+        {
+          "input": "7\n0",
+          "expected": "1",
+          "description": "Biên: 7^0 = 1"
+        },
+        {
+          "input": "3\n4",
+          "expected": "81",
+          "description": "3^4 = 81"
+        }
+      ],
+      "hints": [
+        "Phép nhân phải khởi tạo kq = 1!",
+        "kq = 1",
+        "Khi b = 0, kq giữ nguyên 1 -> 7^0 = 1 chính xác!"
+      ],
+      "solutionCode": "a = int(input())\nb = int(input())\nkq = 1\nfor _ in range(b):\n    kq *= a\nprint(kq)",
+      "solutionExplanation": "Khởi tạo tích từ 1."
+    },
+    {
+      "id": "ht-32-1",
+      "level": "hoan-thien",
+      "title": "Hoàn thiện tính tổng các ước dương của n",
+      "prompt": "Nhập số nguyên dương n. Hoàn thiện vòng for để tính và in tổng TẤT CẢ các ước dương của n (gồm cả 1 và n).",
+      "starterCode": "n = int(input())\ntong = 0\n# TODO: duyệt i từ 1 đến n, nếu n % i == 0 thì cộng vào tong\n\nprint(tong)\n",
+      "sampleInput": "6",
+      "tests": [
+        {
+          "input": "6",
+          "expected": "12",
+          "description": "1+2+3+6 = 12"
+        },
+        {
+          "input": "1",
+          "expected": "1",
+          "description": "Biên: 1"
+        },
+        {
+          "input": "10",
+          "expected": "18",
+          "description": "1+2+5+10 = 18"
+        }
+      ],
+      "hints": [
+        "Duyệt range(1, n + 1), kiểm tra n % i == 0.",
+        "for i in range(1, n + 1):\n    if n % i == 0:\n        tong += i",
+        "Cộng dồn mọi ước của n."
+      ],
+      "solutionCode": "n = int(input())\ntong = 0\nfor i in range(1, n + 1):\n    if n % i == 0:\n        tong += i\nprint(tong)",
+      "solutionExplanation": "Tích lũy các ước thỏa điều kiện chia hết."
+    },
+    {
+      "id": "tt-32-1",
+      "level": "luyen-tap",
+      "title": "Thử thách: Đếm số chia hết cho 4 trong [a, b]",
+      "prompt": "Nhập 2 số nguyên a, b (a <= b, 2 dòng). Đếm và in số lượng số nguyên trong đoạn [a, b] chia hết cho 4.",
+      "starterCode": "a = int(input())\nb = int(input())\n",
+      "sampleInput": "1\n12",
+      "tests": [
+        {
+          "input": "1\n12",
+          "expected": "3",
+          "description": "4, 8, 12 -> 3"
+        },
+        {
+          "input": "5\n7",
+          "expected": "0",
+          "description": "Biên: không có số nào"
+        },
+        {
+          "input": "0\n8",
+          "expected": "3",
+          "description": "0, 4, 8 -> 3"
+        }
+      ],
+      "hints": [
+        "Dùng biến đếm dem = 0, duyệt range(a, b + 1).",
+        "dem = 0\nfor i in range(a, b + 1):\n    if i % 4 == 0:\n        dem += 1\nprint(dem)",
+        "Luyện biến đếm kết hợp điều kiện."
+      ],
+      "solutionCode": "a = int(input())\nb = int(input())\ndem = 0\nfor i in range(a, b + 1):\n    if i % 4 == 0:\n        dem += 1\nprint(dem)",
+      "solutionExplanation": "Đếm từng số thỏa i % 4 == 0."
+    }
+  ],
+  "summary": {
+    "keyCards": [
+      {
+        "title": "Tổng & Đếm",
+        "content": "Luôn khởi tạo = 0 trước vòng lặp."
+      },
+      {
+        "title": "Tích",
+        "content": "Luôn khởi tạo = 1 trước vòng lặp."
+      },
+      {
+        "title": "Ước số",
+        "content": "i là ước của n khi n % i == 0."
+      }
+    ],
+    "selfCheck": [
+      {
+        "question": "Tính tổng cần khởi tạo biến tong bằng mấy?",
+        "options": [
+          "0",
+          "1",
+          "-1",
+          "n"
+        ],
+        "answerIndex": 0,
+        "explanation": "Cộng 0 không làm đổi tổng."
+      },
+      {
+        "question": "Tính tích cần khởi tạo biến tich bằng mấy?",
+        "options": [
+          "0",
+          "1",
+          "2",
+          "10"
+        ],
+        "answerIndex": 1,
+        "explanation": "Nhân 1 không làm đổi tích."
+      },
+      {
+        "question": "0! bằng bao nhiêu?",
+        "options": [
+          "0",
+          "1",
+          "Không xác định",
+          "-1"
+        ],
+        "answerIndex": 1,
+        "explanation": "Theo quy ước toán học, 0! = 1."
+      },
+      {
+        "question": "Số hoàn hảo nhỏ nhất là số nào?",
+        "options": [
+          "1",
+          "4",
+          "6",
+          "10"
+        ],
+        "answerIndex": 2,
+        "explanation": "6 = 1 + 2 + 3."
+      },
+      {
+        "question": "Vì sao không đặt dem = 0 bên trong vòng lặp?",
+        "options": [
+          "Báo lỗi cú pháp",
+          "Mỗi lượt biến dem bị reset về 0",
+          "Chạy chậm hơn",
+          "Không có lý do"
+        ],
+        "answerIndex": 1,
+        "explanation": "Đặt trong vòng lặp sẽ xóa mất kết quả đếm của các lượt trước."
+      }
+    ]
+  }
+}

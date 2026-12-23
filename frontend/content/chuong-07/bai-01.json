@@ -1,0 +1,451 @@
+{
+  "id": "7.1",
+  "chapterId": "chuong-07",
+  "chapterTitle": "Chương 7. Lỗi, gỡ lỗi và tệp",
+  "order": 25,
+  "kind": "lesson",
+  "title": "Bài 7.1. Đọc thông báo lỗi",
+  "subtitle": "8 loại lỗi phổ biến nhất trong Python và cách phân biệt lỗi logic",
+  "estimatedMinutes": 20,
+  "warmup": {
+    "story": "Khi chương trình báo lỗi đỏ dài nhiều dòng, bạn nên nhìn vào dòng nào TRƯỚC TIÊN?",
+    "code": "Traceback (most recent call last):\n  File \"bai.py\", line 3, in <module>\n    print(10 / 0)\nZeroDivisionError: division by zero",
+    "question": "Mẹo đọc thông báo lỗi (Traceback) nhanh nhất là gì?",
+    "options": [
+      "Xóa hết code viết lại từ đầu",
+      "Đọc dòng CUỐI CÙNG để biết loại lỗi, rồi xem số dòng (line) bị lỗi",
+      "Chỉ đọc dòng đầu tiên",
+      "Đóng trình duyệt mở lại"
+    ],
+    "answerIndex": 1,
+    "explanation": "Dòng cuối cho biết ngay tên lỗi (ZeroDivisionError) và lý do, còn dòng phía trên chỉ rõ 'line 3' — tìm bug trong 3 giây!"
+  },
+  "theory": [
+    {
+      "heading": "8 loại lỗi kinh điển và Lỗi logic",
+      "paragraphs": [
+        "Gặp lỗi không có gì đáng sợ — thông báo lỗi là người bạn chỉ đường cho ta sửa code! 8 lỗi hay gặp nhất ở THCS gồm: SyntaxError (sai cú pháp), IndentationError (sai thụt lề), NameError (tên chưa khai báo), TypeError (sai kiểu dữ liệu), ValueError (giá trị không hợp lệ), IndexError (vượt chỉ số list/str), KeyError (thiếu khóa dict), ZeroDivisionError (chia cho 0).",
+        "Nguy hiểm nhất là LỖI LOGIC (logic error): chương trình vẫn chạy êm ru KHÔNG báo lỗi đỏ nào, nhưng ra KẾT QUẢ SAI (ví dụ tính diện tích tam giác quên chia 2)! Muốn bắt lỗi logic phải tự viết nhiều bộ test, đặc biệt là trường hợp biên."
+      ],
+      "syntax": {
+        "title": "Bảng nhận diện nhanh 8 lỗi",
+        "code": "# SyntaxError:       if x > 5  (thiếu dấu :)\n# IndentationError:  thụt lề lệch\n# NameError:         print(chua_tao)\n# TypeError:         \"tuoi: \" + 12\n# ValueError:        int(\"abc\")\n# IndexError:        [1, 2][5]\n# KeyError:          {\"a\": 1}[\"b\"]\n# ZeroDivisionError: 10 / 0",
+        "caption": "Lỗi logic không hề có thông báo đỏ — chỉ phát hiện nhờ chạy thử test!"
+      },
+      "remember": [
+        "Đọc từ DÒNG CUỐI lên: biết tên lỗi → nhìn số dòng (line) → kiểm tra chính dòng đó và dòng ngay phía trên.",
+        "Lỗi logic chạy bình thường nhưng ra sai đáp án — cần thử các test biên (0, 1, số âm, dãy rỗng)."
+      ],
+      "understand": [
+        "Đôi khi Python báo SyntaxError ở dòng 5, nhưng nguyên nhân thực sự là em quên đóng ngoặc ')' ở dòng 4 ngay phía trên!"
+      ],
+      "commonMistakes": [
+        {
+          "wrong": "Sợ thông báo đỏ không dám đọc",
+          "right": "Đọc tên lỗi ở dòng cuối và kiểm tra số dòng",
+          "reason": "Mỗi tên lỗi nói rõ chính xác loại sai sót."
+        }
+      ],
+      "glossary": [
+        {
+          "term": "Traceback",
+          "vietnamese": "Vết báo lỗi",
+          "note": "Bản ghi các dòng code dẫn tới lỗi."
+        },
+        {
+          "term": "Debug",
+          "vietnamese": "Gỡ lỗi",
+          "note": "Quá trình tìm và sửa lỗi chương trình."
+        },
+        {
+          "term": "Logic error",
+          "vietnamese": "Lỗi logic",
+          "note": "Code chạy không báo lỗi nhưng sai kết quả."
+        }
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "id": "ex-71-1",
+      "title": "Sửa lỗi TypeError và IndexError",
+      "description": "Đoạn code đã được sửa sạch hai lỗi phổ biến.",
+      "code": "a = [10, 20, 30]\n# Lỗi cũ: a[3] (IndexError) -> sửa thành a[-1]\nprint(\"Phan tu cuoi: \" + str(a[-1]))",
+      "lineExplanations": [
+        {
+          "line": 3,
+          "text": "Dùng a[-1] tránh IndexError và str(...) tránh TypeError."
+        }
+      ]
+    },
+    {
+      "id": "ex-71-2",
+      "title": "Bắt lỗi logic bằng test biên",
+      "description": "Tính trung bình 2 số: (a + b) / 2 khác hoàn toàn a + b / 2!",
+      "code": "a, b = 4, 6\nsai = a + b / 2       # 7.0 (lỗi logic!)\ndung = (a + b) / 2    # 5.0\nprint('Sai:', sai, '| Dung:', dung)",
+      "lineExplanations": [
+        {
+          "line": 2,
+          "text": "Thiếu ngoặc nên chia 6/2=3 trước rồi cộng 4 ra 7.0!"
+        }
+      ]
+    }
+  ],
+  "scene": {
+    "type": "cabinetMachine",
+    "variant": "errorLens",
+    "title": "Kính lúp soi dòng lỗi Python",
+    "description": "Quan sát kính lúp kiểm tra từng loại lỗi phổ biến và cách sửa nhanh.",
+    "syncedCode": "print(\"Xin chào\"     # 1. SyntaxError\nif x > 5:\nprint(x)             # 2. IndentationError\nprint(diem_toan)     # 3. NameError\nkq = 10 / 0          # 4. ZeroDivisionError",
+    "params": {}
+  },
+  "applyExercises": [
+    {
+      "id": "ad-71-1",
+      "type": "mcq",
+      "prompt": "Lệnh int(\"hello\") gây ra lỗi gì?",
+      "options": [
+        "TypeError",
+        "ValueError",
+        "IndexError",
+        "NameError"
+      ],
+      "answerIndex": 1,
+      "hints": [
+        "\"hello\" đúng là chuỗi (đúng kiểu) nhưng giá trị không đổi sang số được!"
+      ],
+      "explanation": "Sai định dạng giá trị → ValueError."
+    },
+    {
+      "id": "ad-71-2",
+      "type": "mcq",
+      "prompt": "Truy cập phần tử a[10] của danh sách chỉ có 3 phần tử gây lỗi nào?",
+      "options": [
+        "KeyError",
+        "IndexError",
+        "SyntaxError",
+        "ZeroDivisionError"
+      ],
+      "answerIndex": 1,
+      "hints": [
+        "Lỗi vượt chỉ số (index)."
+      ],
+      "explanation": "Vượt phạm vi chỉ số gây IndexError."
+    },
+    {
+      "id": "ad-71-3",
+      "type": "mcq",
+      "prompt": "Loại lỗi nào KHÔNG hiển thị bất kỳ thông báo đỏ nào khi chạy?",
+      "options": [
+        "SyntaxError",
+        "IndentationError",
+        "Lỗi logic",
+        "NameError"
+      ],
+      "answerIndex": 2,
+      "hints": [
+        "Code đúng cú pháp hoàn toàn nhưng công thức sai."
+      ],
+      "explanation": "Lỗi logic không làm dừng chương trình mà cho ra đáp án sai."
+    },
+    {
+      "id": "ad-71-4",
+      "type": "mcq",
+      "prompt": "Lỗi nào xảy ra khi viết `d = {'a': 1}; print(d['z'])`?",
+      "options": [
+        "IndexError",
+        "KeyError",
+        "NameError",
+        "ValueError"
+      ],
+      "answerIndex": 1,
+      "hints": [
+        "Từ điển dùng khóa (Key)."
+      ],
+      "explanation": "KeyError."
+    },
+    {
+      "id": "ad-71-5",
+      "type": "mcq",
+      "prompt": "Đoạn code tính diện tích tam giác `s = a * h` (quên chia 2) là loại lỗi gì?",
+      "options": [
+        "SyntaxError",
+        "TypeError",
+        "Lỗi logic",
+        "IndentationError"
+      ],
+      "answerIndex": 2,
+      "hints": [
+        "Code chạy bình thường nhưng ra sai đáp án."
+      ],
+      "explanation": "Lỗi logic."
+    }
+  ],
+  "codingExercises": [
+    {
+      "id": "lt-71-1",
+      "level": "luyen-tap",
+      "title": "Sửa lỗi tính trung bình cộng 3 số",
+      "prompt": "Đoạn code mẫu có 3 lỗi (thiếu ép kiểu, sai ngoặc thứ tự ưu tiên, sai tên biến). Hãy sửa lại để nhập 3 số nguyên a, b, c (3 dòng) và in trung bình cộng làm tròn 2 chữ số.",
+      "starterCode": "# Đoạn code lỗi — hãy sửa lại cho đúng!\na = input()\nb = int(input())\nc = int(input())\ntb = a + b + c / 3\nprint(f\"{trung_binh:.2f}\")\n",
+      "sampleInput": "4\n5\n6",
+      "tests": [
+        {
+          "input": "4\n5\n6",
+          "expected": "5.00",
+          "description": "(4+5+6)/3 = 5.00"
+        },
+        {
+          "input": "1\n2\n2",
+          "expected": "1.67",
+          "description": "Làm tròn 2 chữ số"
+        },
+        {
+          "input": "0\n0\n0",
+          "expected": "0.00",
+          "description": "Biên: toàn 0"
+        }
+      ],
+      "hints": [
+        "Lỗi 1: a = int(input()). Lỗi 2: (a + b + c) / 3. Lỗi 3: biến tên là tb, không phải trung_binh!",
+        "a = int(input())\nb = int(input())\nc = int(input())\ntb = (a + b + c) / 3\nprint(f\"{tb:.2f}\")",
+        "Đã sửa đủ cả 3 lỗi: TypeError, LogicError và NameError!"
+      ],
+      "solutionCode": "a = int(input())\nb = int(input())\nc = int(input())\ntb = (a + b + c) / 3\nprint(f\"{tb:.2f}\")",
+      "solutionExplanation": "Sửa ép kiểu int cho a, bọc ngoặc tổng trước khi chia 3, và in đúng tên biến tb."
+    },
+    {
+      "id": "lt-71-2",
+      "level": "luyen-tap",
+      "title": "Sửa lỗi IndexError khi tính tổng danh sách",
+      "prompt": "Đoạn code mẫu bị lỗi vượt chỉ số (IndexError) và lỗi khởi tạo. Hãy sửa để nhập 1 dòng số nguyên và in tổng của chúng.",
+      "starterCode": "a = list(map(int, input().split()))\ntong = 1\nfor i in range(1, len(a) + 1):\n    tong += a[i]\nprint(tong)\n",
+      "sampleInput": "2 4 6",
+      "tests": [
+        {
+          "input": "2 4 6",
+          "expected": "12",
+          "description": "2+4+6 = 12"
+        },
+        {
+          "input": "10",
+          "expected": "10",
+          "description": "Biên: 1 phần tử"
+        },
+        {
+          "input": "-3 3 0",
+          "expected": "0",
+          "description": "Tổng bằng 0"
+        }
+      ],
+      "hints": [
+        "Chỉ số list chạy từ 0 đến len(a) - 1 (range(len(a))), và tong phải khởi tạo từ 0!",
+        "tong = 0\nfor i in range(len(a)):\n    tong += a[i]\nprint(tong)",
+        "Hoặc đơn giản hơn nữa: for x in a: tong += x."
+      ],
+      "solutionCode": "a = list(map(int, input().split()))\ntong = 0\nfor i in range(len(a)):\n    tong += a[i]\nprint(tong)",
+      "solutionExplanation": "Đổi tong = 0 và range(len(a)) để duyệt đúng chỉ số 0..len(a)-1."
+    },
+    {
+      "id": "nc-71-1",
+      "level": "nang-cao",
+      "title": "Sửa lỗi logic hàm tìm số nhỏ nhất",
+      "prompt": "Hàm tìm số nhỏ nhất dưới đây bị lỗi logic (khởi tạo kq = 0 nên sai khi dãy toàn số dương!). Hãy sửa lại để luôn đúng với mọi danh sách số nguyên.",
+      "starterCode": "a = list(map(int, input().split()))\nkq = 0\nfor x in a:\n    if x < kq:\n        kq = x\nprint(kq)\n",
+      "sampleInput": "5 8 3 9",
+      "tests": [
+        {
+          "input": "5 8 3 9",
+          "expected": "3",
+          "description": "Dãy toàn số dương (code cũ in sai 0!)"
+        },
+        {
+          "input": "-2 -9 -1",
+          "expected": "-9",
+          "description": "Dãy toàn số âm"
+        },
+        {
+          "input": "100",
+          "expected": "100",
+          "description": "Biên: 1 số lớn"
+        }
+      ],
+      "hints": [
+        "Không bao giờ khởi tạo min/max bằng 0! Hãy khởi tạo bằng phần tử đầu tiên a[0].",
+        "kq = a[0]\nfor x in a:\n    if x < kq:\n        kq = x\nprint(kq)",
+        "Khởi tạo từ a[0] đảm bảo đúng với cả số dương, số âm và số cực lớn."
+      ],
+      "solutionCode": "a = list(map(int, input().split()))\nkq = a[0]\nfor x in a:\n    if x < kq:\n        kq = x\nprint(kq)",
+      "solutionExplanation": "Khởi tạo kq = a[0] sửa triệt để lỗi logic khi mọi phần tử > 0."
+    },
+    {
+      "id": "sl-71-1",
+      "level": "sua-loi",
+      "title": "Sửa lỗi thiếu ép kiểu & nhầm phép chia khi tính diện tích tam giác",
+      "prompt": "Đoạn code dưới có lỗi không ép kiểu float và lỗi logic quên chia 2! Hãy sửa để nhập đáy a và chiều cao h (2 dòng), in diện tích làm tròn 2 chữ số.",
+      "starterCode": "a = input()\nh = float(input())\ns = a * h\nprint(f\"{s:.2f}\")\n",
+      "sampleInput": "6\n4",
+      "tests": [
+        {
+          "input": "6\n4",
+          "expected": "12.00",
+          "description": "6 * 4 / 2 = 12.00"
+        },
+        {
+          "input": "5\n3",
+          "expected": "7.50",
+          "description": "7.50"
+        },
+        {
+          "input": "0\n10",
+          "expected": "0.00",
+          "description": "Biên: đáy = 0"
+        }
+      ],
+      "hints": [
+        "Ép a = float(input()) và tính s = a * h / 2.",
+        "a = float(input())\nh = float(input())\ns = a * h / 2\nprint(f\"{s:.2f}\")",
+        "Sửa cả TypeError lẫn lỗi logic."
+      ],
+      "solutionCode": "a = float(input())\nh = float(input())\ns = a * h / 2\nprint(f\"{s:.2f}\")",
+      "solutionExplanation": "Đủ kiểu float và công thức chia 2."
+    },
+    {
+      "id": "ht-71-1",
+      "level": "hoan-thien",
+      "title": "Hoàn thiện bộ test kiểm tra hàm la_chan bị sai",
+      "prompt": "Nhập một số nguyên n. Sửa lại hàm kiểm tra số chẵn (đang bị lỗi dùng dấu != thay cho ==) và in 'CHAN' hoặc 'LE'.",
+      "starterCode": "def la_chan(n):\n    return n % 2 != 0  # LỖI LOGIC!\n\nn = int(input())\nprint(\"CHAN\" if la_chan(n) else \"LE\")\n",
+      "sampleInput": "8",
+      "tests": [
+        {
+          "input": "8",
+          "expected": "CHAN",
+          "description": "8 là chẵn"
+        },
+        {
+          "input": "7",
+          "expected": "LE",
+          "description": "7 là lẻ"
+        },
+        {
+          "input": "0",
+          "expected": "CHAN",
+          "description": "Biên: 0 là chẵn"
+        }
+      ],
+      "hints": [
+        "Đổi != 0 thành == 0.",
+        "return n % 2 == 0",
+        "Sửa lỗi đảo ngược điều kiện."
+      ],
+      "solutionCode": "def la_chan(n):\n    return n % 2 == 0\n\nn = int(input())\nprint(\"CHAN\" if la_chan(n) else \"LE\")",
+      "solutionExplanation": "Phát hiện và sửa lỗi logic đảo điều kiện."
+    },
+    {
+      "id": "tt-71-1",
+      "level": "luyen-tap",
+      "title": "Thử thách: Sửa 4 lỗi trong bài đếm số dương",
+      "prompt": "Đoạn code mẫu có 4 lỗi (tên biến, thụt lề, điều kiện biên, khởi tạo). Hãy sửa để nhập 1 dòng số nguyên và in số lượng số DƯƠNG (> 0).",
+      "starterCode": "a = list(map(int, input().split()))\ndem = 1\nfor x in a\nif x >= 0:\n    dem += 1\nprint(dem_so)\n",
+      "sampleInput": "-2 0 3 5",
+      "tests": [
+        {
+          "input": "-2 0 3 5",
+          "expected": "2",
+          "description": "Chỉ 3 và 5 > 0 (0 không dương!)"
+        },
+        {
+          "input": "0 -1 -5",
+          "expected": "0",
+          "description": "Biên: không có số dương"
+        },
+        {
+          "input": "1 2 3",
+          "expected": "3",
+          "description": "Toàn số dương"
+        }
+      ],
+      "hints": [
+        "dem = 0; thêm dấu : sau for; đổi >= 0 thành > 0; in biến dem.",
+        "dem = 0\nfor x in a:\n    if x > 0:\n        dem += 1\nprint(dem)",
+        "Sửa trọn 4 lỗi kinh điển!"
+      ],
+      "solutionCode": "a = list(map(int, input().split()))\ndem = 0\nfor x in a:\n    if x > 0:\n        dem += 1\nprint(dem)",
+      "solutionExplanation": "Sửa SyntaxError, IndentationError, NameError và LogicError."
+    }
+  ],
+  "summary": {
+    "keyCards": [
+      {
+        "title": "Đọc lỗi nhanh",
+        "content": "Xem dòng cuối biết tên lỗi → xem số dòng (line)."
+      },
+      {
+        "title": "8 lỗi thường gặp",
+        "content": "Syntax, Indentation, Name, Type, Value, Index, Key, ZeroDivision."
+      },
+      {
+        "title": "Lỗi logic",
+        "content": "Không báo đỏ — hãy thử các test biên 0, âm, 1 phần tử."
+      }
+    ],
+    "selfCheck": [
+      {
+        "question": "5 / 0 gây lỗi nào?",
+        "options": [
+          "ValueError",
+          "ZeroDivisionError",
+          "TypeError",
+          "SyntaxError"
+        ],
+        "answerIndex": 1,
+        "explanation": "Chia cho 0 gây ZeroDivisionError."
+      },
+      {
+        "question": "Gõ sai tên biến từ tong thành ton gây lỗi gì?",
+        "options": [
+          "NameError",
+          "TypeError",
+          "IndexError",
+          "KeyError"
+        ],
+        "answerIndex": 0,
+        "explanation": "Biến chưa tồn tại gây NameError."
+      },
+      {
+        "question": "Trong Traceback, tên loại lỗi nằm ở đâu?",
+        "options": [
+          "Dòng đầu tiên",
+          "Dòng cuối cùng",
+          "Không hiển thị",
+          "Trong file khác"
+        ],
+        "answerIndex": 1,
+        "explanation": "Dòng cuối luôn ghi TênLỗi: mô tả chi tiết."
+      },
+      {
+        "question": "Cách tốt nhất phát hiện lỗi logic là gì?",
+        "options": [
+          "Đọc lại không chạy",
+          "Tự kiểm tra với nhiều bộ test gồm trường hợp biên",
+          "Đổi tên biến",
+          "Xóa chú thích"
+        ],
+        "answerIndex": 1,
+        "explanation": "Bộ test biên giúp lộ ngay lỗi logic."
+      },
+      {
+        "question": "'a' + 5 gây lỗi nào?",
+        "options": [
+          "ValueError",
+          "TypeError",
+          "NameError",
+          "KeyError"
+        ],
+        "answerIndex": 1,
+        "explanation": "Không thể cộng str với int → TypeError."
+      }
+    ]
+  }
+}

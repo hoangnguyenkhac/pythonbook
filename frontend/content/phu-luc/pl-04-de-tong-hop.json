@@ -1,0 +1,355 @@
+{
+  "id": "PL.4",
+  "chapterId": "phu-luc",
+  "chapterTitle": "Phụ lục & 10 đề tổng hợp",
+  "order": 40,
+  "kind": "appendix",
+  "title": "Phụ lục 4. 10 Đề tổng hợp ôn thi HSG THCS",
+  "subtitle": "10 bài luyện thi tổng hợp đủ cấp độ có chấm test tự động & gợi ý 3 mức",
+  "estimatedMinutes": 90,
+  "theory": [
+    {
+      "heading": "Hướng dẫn luyện 10 đề tổng hợp",
+      "paragraphs": [
+        "10 đề dưới đây tổng hợp kiến thức từ Chương 1 đến Chương 8 theo phong cách đề thi học sinh giỏi Tin học THCS. Mỗi đề đều có ≥3 bộ test (gồm trường hợp biên) và 3 mức gợi ý.",
+        "Mẹo làm bài thi: đọc kỹ giới hạn đầu vào, thử tay với 1–2 ví dụ nhỏ rồi mới code, và kiểm tra trường hợp biên (0, 1, âm, rỗng) trước khi nộp!"
+      ]
+    }
+  ],
+  "examples": [],
+  "scene": {
+    "type": "robotCards",
+    "variant": "race",
+    "title": "Đấu trường 10 đề tổng hợp ôn thi",
+    "description": "Mở từng đề ở trang trái và bấm 'Mở Sổ tay code' để làm bài và chấm test tự động!",
+    "params": {
+      "n": 10
+    }
+  },
+  "applyExercises": [],
+  "codingExercises": [
+    {
+      "id": "de-01",
+      "level": "de-thi",
+      "title": "Đề 1. Số đối xứng (Palindrome Number)",
+      "prompt": "Nhập số nguyên dương n. In CO nếu n đọc xuôi và ngược giống nhau (ví dụ 12321), ngược lại in KHONG.",
+      "starterCode": "n = input().strip()\n",
+      "sampleInput": "12321",
+      "tests": [
+        {
+          "input": "12321",
+          "expected": "CO",
+          "description": "Đối xứng 5 chữ số"
+        },
+        {
+          "input": "1234",
+          "expected": "KHONG",
+          "description": "Không đối xứng"
+        },
+        {
+          "input": "7",
+          "expected": "CO",
+          "description": "Biên: 1 chữ số"
+        }
+      ],
+      "hints": [
+        "Đọc n dưới dạng chuỗi và so sánh với n[::-1].",
+        "print(\"CO\" if n == n[::-1] else \"KHONG\")",
+        "Chuyển sang chuỗi giúp kiểm tra đối xứng trong 1 dòng!"
+      ],
+      "solutionCode": "n = input().strip()\nprint(\"CO\" if n == n[::-1] else \"KHONG\")",
+      "solutionExplanation": "So sánh chuỗi gốc với chuỗi đảo ngược."
+    },
+    {
+      "id": "de-02",
+      "level": "de-thi",
+      "title": "Đề 2. Tổng các chữ số chẵn của n",
+      "prompt": "Nhập số nguyên không âm n. Tính và in tổng các chữ số CHẴN của n.",
+      "starterCode": "s = input().strip()\n",
+      "sampleInput": "24758",
+      "tests": [
+        {
+          "input": "24758",
+          "expected": "14",
+          "description": "2 + 4 + 8 = 14"
+        },
+        {
+          "input": "13579",
+          "expected": "0",
+          "description": "Biên: toàn chữ số lẻ"
+        },
+        {
+          "input": "0",
+          "expected": "0",
+          "description": "Biên: n = 0"
+        }
+      ],
+      "hints": [
+        "Duyệt từng ký tự c trong s, đổi d = int(c), nếu d % 2 == 0 thì cộng vào tổng.",
+        "print(sum(int(c) for c in s if int(c) % 2 == 0))",
+        "Hoặc tách bằng while n > 0 và % 10."
+      ],
+      "solutionCode": "s = input().strip()\nprint(sum(int(c) for c in s if int(c) % 2 == 0))",
+      "solutionExplanation": "Duyệt từng chữ số và cộng các chữ số chia hết cho 2."
+    },
+    {
+      "id": "de-03",
+      "level": "de-thi",
+      "title": "Đề 3. Đếm số chính phương trong đoạn [a, b]",
+      "prompt": "Nhập 2 số nguyên dương a và b (1 <= a <= b <= 10^9, trên 1 dòng). Đếm có bao nhiêu số chính phương (dạng k*k) nằm trong đoạn [a, b].",
+      "starterCode": "import math\na, b = map(int, input().split())\n",
+      "sampleInput": "4 25",
+      "tests": [
+        {
+          "input": "4 25",
+          "expected": "4",
+          "description": "4, 9, 16, 25 → 4 số"
+        },
+        {
+          "input": "5 8",
+          "expected": "0",
+          "description": "Biên: không có số nào"
+        },
+        {
+          "input": "1 100",
+          "expected": "10",
+          "description": "1^2 đến 10^2 → 10 số"
+        }
+      ],
+      "hints": [
+        "Số k nhỏ nhất sao cho k² >= a là ceil(√a), lớn nhất sao cho k² <= b là floor(√b).",
+        "lo = math.isqrt(a - 1) + 1\nhi = math.isqrt(b)\nprint(max(0, hi - lo + 1))",
+        "Dùng math.isqrt chính xác tuyệt đối với số tới 10^9 mà chạy trong O(1)!"
+      ],
+      "solutionCode": "import math\na, b = map(int, input().split())\nlo = math.isqrt(a - 1) + 1\nhi = math.isqrt(b)\nprint(max(0, hi - lo + 1))",
+      "solutionExplanation": "Công thức O(1) dùng math.isqrt tránh sai số số thực và không cần vòng lặp."
+    },
+    {
+      "id": "de-04",
+      "level": "de-thi",
+      "title": "Đề 4. Rút gọn phân số a/b",
+      "prompt": "Nhập tử số dương a và mẫu số dương b (1 dòng). In ra phân số tối giản dưới dạng 'tu/mau'.",
+      "starterCode": "import math\na, b = map(int, input().split())\n",
+      "sampleInput": "12 18",
+      "tests": [
+        {
+          "input": "12 18",
+          "expected": "2/3",
+          "description": "Chia cả tử mẫu cho 6"
+        },
+        {
+          "input": "7 13",
+          "expected": "7/13",
+          "description": "Đã tối giản sẵn"
+        },
+        {
+          "input": "10 5",
+          "expected": "2/1",
+          "description": "Biên: tử chia hết cho mẫu"
+        }
+      ],
+      "hints": [
+        "Tìm u = math.gcd(a, b) rồi chia nguyên cả a và b cho u.",
+        "u = math.gcd(a, b)\nprint(f\"{a // u}/{b // u}\")",
+        "Chia nguyên // đảm bảo kết quả nguyên đẹp."
+      ],
+      "solutionCode": "import math\na, b = map(int, input().split())\nu = math.gcd(a, b)\nprint(f\"{a // u}/{b // u}\")",
+      "solutionExplanation": "Chia tử và mẫu cho ước chung lớn nhất."
+    },
+    {
+      "id": "de-05",
+      "level": "de-thi",
+      "title": "Đề 5. Nén chuỗi chạy dài (Run-Length Encoding)",
+      "prompt": "Nhập một chuỗi chữ cái khác rỗng (ví dụ 'aaabbc'). Nén các ký tự liên tiếp giống nhau thành dạng '<ky_tu><so_lan>' (ví dụ 'a3b2c1').",
+      "starterCode": "s = input().strip()\n",
+      "sampleInput": "aaabbc",
+      "tests": [
+        {
+          "input": "aaabbc",
+          "expected": "a3b2c1",
+          "description": "Chuỗi chuẩn"
+        },
+        {
+          "input": "x",
+          "expected": "x1",
+          "description": "Biên: 1 ký tự"
+        },
+        {
+          "input": "aabbba",
+          "expected": "a2b3a1",
+          "description": "Chữ 'a' xuất hiện ở 2 cụm tách biệt"
+        }
+      ],
+      "hints": [
+        "Duyệt từ chỉ số 1: nếu s[i] == s[i-1] tăng dem, ngược lại ghi s[i-1] + str(dem) rồi đặt dem = 1. Nhớ ghi cụm cuối cùng sau vòng lặp!",
+        "kq = \"\"\ndem = 1\nfor i in range(1, len(s)):\n    if s[i] == s[i - 1]: dem += 1\n    else: kq += s[i - 1] + str(dem); dem = 1\nkq += s[-1] + str(dem)\nprint(kq)",
+        "Rất phổ biến trong đề thi Tin học trẻ!"
+      ],
+      "solutionCode": "s = input().strip()\nkq = \"\"\ndem = 1\nfor i in range(1, len(s)):\n    if s[i] == s[i - 1]:\n        dem += 1\n    else:\n        kq += s[i - 1] + str(dem)\n        dem = 1\nkq += s[-1] + str(dem)\nprint(kq)",
+      "solutionExplanation": "Đếm độ dài từng cụm ký tự liên tiếp giống nhau và cộng thêm cụm cuối cùng."
+    },
+    {
+      "id": "de-06",
+      "level": "de-thi",
+      "title": "Đề 6. Đoạn con liên tiếp tăng dài nhất",
+      "prompt": "Nhập 1 dòng các số nguyên (ít nhất 1 số). Tìm độ dài lớn nhất của một đoạn con liên tiếp tăng nghiêm ngặt (a[i] > a[i-1]).",
+      "starterCode": "a = list(map(int, input().split()))\n",
+      "sampleInput": "2 5 7 3 4 6 8 1",
+      "tests": [
+        {
+          "input": "2 5 7 3 4 6 8 1",
+          "expected": "4",
+          "description": "Đoạn [3, 4, 6, 8] dài 4"
+        },
+        {
+          "input": "9 7 5 3",
+          "expected": "1",
+          "description": "Biên: giảm dần → dài nhất là 1"
+        },
+        {
+          "input": "1 2 2 3 4",
+          "expected": "3",
+          "description": "Tăng nghiêm ngặt: [2, 3, 4] dài 3"
+        }
+      ],
+      "hints": [
+        "Dùng cur = 1, best = 1; nếu a[i] > a[i-1] thì cur += 1, ngược lại cur = 1; cập nhật best = max(best, cur).",
+        "cur = best = 1\nfor i in range(1, len(a)):\n    cur = cur + 1 if a[i] > a[i - 1] else 1\n    if cur > best: best = cur\nprint(best)",
+        "Chỉ cần 1 vòng lặp O(n)!"
+      ],
+      "solutionCode": "a = list(map(int, input().split()))\ncur = best = 1\nfor i in range(1, len(a)):\n    if a[i] > a[i - 1]:\n        cur += 1\n    else:\n        cur = 1\n    if cur > best:\n        best = cur\nprint(best)",
+      "solutionExplanation": "Theo dõi độ dài đoạn tăng hiện tại kết thúc tại i và cập nhật kỷ lục."
+    },
+    {
+      "id": "de-07",
+      "level": "de-thi",
+      "title": "Đề 7. Tìm phần tử duy nhất không lặp lại",
+      "prompt": "Nhập 1 dòng các số nguyên, trong đó có đúng một số xuất hiện 1 lần, các số còn lại đều xuất hiện từ 2 lần trở lên. Hãy in ra số xuất hiện đúng 1 lần đó.",
+      "starterCode": "a = list(map(int, input().split()))\n",
+      "sampleInput": "4 1 2 1 2",
+      "tests": [
+        {
+          "input": "4 1 2 1 2",
+          "expected": "4",
+          "description": "Số 4 xuất hiện 1 lần"
+        },
+        {
+          "input": "9",
+          "expected": "9",
+          "description": "Biên: 1 phần tử"
+        },
+        {
+          "input": "-3 5 -3 5 0 5",
+          "expected": "0",
+          "description": "Có số 0 và số xuất hiện 3 lần"
+        }
+      ],
+      "hints": [
+        "Dùng dict đếm tần suất trong O(n), rồi tìm khóa có giá trị == 1.",
+        "dem = {}\nfor x in a: dem[x] = dem.get(x, 0) + 1\nfor k, v in dem.items():\n    if v == 1: print(k)",
+        "Dùng dict giải quyết được kể cả khi các số khác xuất hiện 3, 4 lần!"
+      ],
+      "solutionCode": "a = list(map(int, input().split()))\ndem = {}\nfor x in a:\n    dem[x] = dem.get(x, 0) + 1\nfor k, v in dem.items():\n    if v == 1:\n        print(k)\n        break",
+      "solutionExplanation": "Đếm tần suất từng phần tử bằng từ điển trong O(n)."
+    },
+    {
+      "id": "de-08",
+      "level": "de-thi",
+      "title": "Đề 8. Kiểm tra hai từ là đảo chữ (Anagram)",
+      "prompt": "Nhập 2 từ tiếng Anh trên 2 dòng (không dấu cách). Hai từ là đảo chữ nếu dùng đúng cùng các chữ cái với số lượng như nhau (không phân biệt hoa–thường, ví dụ 'Listen' và 'Silent'). In CO hoặc KHONG.",
+      "starterCode": "a = input().strip().lower()\nb = input().strip().lower()\n",
+      "sampleInput": "Listen\nSilent",
+      "tests": [
+        {
+          "input": "Listen\nSilent",
+          "expected": "CO",
+          "description": "Đảo chữ kinh điển"
+        },
+        {
+          "input": "aab\nabb",
+          "expected": "KHONG",
+          "description": "Cùng tập chữ nhưng khác số lượng"
+        },
+        {
+          "input": "Hello\nWorld",
+          "expected": "KHONG",
+          "description": "Khác nhau"
+        }
+      ],
+      "hints": [
+        "Nếu sắp xếp các ký tự của cả hai từ rồi so sánh sorted(a) == sorted(b) thì sao?",
+        "print(\"CO\" if sorted(a) == sorted(b) else \"KHONG\")",
+        "Hoặc so sánh 2 dict đếm ký tự đều đúng 100%!"
+      ],
+      "solutionCode": "a = input().strip().lower()\nb = input().strip().lower()\nprint(\"CO\" if sorted(a) == sorted(b) else \"KHONG\")",
+      "solutionExplanation": "Hai từ là đảo chữ khi và chỉ khi dãy ký tự đã sắp xếp của chúng giống hệt nhau."
+    },
+    {
+      "id": "de-09",
+      "level": "de-thi",
+      "title": "Đề 9. Tổng đoạn con liên tiếp lớn nhất (Kadane)",
+      "prompt": "Nhập 1 dòng các số nguyên (có thể gồm cả số âm, ít nhất 1 số). Tìm tổng lớn nhất của một đoạn con liên tiếp (gồm ít nhất 1 phần tử).",
+      "starterCode": "a = list(map(int, input().split()))\n",
+      "sampleInput": "-2 1 -3 4 -1 2 1 -5 4",
+      "tests": [
+        {
+          "input": "-2 1 -3 4 -1 2 1 -5 4",
+          "expected": "6",
+          "description": "Đoạn [4, -1, 2, 1] có tổng 6"
+        },
+        {
+          "input": "-5 -2 -8",
+          "expected": "-2",
+          "description": "Biên: toàn số âm → chọn số lớn nhất -2"
+        },
+        {
+          "input": "3 4 5",
+          "expected": "12",
+          "description": "Toàn số dương"
+        }
+      ],
+      "hints": [
+        "Thuật toán Kadane O(n): tại mỗi x, hoặc nối tiếp vào đoạn cũ (cur + x) hoặc bắt đầu đoạn mới từ x: cur = max(x, cur + x).",
+        "cur = best = a[0]\nfor x in a[1:]:\n    cur = max(x, cur + x)\n    best = max(best, cur)\nprint(best)",
+        "Khởi tạo từ a[0] xử lý chuẩn cả trường hợp toàn số âm!"
+      ],
+      "solutionCode": "a = list(map(int, input().split()))\ncur = best = a[0]\nfor x in a[1:]:\n    cur = max(x, cur + x)\n    best = max(best, cur)\nprint(best)",
+      "solutionExplanation": "Thuật toán Kadane siêu gọn, chỉ cần 1 vòng lặp O(n)."
+    },
+    {
+      "id": "de-10",
+      "level": "de-thi",
+      "title": "Đề 10. Đếm số nguyên tố trong đoạn [L, R]",
+      "prompt": "Nhập 2 số nguyên dương L, R (1 <= L <= R <= 200 000, trên 1 dòng). Dùng Sàng Eratosthenes + mảng cộng dồn để in số lượng số nguyên tố thuộc đoạn [L, R].",
+      "starterCode": "L, R = map(int, input().split())\n",
+      "sampleInput": "10 30",
+      "tests": [
+        {
+          "input": "10 30",
+          "expected": "6",
+          "description": "11, 13, 17, 19, 23, 29 → 6 số"
+        },
+        {
+          "input": "1 1",
+          "expected": "0",
+          "description": "Biên: [1, 1] → 0"
+        },
+        {
+          "input": "2 100",
+          "expected": "25",
+          "description": "25 số nguyên tố từ 2 đến 100"
+        }
+      ],
+      "hints": [
+        "Sàng đến R rồi tính tổng sang[L : R + 1].",
+        "if R < 2: print(0)\nelse:\n    sang = [True] * (R + 1)\n    sang[0] = sang[1] = False\n    for p in range(2, int(R ** 0.5) + 1):\n        if sang[p]:\n            for m in range(p * p, R + 1, p): sang[m] = False\n    print(sum(sang[L:R + 1]))",
+        "Kết hợp sàng Eratosthenes với cắt lát list cực nhanh và sạch!"
+      ],
+      "solutionCode": "L, R = map(int, input().split())\nif R < 2:\n    print(0)\nelse:\n    sang = [True] * (R + 1)\n    sang[0] = sang[1] = False\n    for p in range(2, int(R ** 0.5) + 1):\n        if sang[p]:\n            for m in range(p * p, R + 1, p):\n                sang[m] = False\n    print(sum(sang[L:R + 1]))",
+      "solutionExplanation": "Sàng toàn bộ đoạn [0..R] rồi cộng các phần tử True từ L đến R."
+    }
+  ],
+  "appendixData": {
+    "kind": "exams"
+  }
+}

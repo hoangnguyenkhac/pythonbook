@@ -1,0 +1,479 @@
+{
+  "id": "7.3",
+  "chapterId": "chuong-07",
+  "chapterTitle": "Chương 7. Lỗi, gỡ lỗi và tệp",
+  "order": 27,
+  "kind": "lesson",
+  "title": "Bài 7.3. Đọc và ghi tệp",
+  "subtitle": "with open(...), chế độ r, w, a, encoding=\"utf-8\" và đọc INP / ghi OUT kiểu đề thi",
+  "estimatedMinutes": 25,
+  "warmup": {
+    "story": "Tệp \"diem.txt\" đang chứa 10 dòng điểm quý giá của cả lớp. Bạn mở tệp bằng chế độ \"w\" để thêm 1 dòng mới:",
+    "code": "with open(\"diem.txt\", \"w\", encoding=\"utf-8\") as f:\n    f.write(\"Minh: 10\\n\")",
+    "question": "10 dòng điểm cũ trong tệp diem.txt sẽ ra sao?",
+    "options": [
+      "Vẫn còn nguyên, Minh được thêm vào cuối",
+      "Bị XÓA SẠCH hoàn toàn! Tệp chỉ còn đúng dòng Minh: 10",
+      "Báo lỗi không cho ghi",
+      "Tự động sao lưu sang tệp khác"
+    ],
+    "answerIndex": 1,
+    "explanation": "Rất quan trọng! Chế độ \"w\" (write) luôn XÓA TRẮNG nội dung cũ của tệp! Muốn ghi nối thêm vào cuối mà giữ nguyên dữ liệu cũ phải dùng chế độ \"a\" (append)!"
+  },
+  "theory": [
+    {
+      "heading": "Làm việc với tệp văn bản trong Python",
+      "paragraphs": [
+        "Ta dùng cấu trúc with open(\"ten_tep\", \"che_do\", encoding=\"utf-8\") as f: để mở tệp. Từ khóa with giúp Python TỰ ĐỘNG đóng tệp an toàn ngay khi ra khỏi khối, còn encoding=\"utf-8\" đảm bảo đọc/ghi tiếng Việt có dấu không bị lỗi font.",
+        "Ba chế độ cơ bản: \"r\" (read — đọc tệp có sẵn), \"w\" (write — ghi mới, xóa nội dung cũ), \"a\" (append — ghi nối thêm vào cuối tệp). Trong sách này, em có thể thực hành ngay với Tệp ảo trong Sổ tay code!"
+      ],
+      "syntax": {
+        "title": "Đọc tệp INP và ghi tệp OUT kiểu đề thi HSG",
+        "code": "with open(\"SUM.INP\", \"r\", encoding=\"utf-8\") as f:\n    a, b = map(int, f.read().split())\n\nwith open(\"SUM.OUT\", \"w\", encoding=\"utf-8\") as f:\n    f.write(str(a + b))",
+        "caption": "Kỹ năng đọc .INP / ghi .OUT cực kỳ cần thiết khi đi thi học sinh giỏi Tin học!"
+      },
+      "remember": [
+        "Luôn dùng with open(..., encoding=\"utf-8\") as f:.",
+        "\"r\": đọc; \"w\": ghi đè (XÓA nội dung cũ!); \"a\": ghi nối thêm vào cuối.",
+        "f.write(...) chỉ nhận chuỗi (str), nên ghi số phải dùng str(x)."
+      ],
+      "understand": [
+        "f.read() đọc toàn bộ tệp thành 1 chuỗi; f.readlines() hoặc duyệt for line in f: đọc từng dòng một."
+      ],
+      "commonMistakes": [
+        {
+          "wrong": "f.write(123)",
+          "right": "f.write(str(123))",
+          "reason": "write() chỉ nhận chuỗi str (truyền int sẽ gây TypeError)."
+        }
+      ],
+      "glossary": [
+        {
+          "term": "UTF-8",
+          "vietnamese": "Bảng mã UTF-8",
+          "note": "Chuẩn mã hóa hỗ trợ đầy đủ tiếng Việt có dấu."
+        },
+        {
+          "term": "Append mode ('a')",
+          "vietnamese": "Chế độ ghi nối",
+          "note": "Thêm nội dung mới vào cuối tệp mà không xóa dữ liệu cũ."
+        }
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "id": "ex-73-1",
+      "title": "Lưu điểm vào tệp ảo rồi đọc lại",
+      "description": "Ghi dữ liệu vào diem.txt rồi đọc và hiển thị ra màn hình.",
+      "code": "with open(\"diem.txt\", \"w\", encoding=\"utf-8\") as f:\n    f.write(\"An: 9.5\\n\")\n    f.write(\"Binh: 8.0\\n\")\n\nwith open(\"diem.txt\", \"r\", encoding=\"utf-8\") as f:\n    print(f.read())",
+      "virtualFiles": {
+        "diem.txt": ""
+      },
+      "lineExplanations": [
+        {
+          "line": 1,
+          "text": "Mở tệp ở chế độ 'w' để ghi mới."
+        },
+        {
+          "line": 5,
+          "text": "Mở lại ở chế độ 'r' để đọc toàn bộ nội dung."
+        }
+      ]
+    },
+    {
+      "id": "ex-73-2",
+      "title": "Đọc tệp DATA.INP và ghi kết quả ra DATA.OUT",
+      "description": "Mẫu bài thi học sinh giỏi Tin học THCS.",
+      "code": "with open(\"DATA.INP\", \"r\", encoding=\"utf-8\") as f:\n    nums = list(map(int, f.read().split()))\n\nwith open(\"DATA.OUT\", \"w\", encoding=\"utf-8\") as f:\n    f.write(str(sum(nums)))\n\nprint(\"Tong ghi vao DATA.OUT:\", sum(nums))",
+      "virtualFiles": {
+        "DATA.INP": "10 20 30\n40"
+      },
+      "lineExplanations": [
+        {
+          "line": 2,
+          "text": "f.read().split() đọc mọi số bất kể nằm trên nhiều dòng."
+        }
+      ]
+    }
+  ],
+  "scene": {
+    "type": "cabinetMachine",
+    "variant": "fileDrawer",
+    "title": "Ngăn kéo hồ sơ (Tệp ảo trong trình duyệt)",
+    "description": "Quan sát Python mở ngăn kéo ghi dữ liệu, đọc lại với encoding UTF-8 và tự động đóng tệp nhờ with.",
+    "syncedCode": "with open(\"diem.txt\", \"w\", encoding=\"utf-8\") as f:\n    f.write(\"An: 9.5\\nBinh: 8.0\")\n\nwith open(\"diem.txt\", \"r\", encoding=\"utf-8\") as f:\n    noi_dung = f.read()",
+    "customInput": {
+      "label": "Thử nội dung ghi vào tệp (ngăn dòng bằng \\n):",
+      "placeholder": "An: 9.5\\nBinh: 8.0",
+      "defaultValue": "An: 9.5\\nBinh: 8.0",
+      "hint": "Xem dữ liệu được cất vào ngăn kéo tệp ảo."
+    },
+    "params": {}
+  },
+  "applyExercises": [
+    {
+      "id": "ad-73-1",
+      "type": "mcq",
+      "prompt": "Muốn ghi thêm dòng mới vào CUỐI tệp mà không xóa nội dung cũ, dùng chế độ nào?",
+      "options": [
+        "\"r\"",
+        "\"w\"",
+        "\"a\"",
+        "\"x\""
+      ],
+      "answerIndex": 2,
+      "hints": [
+        "Viết tắt của append (nối thêm)."
+      ],
+      "explanation": "Chế độ \"a\" giữ nguyên nội dung cũ và ghi nối tiếp vào cuối."
+    },
+    {
+      "id": "ad-73-2",
+      "type": "mcq",
+      "prompt": "Lợi ích lớn nhất của việc mở tệp bằng `with open(...) as f:` là gì?",
+      "options": [
+        "Tệp tự động được đóng an toàn sau khi xong khối lệnh",
+        "Tự động dịch sang tiếng Anh",
+        "Chạy nhanh gấp 100 lần",
+        "Không cần tên tệp"
+      ],
+      "answerIndex": 0,
+      "hints": [
+        "Không lo quên gọi f.close()."
+      ],
+      "explanation": "with quản lý ngữ cảnh và tự đóng tệp kể cả khi xảy ra lỗi."
+    },
+    {
+      "id": "ad-73-3",
+      "type": "fill",
+      "prompt": "Điền giá trị tham số mã hóa để không lỗi tiếng Việt: open(\"a.txt\", \"r\", encoding=\"_____\")",
+      "acceptedAnswers": [
+        "utf-8",
+        "UTF-8"
+      ],
+      "placeholder": "Ví dụ: ...",
+      "hints": [
+        "Chuẩn mã hóa quốc tế 5 ký tự có số 8."
+      ],
+      "explanation": "encoding=\"utf-8\" hỗ trợ đầy đủ tiếng Việt."
+    },
+    {
+      "id": "ad-73-4",
+      "type": "mcq",
+      "prompt": "Chế độ nào cho phép ĐỌC tệp sẵn có mà không sửa nội dung?",
+      "options": [
+        "\"r\"",
+        "\"w\"",
+        "\"a\"",
+        "\"d\""
+      ],
+      "answerIndex": 0,
+      "hints": [
+        "Viết tắt của read."
+      ],
+      "explanation": "\"r\" mở tệp chỉ đọc."
+    },
+    {
+      "id": "ad-73-5",
+      "type": "mcq",
+      "prompt": "Để ghi số nguyên 99 vào tệp f, viết lệnh nào đúng?",
+      "options": [
+        "f.write(99)",
+        "f.write(str(99))",
+        "f.print(99)",
+        "write(f, 99)"
+      ],
+      "answerIndex": 1,
+      "hints": [
+        "f.write() chỉ nhận chuỗi."
+      ],
+      "explanation": "Phải đổi sang str(99)."
+    }
+  ],
+  "codingExercises": [
+    {
+      "id": "lt-73-1",
+      "level": "luyen-tap",
+      "title": "Đếm số dòng khác rỗng trong tệp",
+      "prompt": "Tệp ảo \"ghichu.txt\" đã có sẵn (hoặc đọc từ input một đoạn gồm các dòng rồi ghi vào \"ghichu.txt\"). Hãy ghi số dòng đầu vào vào \"ghichu.txt\", rồi mở đọc lại \"ghichu.txt\" để đếm và in ra số dòng khác rỗng.",
+      "starterCode": "# Đọc n và n dòng, ghi vào ghichu.txt rồi mở đọc lại để đếm\nn = int(input())\nwith open(\"ghichu.txt\", \"w\", encoding=\"utf-8\") as f:\n    for _ in range(n):\n        f.write(input() + \"\\n\")\n\n# Mở chế độ \"r\" đếm số dòng khác rỗng và in ra\n",
+      "sampleInput": "3\nXin chao\n\nPython",
+      "virtualFiles": {
+        "ghichu.txt": ""
+      },
+      "tests": [
+        {
+          "input": "3\nXin chao\n\nPython",
+          "expected": "2",
+          "description": "3 dòng, 1 dòng trống → 2"
+        },
+        {
+          "input": "2\nDong 1\nDong 2",
+          "expected": "2",
+          "description": "2 dòng đầy đủ"
+        },
+        {
+          "input": "2\n   \n   ",
+          "expected": "0",
+          "description": "Biên: toàn dòng trống"
+        }
+      ],
+      "hints": [
+        "Mở ghichu.txt chế độ 'r', duyệt for line in f: nếu line.strip() != '' thì tăng dem.",
+        "dem = 0\nwith open(\"ghichu.txt\", \"r\", encoding=\"utf-8\") as f:\n    for line in f:\n        if line.strip() != \"\":\n            dem += 1\nprint(dem)",
+        "line.strip() bỏ cả dấu cách và ký tự xuống dòng \\n."
+      ],
+      "solutionCode": "n = int(input())\nwith open(\"ghichu.txt\", \"w\", encoding=\"utf-8\") as f:\n    for _ in range(n):\n        f.write(input() + \"\\n\")\n\ndem = 0\nwith open(\"ghichu.txt\", \"r\", encoding=\"utf-8\") as f:\n    for line in f:\n        if line.strip() != \"\":\n            dem += 1\nprint(dem)",
+      "solutionExplanation": "Thực hành trọn quy trình ghi tệp 'w' và đọc từng dòng 'r'."
+    },
+    {
+      "id": "lt-73-2",
+      "level": "luyen-tap",
+      "title": "Ghi nối thêm vào nhật ký bằng chế độ 'a'",
+      "prompt": "Tệp \"nhatky.txt\" khởi đầu có sẵn 1 dòng \"Ngay 1\". Nhập 1 dòng ghi chú mới từ input, dùng chế độ \"a\" ghi nối thêm dòng đó vào cuối \"nhatky.txt\", rồi đọc và in toàn bộ tệp.",
+      "starterCode": "them = input()\nwith open(\"nhatky.txt\", \"w\", encoding=\"utf-8\") as f:\n    f.write(\"Ngay 1\\n\")\n# Dùng chế độ \"a\" ghi thêm dòng mới rồi đọc in toàn bộ\n",
+      "sampleInput": "Ngay 2: Hoc tep",
+      "virtualFiles": {
+        "nhatky.txt": "Ngay 1\n"
+      },
+      "tests": [
+        {
+          "input": "Ngay 2: Hoc tep",
+          "expected": "Ngay 1\nNgay 2: Hoc tep",
+          "description": "Nối thêm dòng thứ 2"
+        },
+        {
+          "input": "Hoc Python",
+          "expected": "Ngay 1\nHoc Python",
+          "description": "Giữ nguyên dòng 1"
+        },
+        {
+          "input": "Xong!",
+          "expected": "Ngay 1\nXong!",
+          "description": "Nối chuỗi ngắn"
+        }
+      ],
+      "hints": [
+        "Mở với chế độ \"a\": f.write(them + \"\\n\").",
+        "with open(\"nhatky.txt\", \"a\", encoding=\"utf-8\") as f:\n    f.write(them + \"\\n\")\nwith open(\"nhatky.txt\", \"r\", encoding=\"utf-8\") as f:\n    print(f.read().strip())",
+        "Chế độ \"a\" bảo toàn dòng \"Ngay 1\" cũ!"
+      ],
+      "solutionCode": "them = input()\nwith open(\"nhatky.txt\", \"w\", encoding=\"utf-8\") as f:\n    f.write(\"Ngay 1\\n\")\nwith open(\"nhatky.txt\", \"a\", encoding=\"utf-8\") as f:\n    f.write(them + \"\\n\")\nwith open(\"nhatky.txt\", \"r\", encoding=\"utf-8\") as f:\n    print(f.read().strip())",
+      "solutionExplanation": "Dùng chế độ \"a\" để thêm dữ liệu mới mà không xóa dữ liệu cũ."
+    },
+    {
+      "id": "nc-73-1",
+      "level": "nang-cao",
+      "title": "Đọc INP, ghi OUT kiểu đề thi HSG",
+      "prompt": "Đọc 1 dòng số nguyên từ input và lưu vào tệp \"TONG.INP\". Sau đó viết đúng phần xử lý kiểu đề thi: đọc các số từ \"TONG.INP\", ghi tổng của chúng vào \"TONG.OUT\", rồi đọc lại \"TONG.OUT\" và in ra màn hình.",
+      "starterCode": "# Tạo tệp TONG.INP từ input\nwith open(\"TONG.INP\", \"w\", encoding=\"utf-8\") as f:\n    f.write(input())\n\n# 1. Đọc từ TONG.INP -> tính tổng -> ghi ra TONG.OUT\n# 2. Đọc TONG.OUT và in ra màn hình\n",
+      "sampleInput": "10 25 15",
+      "virtualFiles": {
+        "TONG.INP": "10 25 15"
+      },
+      "tests": [
+        {
+          "input": "10 25 15",
+          "expected": "50",
+          "description": "Tổng 50"
+        },
+        {
+          "input": "-5 5 100",
+          "expected": "100",
+          "description": "Có số âm"
+        },
+        {
+          "input": "7",
+          "expected": "7",
+          "description": "Biên: 1 số"
+        }
+      ],
+      "hints": [
+        "Đọc bằng nums = list(map(int, f.read().split())).",
+        "with open(\"TONG.INP\", \"r\", encoding=\"utf-8\") as f:\n    tong = sum(map(int, f.read().split()))\nwith open(\"TONG.OUT\", \"w\", encoding=\"utf-8\") as f:\n    f.write(str(tong))\nwith open(\"TONG.OUT\", \"r\", encoding=\"utf-8\") as f:\n    print(f.read().strip())",
+        "Đây chính là khung đọc/ghi tệp chuẩn cho mọi kỳ thi Tin học THCS!"
+      ],
+      "solutionCode": "with open(\"TONG.INP\", \"w\", encoding=\"utf-8\") as f:\n    f.write(input())\n\nwith open(\"TONG.INP\", \"r\", encoding=\"utf-8\") as f:\n    tong = sum(map(int, f.read().split()))\n\nwith open(\"TONG.OUT\", \"w\", encoding=\"utf-8\") as f:\n    f.write(str(tong))\n\nwith open(\"TONG.OUT\", \"r\", encoding=\"utf-8\") as f:\n    print(f.read().strip())",
+      "solutionExplanation": "Đọc INP bằng f.read().split(), tính toán rồi ghi str(tong) ra OUT."
+    },
+    {
+      "id": "sl-73-1",
+      "level": "sua-loi",
+      "title": "Sửa lỗi f.write(số) gây TypeError",
+      "prompt": "Code dưới muốn ghi tổng 2 số nguyên a, b vào \"KQ.OUT\" rồi đọc in ra, nhưng bị lỗi f.write(tong)! Hãy sửa lại.",
+      "starterCode": "a = int(input())\nb = int(input())\ntong = a + b\nwith open(\"KQ.OUT\", \"w\", encoding=\"utf-8\") as f:\n    f.write(tong)\nwith open(\"KQ.OUT\", \"r\", encoding=\"utf-8\") as f:\n    print(f.read().strip())\n",
+      "sampleInput": "12\n8",
+      "tests": [
+        {
+          "input": "12\n8",
+          "expected": "20",
+          "description": "12 + 8 = 20"
+        },
+        {
+          "input": "0\n0",
+          "expected": "0",
+          "description": "Biên: 0"
+        },
+        {
+          "input": "-5\n9",
+          "expected": "4",
+          "description": "Có số âm"
+        }
+      ],
+      "hints": [
+        "Đổi f.write(tong) thành f.write(str(tong)).",
+        "f.write(str(tong))",
+        "write() chỉ nhận chuỗi str."
+      ],
+      "solutionCode": "a = int(input())\nb = int(input())\ntong = a + b\nwith open(\"KQ.OUT\", \"w\", encoding=\"utf-8\") as f:\n    f.write(str(tong))\nwith open(\"KQ.OUT\", \"r\", encoding=\"utf-8\") as f:\n    print(f.read().strip())",
+      "solutionExplanation": "Ép kiểu sang str trước khi ghi tệp.",
+      "virtualFiles": {
+        "KQ.OUT": ""
+      }
+    },
+    {
+      "id": "ht-73-1",
+      "level": "hoan-thien",
+      "title": "Hoàn thiện đọc tệp MAX.INP và ghi số lớn nhất ra MAX.OUT",
+      "prompt": "Đọc 1 dòng số nguyên lưu vào \"MAX.INP\". Hoàn thiện phần đọc từ \"MAX.INP\", tìm số lớn nhất ghi vào \"MAX.OUT\", rồi đọc \"MAX.OUT\" in ra màn hình.",
+      "starterCode": "with open(\"MAX.INP\", \"w\", encoding=\"utf-8\") as f:\n    f.write(input())\n# TODO: đọc MAX.INP -> ghi max ra MAX.OUT -> đọc in MAX.OUT\n",
+      "sampleInput": "4 19 7 12",
+      "tests": [
+        {
+          "input": "4 19 7 12",
+          "expected": "19",
+          "description": "Số lớn nhất 19"
+        },
+        {
+          "input": "-5 -2 -9",
+          "expected": "-2",
+          "description": "Toàn số âm"
+        },
+        {
+          "input": "7",
+          "expected": "7",
+          "description": "Biên: 1 số"
+        }
+      ],
+      "hints": [
+        "Đọc list(map(int, f.read().split())), ghi str(max(nums)).",
+        "with open(\"MAX.INP\", \"r\", encoding=\"utf-8\") as f:\n    m = max(map(int, f.read().split()))\nwith open(\"MAX.OUT\", \"w\", encoding=\"utf-8\") as f:\n    f.write(str(m))\nwith open(\"MAX.OUT\", \"r\", encoding=\"utf-8\") as f:\n    print(f.read().strip())",
+        "Luyện chuẩn thao tác tệp đề thi HSG."
+      ],
+      "solutionCode": "with open(\"MAX.INP\", \"w\", encoding=\"utf-8\") as f:\n    f.write(input())\nwith open(\"MAX.INP\", \"r\", encoding=\"utf-8\") as f:\n    m = max(map(int, f.read().split()))\nwith open(\"MAX.OUT\", \"w\", encoding=\"utf-8\") as f:\n    f.write(str(m))\nwith open(\"MAX.OUT\", \"r\", encoding=\"utf-8\") as f:\n    print(f.read().strip())",
+      "solutionExplanation": "Đọc INP, tính max, ghi OUT.",
+      "virtualFiles": {
+        "MAX.INP": ""
+      }
+    },
+    {
+      "id": "tt-73-1",
+      "level": "nang-cao",
+      "title": "Thử thách: Lọc các số chẵn từ tệp SO.INP sang CHAN.OUT",
+      "prompt": "Ghi dòng số nguyên từ input vào \"SO.INP\". Đọc \"SO.INP\", lọc các số chẵn ghi cách nhau bởi dấu cách vào \"CHAN.OUT\" (nếu không có ghi \"KHONG\"), rồi đọc in \"CHAN.OUT\".",
+      "starterCode": "with open(\"SO.INP\", \"w\", encoding=\"utf-8\") as f:\n    f.write(input())\n",
+      "sampleInput": "1 4 7 8 2",
+      "tests": [
+        {
+          "input": "1 4 7 8 2",
+          "expected": "4 8 2",
+          "description": "3 số chẵn"
+        },
+        {
+          "input": "1 3 5",
+          "expected": "KHONG",
+          "description": "Biên: không có số chẵn"
+        },
+        {
+          "input": "0 -2 5",
+          "expected": "0 -2",
+          "description": "Số 0 và số âm chẵn"
+        }
+      ],
+      "hints": [
+        "Lọc chan = [str(x) for x in nums if x % 2 == 0], ghi ' '.join(chan) hoặc 'KHONG'.",
+        "with open(\"SO.INP\", \"r\", encoding=\"utf-8\") as f:\n    chan = [str(x) for x in map(int, f.read().split()) if x % 2 == 0]\nwith open(\"CHAN.OUT\", \"w\", encoding=\"utf-8\") as f:\n    f.write(\" \".join(chan) if chan else \"KHONG\")\nwith open(\"CHAN.OUT\", \"r\", encoding=\"utf-8\") as f:\n    print(f.read().strip())",
+        "Xử lý lọc dữ liệu qua tệp."
+      ],
+      "solutionCode": "with open(\"SO.INP\", \"w\", encoding=\"utf-8\") as f:\n    f.write(input())\nwith open(\"SO.INP\", \"r\", encoding=\"utf-8\") as f:\n    chan = [str(x) for x in map(int, f.read().split()) if x % 2 == 0]\nwith open(\"CHAN.OUT\", \"w\", encoding=\"utf-8\") as f:\n    f.write(\" \".join(chan) if chan else \"KHONG\")\nwith open(\"CHAN.OUT\", \"r\", encoding=\"utf-8\") as f:\n    print(f.read().strip())",
+      "solutionExplanation": "Lọc và ghi kết quả chuỗi vào tệp OUT.",
+      "virtualFiles": {
+        "SO.INP": ""
+      }
+    }
+  ],
+  "summary": {
+    "keyCards": [
+      {
+        "title": "with open()",
+        "content": "Tự động đóng tệp; luôn kèm encoding=\"utf-8\"."
+      },
+      {
+        "title": "3 chế độ",
+        "content": "\"r\" đọc, \"w\" ghi mới (xóa cũ!), \"a\" ghi nối cuối."
+      },
+      {
+        "title": "Đề thi HSG",
+        "content": "Đọc tệp .INP bằng f.read().split(), ghi kết quả ra .OUT."
+      }
+    ],
+    "selfCheck": [
+      {
+        "question": "Mở tệp đang có sẵn dữ liệu bằng chế độ \"w\" sẽ làm gì?",
+        "options": [
+          "Giữ nguyên dữ liệu cũ",
+          "Xóa sạch dữ liệu cũ",
+          "Báo lỗi",
+          "Chỉ cho đọc"
+        ],
+        "answerIndex": 1,
+        "explanation": "\"w\" luôn xóa trắng nội dung cũ."
+      },
+      {
+        "question": "f.write(50) bị lỗi gì?",
+        "options": [
+          "TypeError (write chỉ nhận chuỗi str)",
+          "NameError",
+          "KeyError",
+          "Không lỗi"
+        ],
+        "answerIndex": 0,
+        "explanation": "Phải viết f.write(str(50))."
+      },
+      {
+        "question": "Mở tệp chưa tồn tại bằng chế độ \"r\" gây lỗi gì?",
+        "options": [
+          "FileNotFoundError",
+          "ZeroDivisionError",
+          "SyntaxError",
+          "Tự tạo tệp mới"
+        ],
+        "answerIndex": 0,
+        "explanation": "Chế độ \"r\" yêu cầu tệp đã tồn tại."
+      },
+      {
+        "question": "Hàm nào đọc toàn bộ nội dung tệp thành một chuỗi duy nhất?",
+        "options": [
+          "f.read()",
+          "f.write()",
+          "f.close()",
+          "f.open()"
+        ],
+        "answerIndex": 0,
+        "explanation": "f.read() trả về toàn bộ văn bản trong tệp."
+      },
+      {
+        "question": "Ký tự nào biểu diễn xuống dòng khi ghi vào tệp?",
+        "options": [
+          "/n",
+          "\\n",
+          "<br>",
+          "endl"
+        ],
+        "answerIndex": 1,
+        "explanation": "Ký tự xuống dòng là \\n."
+      }
+    ]
+  }
+}

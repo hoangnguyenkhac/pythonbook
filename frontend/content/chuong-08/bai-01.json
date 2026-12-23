@@ -1,0 +1,452 @@
+{
+  "id": "8.1",
+  "chapterId": "chuong-08",
+  "chapterTitle": "Chương 8. Thuật toán cơ bản và ôn thi",
+  "order": 28,
+  "kind": "lesson",
+  "title": "Bài 8.1. Thuật toán tìm kiếm",
+  "subtitle": "Tìm kiếm tuần tự O(n), tìm kiếm nhị phân O(log n) và tìm vị trí đầu tiên",
+  "estimatedMinutes": 25,
+  "warmup": {
+    "story": "Bạn cần tìm từ 'Python' trong cuốn từ điển giấy dày 1000 trang đã xếp theo bảng chữ cái.",
+    "question": "Cách nào tìm nhanh nhất?",
+    "options": [
+      "Lật lần lượt từng trang từ trang 1, 2, 3... cho đến khi gặp",
+      "Mở đôi cuốn từ điển ở giữa, xem chữ cần tìm ở nửa trái hay nửa phải rồi bỏ hẳn nửa kia!",
+      "Mở ngẫu nhiên từng trang",
+      "Đọc ngược từ trang 1000 về 1"
+    ],
+    "answerIndex": 1,
+    "explanation": "Đó chính là Tìm kiếm nhị phân (Binary Search)! Với 1000 trang, mỗi lần loại một nửa nên chỉ mất tối đa 10 lần lật thay vì 1000 lần!"
+  },
+  "theory": [
+    {
+      "heading": "Tìm kiếm tuần tự và Tìm kiếm nhị phân",
+      "paragraphs": [
+        "Tìm kiếm tuần tự (Linear Search): đi từ đầu đến cuối danh sách. Dùng được cho MỌI danh sách (kể cả chưa sắp xếp), nhưng chậm nếu danh sách có hàng triệu phần tử.",
+        "Tìm kiếm nhị phân (Binary Search): BẮT BUỘC danh sách đã được sắp xếp! Ta đặt low = 0, high = n - 1, mỗi bước xem phần tử giữa mid = (low + high) // 2 rồi loại bỏ hẳn một nửa."
+      ],
+      "syntax": {
+        "title": "Cài đặt tìm kiếm nhị phân chuẩn",
+        "code": "def tim_nhi_phan(a, x):\n    lo, hi = 0, len(a) - 1\n    while lo <= hi:\n        mid = (lo + hi) // 2\n        if a[mid] == x:\n            return mid\n        elif a[mid] < x:\n            lo = mid + 1\n        else:\n            hi = mid - 1\n    return -1",
+        "caption": "Điều kiện lặp là lo <= hi (có dấu = để không bỏ sót khi chỉ còn 1 phần tử!)."
+      },
+      "remember": [
+        "Tìm kiếm tuần tự: mọi dãy, tối đa n bước.",
+        "Tìm kiếm nhị phân: CHỈ dùng cho dãy đã sắp xếp, cực nhanh (~log2 n bước).",
+        "Muốn tìm vị trí ĐẦU TIÊN của x khi có nhiều phần tử trùng: khi thấy a[mid] == x, lưu kq = mid rồi tiếp tục thu hẹp về trái (hi = mid - 1)!"
+      ],
+      "understand": [
+        "Với 1 000 000 phần tử đã sắp xếp, tìm kiếm nhị phân chỉ tốn tối đa 20 lần so sánh!"
+      ],
+      "commonMistakes": [
+        {
+          "wrong": "Dùng tìm kiếm nhị phân trên danh sách chưa sắp xếp",
+          "right": "Chỉ dùng khi dãy đã tăng dần (hoặc giảm dần)",
+          "reason": "Nếu dãy lộn xộn thì việc loại nửa trái/phải sẽ bỏ nhầm phần tử cần tìm!"
+        }
+      ],
+      "glossary": [
+        {
+          "term": "Linear Search",
+          "vietnamese": "Tìm kiếm tuần tự",
+          "note": "Kiểm tra lần lượt từng phần tử."
+        },
+        {
+          "term": "Binary Search",
+          "vietnamese": "Tìm kiếm nhị phân",
+          "note": "Chia đôi không gian tìm kiếm ở mỗi bước."
+        }
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "id": "ex-81-1",
+      "title": "Tìm kiếm tuần tự",
+      "description": "Trả về chỉ số đầu tiên của x hoặc -1.",
+      "code": "def tim_tuan_tu(a, x):\n    for i in range(len(a)):\n        if a[i] == x:\n            return i\n    return -1\n\nprint(tim_tuan_tu([7, 2, 9, 4], 9))",
+      "lineExplanations": [
+        {
+          "line": 3,
+          "text": "Gặp phần tử bằng x trả về ngay chỉ số i."
+        }
+      ]
+    },
+    {
+      "id": "ex-81-2",
+      "title": "Tìm kiếm nhị phân",
+      "description": "Tìm số 23 trong dãy tăng dần chỉ trong 2 bước!",
+      "code": "def tim_nhi_phan(a, x):\n    lo, hi = 0, len(a) - 1\n    while lo <= hi:\n        mid = (lo + hi) // 2\n        if a[mid] == x: return mid\n        elif a[mid] < x: lo = mid + 1\n        else: hi = mid - 1\n    return -1\n\nprint(tim_nhi_phan([2, 5, 8, 12, 16, 23, 38, 56], 23))",
+      "lineExplanations": [
+        {
+          "line": 4,
+          "text": "Lấy vị trí ở chính giữa đoạn [lo, hi]."
+        },
+        {
+          "line": 6,
+          "text": "Nếu a[mid] < x thì loại bỏ nửa trái."
+        }
+      ]
+    }
+  ],
+  "scene": {
+    "type": "arrayTape",
+    "variant": "binarySearch",
+    "title": "Dãy thẻ tìm kiếm nhị phân (nửa bị loại mờ đi)",
+    "description": "Quan sát mỗi bước chỉ lật đúng thẻ giữa mid rồi loại bỏ hẳn một nửa không cần xét!",
+    "syncedCode": "lo, hi = 0, len(a) - 1\nwhile lo <= hi:\n    mid = (lo + hi) // 2\n    if a[mid] == x:\n        return mid\n    elif a[mid] < x:\n        lo = mid + 1\n    else:\n        hi = mid - 1\nreturn -1",
+    "customInput": {
+      "label": "Thử nhập: dãy_số | số_cần_tìm x:",
+      "placeholder": "2 5 8 12 16 23 38 56 | 23",
+      "defaultValue": "2 5 8 12 16 23 38 56 | 23",
+      "hint": "Thử đổi 23 thành 5 hoặc 99 (không có) để xem cách loại nửa dãy!"
+    },
+    "params": {
+      "target": 23
+    }
+  },
+  "applyExercises": [
+    {
+      "id": "ad-81-1",
+      "type": "mcq",
+      "prompt": "Điều kiện BẮT BUỘC để dùng tìm kiếm nhị phân là gì?",
+      "options": [
+        "Dãy chỉ gồm số dương",
+        "Dãy đã được sắp xếp có thứ tự",
+        "Dãy có độ dài chẵn",
+        "Không có điều kiện"
+      ],
+      "answerIndex": 1,
+      "hints": [
+        "Nhớ ví dụ cuốn từ điển xếp theo bảng chữ cái!"
+      ],
+      "explanation": "Tìm kiếm nhị phân yêu cầu dữ liệu đã sắp xếp."
+    },
+    {
+      "id": "ad-81-2",
+      "type": "predict",
+      "prompt": "Với dãy [10, 20, 30, 40, 50] (chỉ số 0..4), bước đầu tiên tìm kiếm nhị phân xét phần tử giá trị mấy?",
+      "acceptedAnswers": [
+        "30"
+      ],
+      "placeholder": "Nhập giá trị...",
+      "hints": [
+        "mid = (0 + 4) // 2 = 2 → a[2] là..."
+      ],
+      "explanation": "Phần tử ở giữa (chỉ số 2) là 30."
+    },
+    {
+      "id": "ad-81-3",
+      "type": "mcq",
+      "prompt": "Tìm một số trong 1024 số đã sắp xếp bằng tìm kiếm nhị phân cần TỐI ĐA khoảng mấy lần so sánh?",
+      "options": [
+        "512",
+        "100",
+        "11",
+        "1024"
+      ],
+      "answerIndex": 2,
+      "hints": [
+        "2^10 = 1024, mỗi bước chia đôi!"
+      ],
+      "explanation": "Chỉ cần khoảng log2(1024) + 1 = 11 lần so sánh!"
+    },
+    {
+      "id": "ad-81-4",
+      "type": "predict",
+      "prompt": "Trong tìm kiếm nhị phân trên [3, 6, 9, 12, 15, 18], tìm x = 15: bước 1 mid = 2 (giá trị 9 < 15), bước 2 lo bằng mấy?",
+      "acceptedAnswers": [
+        "3"
+      ],
+      "placeholder": "Nhập lo...",
+      "hints": [
+        "lo = mid + 1 = 2 + 1."
+      ],
+      "explanation": "lo cập nhật thành 3."
+    },
+    {
+      "id": "ad-81-5",
+      "type": "mcq",
+      "prompt": "Vì sao tìm kiếm nhị phân lại nhanh hơn tìm kiếm tuần tự rất nhiều?",
+      "options": [
+        "Vì mỗi bước loại bỏ hẳn một nửa số phần tử còn lại",
+        "Vì nó bỏ qua số lẻ",
+        "Vì nó dùng ít biến hơn",
+        "Vì chỉ tìm từ cuối"
+      ],
+      "answerIndex": 0,
+      "hints": [
+        "Chia đôi liên tiếp."
+      ],
+      "explanation": "Mỗi bước chia đôi làm số bước chỉ còn ~log2(n)."
+    }
+  ],
+  "codingExercises": [
+    {
+      "id": "lt-81-1",
+      "level": "luyen-tap",
+      "title": "Cài đặt tìm kiếm tuần tự",
+      "prompt": "Dòng 1 nhập danh sách số nguyên (chưa sắp xếp). Dòng 2 nhập số x. In chỉ số xuất hiện đầu tiên của x (đếm từ 0), nếu không có in -1.",
+      "starterCode": "a = list(map(int, input().split()))\nx = int(input())\n",
+      "sampleInput": "9 3 7 3 5\n3",
+      "tests": [
+        {
+          "input": "9 3 7 3 5\n3",
+          "expected": "1",
+          "description": "Tìm thấy tại vị trí 1"
+        },
+        {
+          "input": "1 2 3\n9",
+          "expected": "-1",
+          "description": "Không có → -1"
+        },
+        {
+          "input": "5\n5",
+          "expected": "0",
+          "description": "Biên: 1 phần tử ở chỉ số 0"
+        }
+      ],
+      "hints": [
+        "Duyệt i từ 0 đến len(a)-1, thấy a[i] == x thì in i và break.",
+        "kq = -1\nfor i in range(len(a)):\n    if a[i] == x:\n        kq = i\n        break\nprint(kq)",
+        "Dùng break để dừng ngay tại vị trí đầu tiên."
+      ],
+      "solutionCode": "a = list(map(int, input().split()))\nx = int(input())\nkq = -1\nfor i in range(len(a)):\n    if a[i] == x:\n        kq = i\n        break\nprint(kq)",
+      "solutionExplanation": "Duyệt tuần tự từng phần tử và dừng ngay khi tìm thấy."
+    },
+    {
+      "id": "lt-81-2",
+      "level": "luyen-tap",
+      "title": "Cài đặt tìm kiếm nhị phân",
+      "prompt": "Dòng 1 nhập dãy số nguyên ĐÃ SẮP XẾP TĂNG DẦN (các phần tử đôi một khác nhau). Dòng 2 nhập x. Dùng tìm kiếm nhị phân in chỉ số của x, nếu không có in -1.",
+      "starterCode": "a = list(map(int, input().split()))\nx = int(input())\n",
+      "sampleInput": "2 5 8 12 16 23 38\n16",
+      "tests": [
+        {
+          "input": "2 5 8 12 16 23 38\n16",
+          "expected": "4",
+          "description": "Tìm 16 ở chỉ số 4"
+        },
+        {
+          "input": "2 5 8 12\n2",
+          "expected": "0",
+          "description": "Biên trái đầu dãy"
+        },
+        {
+          "input": "2 5 8 12\n10",
+          "expected": "-1",
+          "description": "Không tồn tại"
+        }
+      ],
+      "hints": [
+        "Đặt lo = 0, hi = len(a) - 1, lặp while lo <= hi.",
+        "lo, hi, kq = 0, len(a) - 1, -1\nwhile lo <= hi:\n    mid = (lo + hi) // 2\n    if a[mid] == x: kq = mid; break\n    elif a[mid] < x: lo = mid + 1\n    else: hi = mid - 1\nprint(kq)",
+        "Nhớ cập nhật lo = mid + 1 và hi = mid - 1 để không lặp vô hạn!"
+      ],
+      "solutionCode": "a = list(map(int, input().split()))\nx = int(input())\nlo, hi = 0, len(a) - 1\nkq = -1\nwhile lo <= hi:\n    mid = (lo + hi) // 2\n    if a[mid] == x:\n        kq = mid\n        break\n    elif a[mid] < x:\n        lo = mid + 1\n    else:\n        hi = mid - 1\nprint(kq)",
+      "solutionExplanation": "Mỗi bước thu hẹp một nửa khoảng [lo, hi]."
+    },
+    {
+      "id": "nc-81-1",
+      "level": "nang-cao",
+      "title": "Tìm kiếm nhị phân vị trí ĐẦU TIÊN của x",
+      "prompt": "Dòng 1 nhập dãy số nguyên tăng dần (CÓ THỂ CÓ NHIỀU PHẦN TỬ BẰNG NHAU). Dòng 2 nhập x. Dùng tìm kiếm nhị phân in vị trí xuất hiện ĐẦU TIÊN (nhỏ nhất) của x, hoặc -1 nếu không có.",
+      "starterCode": "a = list(map(int, input().split()))\nx = int(input())\n",
+      "sampleInput": "1 2 2 2 5 7\n2",
+      "tests": [
+        {
+          "input": "1 2 2 2 5 7\n2",
+          "expected": "1",
+          "description": "Nhiều số 2 → vị trí đầu tiên là 1"
+        },
+        {
+          "input": "4 4 4 4\n4",
+          "expected": "0",
+          "description": "Biên: toàn bộ bằng x → 0"
+        },
+        {
+          "input": "1 3 5 7\n4",
+          "expected": "-1",
+          "description": "Không tồn tại"
+        }
+      ],
+      "hints": [
+        "Khi thấy a[mid] == x, ĐỪNG break ngay! Hãy lưu kq = mid rồi gán hi = mid - 1 để tìm tiếp bên trái xem có vị trí nào sớm hơn không!",
+        "lo, hi, kq = 0, len(a) - 1, -1\nwhile lo <= hi:\n    mid = (lo + hi) // 2\n    if a[mid] == x:\n        kq = mid\n        hi = mid - 1\n    elif a[mid] < x:\n        lo = mid + 1\n    else:\n        hi = mid - 1\nprint(kq)",
+        "Đây là kỹ thuật tìm kiếm nhị phân biên trái (lower bound) cực hay trong thi HSG!"
+      ],
+      "solutionCode": "a = list(map(int, input().split()))\nx = int(input())\nlo, hi = 0, len(a) - 1\nkq = -1\nwhile lo <= hi:\n    mid = (lo + hi) // 2\n    if a[mid] == x:\n        kq = mid\n        hi = mid - 1\n    elif a[mid] < x:\n        lo = mid + 1\n    else:\n        hi = mid - 1\nprint(kq)",
+      "solutionExplanation": "Lưu tạm kq = mid và tiếp tục tìm sang trái đảm bảo tìm đúng chỉ số nhỏ nhất."
+    },
+    {
+      "id": "sl-81-1",
+      "level": "sua-loi",
+      "title": "Sửa lỗi lo < hi bỏ sót phần tử duy nhất",
+      "prompt": "Code tìm kiếm nhị phân dưới dùng `while lo < hi:` nên sai khi phần tử ở biên hoặc dãy 1 phần tử! Hãy sửa lại cho đúng.",
+      "starterCode": "a = list(map(int, input().split()))\nx = int(input())\nlo, hi, kq = 0, len(a) - 1, -1\nwhile lo < hi:\n    mid = (lo + hi) // 2\n    if a[mid] == x:\n        kq = mid\n        break\n    elif a[mid] < x:\n        lo = mid + 1\n    else:\n        hi = mid - 1\nprint(kq)\n",
+      "sampleInput": "7\n7",
+      "tests": [
+        {
+          "input": "7\n7",
+          "expected": "0",
+          "description": "Biên: 1 phần tử (code cũ in sai -1!)"
+        },
+        {
+          "input": "1 3 5 7 9\n9",
+          "expected": "4",
+          "description": "Biên phải cuối dãy"
+        },
+        {
+          "input": "1 3 5 7 9\n4",
+          "expected": "-1",
+          "description": "Không có"
+        }
+      ],
+      "hints": [
+        "Đổi while lo < hi: thành while lo <= hi:.",
+        "while lo <= hi:",
+        "Dấu = đảm bảo kiểm tra cả khi lo == hi."
+      ],
+      "solutionCode": "a = list(map(int, input().split()))\nx = int(input())\nlo, hi, kq = 0, len(a) - 1, -1\nwhile lo <= hi:\n    mid = (lo + hi) // 2\n    if a[mid] == x:\n        kq = mid\n        break\n    elif a[mid] < x:\n        lo = mid + 1\n    else:\n        hi = mid - 1\nprint(kq)",
+      "solutionExplanation": "Điều kiện chuẩn là lo <= hi."
+    },
+    {
+      "id": "ht-81-1",
+      "level": "hoan-thien",
+      "title": "Hoàn thiện tìm vị trí CUỐI CÙNG của x",
+      "prompt": "Dòng 1 nhập dãy tăng dần (có thể trùng). Dòng 2 nhập x. Hoàn thiện tìm kiếm nhị phân để tìm chỉ số xuất hiện CUỐI CÙNG (lớn nhất) của x, không có in -1.",
+      "starterCode": "a = list(map(int, input().split()))\nx = int(input())\nlo, hi, kq = 0, len(a) - 1, -1\nwhile lo <= hi:\n    mid = (lo + hi) // 2\n    if a[mid] == x:\n        # TODO: lưu kq và đẩy tìm tiếp sang phải!\n        pass\n    elif a[mid] < x:\n        lo = mid + 1\n    else:\n        hi = mid - 1\nprint(kq)\n",
+      "sampleInput": "1 2 2 2 5\n2",
+      "tests": [
+        {
+          "input": "1 2 2 2 5\n2",
+          "expected": "3",
+          "description": "Vị trí cuối của số 2 là 3"
+        },
+        {
+          "input": "4 4 4\n4",
+          "expected": "2",
+          "description": "Biên: toàn bộ bằng 4 -> 2"
+        },
+        {
+          "input": "1 3 5\n2",
+          "expected": "-1",
+          "description": "Không có"
+        }
+      ],
+      "hints": [
+        "Lưu kq = mid rồi đặt lo = mid + 1 để tìm tiếp về bên phải!",
+        "kq = mid\nlo = mid + 1",
+        "Đối xứng với bài tìm vị trí đầu tiên!"
+      ],
+      "solutionCode": "a = list(map(int, input().split()))\nx = int(input())\nlo, hi, kq = 0, len(a) - 1, -1\nwhile lo <= hi:\n    mid = (lo + hi) // 2\n    if a[mid] == x:\n        kq = mid\n        lo = mid + 1\n    elif a[mid] < x:\n        lo = mid + 1\n    else:\n        hi = mid - 1\nprint(kq)",
+      "solutionExplanation": "Lưu kq và thu hẹp về nửa phải tìm biên trên."
+    },
+    {
+      "id": "tt-81-1",
+      "level": "nang-cao",
+      "title": "Thử thách: Đếm số lần xuất hiện của x bằng tìm kiếm nhị phân",
+      "prompt": "Dòng 1 nhập dãy số tăng dần. Dòng 2 nhập x. Dùng tìm vị trí đầu tiên và vị trí cuối cùng của x (tìm kiếm nhị phân) để in ra số lần xuất hiện của x.",
+      "starterCode": "a = list(map(int, input().split()))\nx = int(input())\n",
+      "sampleInput": "1 2 2 2 2 5 7\n2",
+      "tests": [
+        {
+          "input": "1 2 2 2 2 5 7\n2",
+          "expected": "4",
+          "description": "4 số 2"
+        },
+        {
+          "input": "1 3 5\n2",
+          "expected": "0",
+          "description": "Biên: 0 lần"
+        },
+        {
+          "input": "9\n9",
+          "expected": "1",
+          "description": "Biên: 1 phần tử"
+        }
+      ],
+      "hints": [
+        "Tìm first và last bằng nhị phân; nếu first == -1 in 0, ngược lại in last - first + 1!",
+        "def tim(a, x, dau):\n    lo, hi, kq = 0, len(a) - 1, -1\n    while lo <= hi:\n        m = (lo + hi) // 2\n        if a[m] == x:\n            kq = m\n            if dau: hi = m - 1\n            else: lo = m + 1\n        elif a[m] < x: lo = m + 1\n        else: hi = m - 1\n    return kq",
+        "Chỉ tốn O(log n) kể cả khi dãy có hàng triệu số!"
+      ],
+      "solutionCode": "def tim(a, x, dau):\n    lo, hi, kq = 0, len(a) - 1, -1\n    while lo <= hi:\n        m = (lo + hi) // 2\n        if a[m] == x:\n            kq = m\n            if dau:\n                hi = m - 1\n            else:\n                lo = m + 1\n        elif a[m] < x:\n            lo = m + 1\n        else:\n            hi = m - 1\n    return kq\n\na = list(map(int, input().split()))\nx = int(input())\nf = tim(a, x, True)\nif f == -1:\n    print(0)\nelse:\n    print(tim(a, x, False) - f + 1)",
+      "solutionExplanation": "Đếm tần suất trong dãy đã xếp bằng O(log n)."
+    }
+  ],
+  "summary": {
+    "keyCards": [
+      {
+        "title": "Tuần tự",
+        "content": "Chạy trên mọi dãy, tối đa n bước."
+      },
+      {
+        "title": "Nhị phân",
+        "content": "Cần dãy đã sắp xếp, chỉ tốn ~log2(n) bước."
+      },
+      {
+        "title": "Vị trí đầu tiên",
+        "content": "Gặp a[mid] == x thì lưu kq = mid và đẩy hi = mid - 1."
+      }
+    ],
+    "selfCheck": [
+      {
+        "question": "Tìm kiếm nhị phân dùng được cho dãy [9, 2, 7, 1] chưa sắp xếp không?",
+        "options": [
+          "Được",
+          "Không được",
+          "Chỉ khi tìm số 1",
+          "Luôn được"
+        ],
+        "answerIndex": 1,
+        "explanation": "Phải sắp xếp trước khi tìm kiếm nhị phân."
+      },
+      {
+        "question": "Trong tìm kiếm nhị phân, nếu a[mid] < x thì cập nhật gì?",
+        "options": [
+          "lo = mid + 1",
+          "hi = mid - 1",
+          "lo = mid - 1",
+          "Dừng luôn"
+        ],
+        "answerIndex": 0,
+        "explanation": "x nằm bên phải mid nên dịch lo sang mid + 1."
+      },
+      {
+        "question": "Vì sao điều kiện vòng lặp là lo <= hi thay vì lo < hi?",
+        "options": [
+          "Để không bỏ sót trường hợp đoạn còn đúng 1 phần tử (lo == hi)",
+          "Cho đẹp",
+          "Không có sự khác biệt",
+          "Bắt buộc bởi Python"
+        ],
+        "answerIndex": 0,
+        "explanation": "Khi lo == hi vẫn còn 1 phần tử chưa kiểm tra."
+      },
+      {
+        "question": "Tìm kiếm tuần tự trả về gì khi không thấy x?",
+        "options": [
+          "0",
+          "-1 (theo quy ước phổ biến)",
+          "len(a)",
+          "1"
+        ],
+        "answerIndex": 1,
+        "explanation": "Quy ước -1 vì chỉ số hợp lệ luôn >= 0."
+      },
+      {
+        "question": "Số bước tìm kiếm nhị phân trên 64 phần tử tối đa khoảng mấy?",
+        "options": [
+          "7",
+          "32",
+          "64",
+          "16"
+        ],
+        "answerIndex": 0,
+        "explanation": "2^6 = 64 nên chỉ cần tối đa 7 bước."
+      }
+    ]
+  }
+}

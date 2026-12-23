@@ -1,0 +1,457 @@
+{
+  "id": "5.4",
+  "chapterId": "chuong-05",
+  "chapterTitle": "Chương 5. Danh sách và các cấu trúc dữ liệu",
+  "order": 19,
+  "kind": "lesson",
+  "title": "Bài 5.4. Tuple, set và dictionary",
+  "subtitle": "Tuple bất biến, set không trùng, dict khóa–giá trị và khi nào dùng loại nào",
+  "estimatedMinutes": 25,
+  "warmup": {
+    "story": "Cho một tập hợp (set) các số: s = {1, 2, 2, 3, 3, 3}.",
+    "code": "s = {1, 2, 2, 3, 3, 3}\nprint(len(s))",
+    "question": "Màn hình in ra số nào?",
+    "options": [
+      "6",
+      "3",
+      "2",
+      "Báo lỗi"
+    ],
+    "answerIndex": 1,
+    "explanation": "Set (tập hợp) TỰ ĐỘNG loại bỏ mọi phần tử trùng lặp, nên s chỉ còn {1, 2, 3} có độ dài là 3!"
+  },
+  "theory": [
+    {
+      "heading": "Chọn đúng cấu trúc dữ liệu cho từng bài toán",
+      "paragraphs": [
+        "Tuple (bộ) dùng ngoặc tròn (...): giống list nhưng KHÔNG sửa đổi được — rất hợp lưu tọa độ (x, y) hay ngày tháng cố định.",
+        "Set (tập hợp) dùng ngoặc nhọn {...}: KHÔNG chứa phần tử trùng lặp và kiểm tra x in s cực nhanh! (Tập rỗng viết set(), KHÔNG viết {} vì {} là dict rỗng!).",
+        "Dictionary (từ điển, dict) dùng cặp khóa: giá trị {key: value}: giống tủ thẻ thư viện, tra cứu cực nhanh theo tên khóa!"
+      ],
+      "syntax": {
+        "title": "Tuple, Set và Dictionary trong Python",
+        "code": "toa_do = (10, 20)                  # tuple (bất biến)\nso_khac_nhau = {1, 2, 3}           # set (không trùng)\ndanh_ba = {\"An\": \"0901\", \"Lan\": \"0988\"}\nprint(danh_ba.get(\"Minh\", \"Chua co\"))",
+        "caption": "Dùng .get(key, mac_dinh) để tra từ điển an toàn không bị KeyError!"
+      },
+      "remember": [
+        "tuple (): có thứ tự, không đổi. set {}: không trùng, không thứ tự.",
+        "dict {k: v}: lưu cặp khóa–giá trị, khóa không trùng.",
+        "set rỗng là set(), còn {} là dict rỗng."
+      ],
+      "understand": [
+        "Đếm tần suất ký tự/từ bằng dict: dem[ch] = dem.get(ch, 0) + 1 cực kỳ gọn và nhanh!"
+      ],
+      "commonMistakes": [
+        {
+          "wrong": "s = {} # tưởng là set rỗng",
+          "right": "s = set()",
+          "reason": "{} luôn tạo dict rỗng, gọi s.add() sẽ báo lỗi!"
+        }
+      ],
+      "glossary": [
+        {
+          "term": "Tuple",
+          "vietnamese": "Bộ giá trị",
+          "note": "Dãy phần tử bất biến đặt trong ()."
+        },
+        {
+          "term": "Set",
+          "vietnamese": "Tập hợp",
+          "note": "Tập các phần tử duy nhất (không trùng)."
+        },
+        {
+          "term": "Dictionary (dict)",
+          "vietnamese": "Từ điển",
+          "note": "Lưu dữ liệu dạng khóa : giá trị."
+        }
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "id": "ex-54-1",
+      "title": "Danh bạ điện thoại bằng dict",
+      "description": "Thêm, tra cứu an toàn và duyệt cặp khóa–giá trị.",
+      "code": "db = {\"An\": \"0901\", \"Lan\": \"0988\"}\ndb[\"Minh\"] = \"0977\"\nfor ten, sdt in db.items():\n    print(ten, \"->\", sdt)",
+      "lineExplanations": [
+        {
+          "line": 2,
+          "text": "Thêm khóa mới 'Minh' vào từ điển."
+        },
+        {
+          "line": 3,
+          "text": ".items() duyệt đồng thời cả khóa và giá trị."
+        }
+      ]
+    },
+    {
+      "id": "ex-54-2",
+      "title": "Đếm số lần xuất hiện của từng ký tự",
+      "description": "Mẫu lập trình cực hay dùng dict.get().",
+      "code": "s = \"banana\"\ndem = {}\nfor ch in s:\n    dem[ch] = dem.get(ch, 0) + 1\nprint(dem)",
+      "lineExplanations": [
+        {
+          "line": 4,
+          "text": "Nếu ch chưa có trong dem thì lấy 0 rồi cộng 1."
+        }
+      ]
+    }
+  ],
+  "scene": {
+    "type": "cabinetMachine",
+    "variant": "cabinet",
+    "title": "Tủ thẻ thư viện (Dictionary)",
+    "description": "Nhập tên khóa để xem ngăn tủ tương ứng mở ngay ra giá trị của khóa đó!",
+    "syncedCode": "danh_ba = {\"An\": \"0901-234\", \"Bình\": \"0912-567\", \"Lan\": \"0988-999\"}\nprint(danh_ba.get(\"Lan\"))",
+    "customInput": {
+      "label": "Thử tra tên trong danh bạ (An, Bình, Lan, Minh hoặc tên khác):",
+      "placeholder": "Lan",
+      "defaultValue": "Lan",
+      "hint": "Thử nhập 'An' hoặc 'Nam' để xem .get() phản hồi ra sao."
+    },
+    "params": {}
+  },
+  "applyExercises": [
+    {
+      "id": "ad-54-1",
+      "type": "mcq",
+      "prompt": "Để lưu danh bạ gồm Tên → Số điện thoại, cấu trúc nào phù hợp NHẤT?",
+      "options": [
+        "tuple",
+        "set",
+        "dict",
+        "int"
+      ],
+      "answerIndex": 2,
+      "hints": [
+        "Cần tra cứu giá trị theo tên khóa."
+      ],
+      "explanation": "dict lưu trực tiếp cặp khóa (tên) → giá trị (số điện thoại)."
+    },
+    {
+      "id": "ad-54-2",
+      "type": "mcq",
+      "prompt": "Để tạo một tập hợp (set) rỗng, viết thế nào?",
+      "options": [
+        "{}",
+        "[]",
+        "set()",
+        "()"
+      ],
+      "answerIndex": 2,
+      "hints": [
+        "{} là dict rỗng rồi!"
+      ],
+      "explanation": "Phải dùng set() để tạo tập hợp rỗng."
+    },
+    {
+      "id": "ad-54-3",
+      "type": "predict",
+      "prompt": "len(set([1, 2, 1, 3, 2])) bằng mấy?",
+      "acceptedAnswers": [
+        "3"
+      ],
+      "placeholder": "Nhập số...",
+      "hints": [
+        "set bỏ hết phần tử lặp nên chỉ còn 1, 2, 3."
+      ],
+      "explanation": "Có 3 giá trị khác nhau."
+    },
+    {
+      "id": "ad-54-4",
+      "type": "predict",
+      "prompt": "Cho d = {\"x\": 10}. Kết quả của d.get(\"y\", 0) là mấy?",
+      "acceptedAnswers": [
+        "0"
+      ],
+      "placeholder": "Nhập số...",
+      "hints": [
+        "Không có khóa 'y' nên trả về giá trị mặc định 0."
+      ],
+      "explanation": "d.get('y', 0) trả về 0 mà không gây KeyError."
+    },
+    {
+      "id": "ad-54-5",
+      "type": "mcq",
+      "prompt": "Toán tử nào lấy HỢP (tất cả phần tử của cả hai tập) của 2 set s1 và s2?",
+      "options": [
+        "s1 | s2",
+        "s1 & s2",
+        "s1 - s2",
+        "s1 / s2"
+      ],
+      "answerIndex": 0,
+      "hints": [
+        "Dấu gạch đứng |."
+      ],
+      "explanation": "s1 | s2 là hợp, s1 & s2 là giao, s1 - s2 là hiệu."
+    }
+  ],
+  "codingExercises": [
+    {
+      "id": "lt-54-1",
+      "level": "luyen-tap",
+      "title": "Đếm số lần xuất hiện của từng ký tự",
+      "prompt": "Nhập một chuỗi s (không dấu cách). Dùng dict đếm số lần xuất hiện của mỗi ký tự, rồi in theo thứ tự bảng chữ cái của ký tự, mỗi dòng: <ky_tu> <so_lan>.",
+      "starterCode": "s = input()\ndem = {}\n",
+      "sampleInput": "banana",
+      "tests": [
+        {
+          "input": "banana",
+          "expected": "a 3\nb 1\nn 2",
+          "description": "Chuỗi banana"
+        },
+        {
+          "input": "zzz",
+          "expected": "z 3",
+          "description": "Biên: 1 ký tự lặp"
+        },
+        {
+          "input": "cab",
+          "expected": "a 1\nb 1\nc 1",
+          "description": "Sắp đúng thứ tự a, b, c"
+        }
+      ],
+      "hints": [
+        "Đếm bằng dem[ch] = dem.get(ch, 0) + 1, sau đó duyệt sorted(dem.keys()).",
+        "for ch in s:\n    dem[ch] = dem.get(ch, 0) + 1\nfor k in sorted(dem):\n    print(k, dem[k])",
+        "sorted(dem) trả về danh sách các khóa đã sắp theo bảng chữ cái."
+      ],
+      "solutionCode": "s = input()\ndem = {}\nfor ch in s:\n    dem[ch] = dem.get(ch, 0) + 1\nfor k in sorted(dem):\n    print(k, dem[k])",
+      "solutionExplanation": "Dùng dict đếm tần suất và sorted() để in kết quả gọn theo thứ tự."
+    },
+    {
+      "id": "lt-54-2",
+      "level": "luyen-tap",
+      "title": "Đếm số giá trị khác nhau bằng set",
+      "prompt": "Nhập 1 dòng các số nguyên cách nhau bởi dấu cách. Dùng set để in ra có bao nhiêu số khác nhau.",
+      "starterCode": "a = list(map(int, input().split()))\n",
+      "sampleInput": "5 2 5 8 2 1",
+      "tests": [
+        {
+          "input": "5 2 5 8 2 1",
+          "expected": "4",
+          "description": "4 số khác nhau: 1,2,5,8"
+        },
+        {
+          "input": "9 9 9 9",
+          "expected": "1",
+          "description": "Biên: tất cả giống nhau"
+        },
+        {
+          "input": "-1 0 1",
+          "expected": "3",
+          "description": "3 số khác nhau"
+        }
+      ],
+      "hints": [
+        "Chuyển list a thành set(a) rồi lấy len().",
+        "print(len(set(a)))",
+        "Chỉ đúng 1 dòng nhờ sức mạnh của set!"
+      ],
+      "solutionCode": "a = list(map(int, input().split()))\nprint(len(set(a)))",
+      "solutionExplanation": "set(a) loại bỏ mọi phần tử trùng, len() đếm số lượng còn lại."
+    },
+    {
+      "id": "nc-54-1",
+      "level": "nang-cao",
+      "title": "Từ điển Anh – Việt mini (Thêm, Xóa, Tra)",
+      "prompt": "Dòng 1 nhập số lệnh q. Tiếp theo q dòng, mỗi dòng là một lệnh:\n- ADD <anh> <viet>: thêm/cập nhật từ\n- DEL <anh>: xóa từ nếu có\n- FIND <anh>: in nghĩa tiếng Việt, nếu chưa có in 'KHONG THAY'",
+      "starterCode": "q = int(input())\ntd = {}\n# Xử lý lần lượt q lệnh\n",
+      "sampleInput": "4\nADD cat meo\nADD dog cho\nFIND cat\nDEL cat",
+      "tests": [
+        {
+          "input": "5\nADD cat meo\nFIND cat\nDEL cat\nFIND cat\nADD book sach",
+          "expected": "meo\nKHONG THAY",
+          "description": "Thêm, tra, xóa, tra lại"
+        },
+        {
+          "input": "3\nADD sun mat_troi\nADD sun ong_troi\nFIND sun",
+          "expected": "ong_troi",
+          "description": "Cập nhật nghĩa mới"
+        },
+        {
+          "input": "2\nDEL ghost\nFIND ghost",
+          "expected": "KHONG THAY",
+          "description": "Biên: xóa từ chưa có không bị lỗi"
+        }
+      ],
+      "hints": [
+        "Tách mỗi dòng bằng parts = input().split().",
+        "if parts[0] == \"ADD\": td[parts[1]] = parts[2]\nelif parts[0] == \"DEL\": td.pop(parts[1], None)\nelif parts[0] == \"FIND\": print(td.get(parts[1], \"KHONG THAY\"))",
+        "td.pop(key, None) giúp xóa an toàn kể cả khi khóa không tồn tại!"
+      ],
+      "solutionCode": "q = int(input())\ntd = {}\nfor _ in range(q):\n    parts = input().split()\n    cmd = parts[0]\n    if cmd == \"ADD\":\n        td[parts[1]] = parts[2]\n    elif cmd == \"DEL\":\n        td.pop(parts[1], None)\n    elif cmd == \"FIND\":\n        print(td.get(parts[1], \"KHONG THAY\"))",
+      "solutionExplanation": "Dùng dict kết hợp .pop(k, None) và .get(k, default) để không bao giờ bị KeyError."
+    },
+    {
+      "id": "sl-54-1",
+      "level": "sua-loi",
+      "title": "Sửa lỗi KeyError khi tra từ điển",
+      "prompt": "Code dưới báo KeyError khi khóa k không có trong dict! Hãy sửa dùng .get() để in 0 nếu tên không có trong danh sách điểm.",
+      "starterCode": "diem = {\"An\": 9, \"Binh\": 8, \"Lan\": 10}\nten = input().strip()\nprint(diem[ten])\n",
+      "sampleInput": "Minh",
+      "tests": [
+        {
+          "input": "An",
+          "expected": "9",
+          "description": "Có trong dict"
+        },
+        {
+          "input": "Minh",
+          "expected": "0",
+          "description": "Không có -> in 0"
+        },
+        {
+          "input": "Lan",
+          "expected": "10",
+          "description": "Có trong dict"
+        }
+      ],
+      "hints": [
+        "Dùng diem.get(ten, 0).",
+        "print(diem.get(ten, 0))",
+        ".get() tránh hoàn toàn lỗi KeyError."
+      ],
+      "solutionCode": "diem = {\"An\": 9, \"Binh\": 8, \"Lan\": 10}\nten = input().strip()\nprint(diem.get(ten, 0))",
+      "solutionExplanation": "Tra cứu dict an toàn bằng .get()."
+    },
+    {
+      "id": "ht-54-1",
+      "level": "hoan-thien",
+      "title": "Hoàn thiện tìm phần tử chung của 2 dãy bằng set",
+      "prompt": "Nhập 2 dòng số nguyên. Dùng set tìm các số xuất hiện ở CẢ HAI dòng, in theo thứ tự tăng dần cách nhau bởi dấu cách (nếu không có in KHONG).",
+      "starterCode": "s1 = set(map(int, input().split()))\ns2 = set(map(int, input().split()))\n# TODO: lấy giao s1 & s2 rồi sắp xếp\n",
+      "sampleInput": "1 2 3 4\n3 4 5 6",
+      "tests": [
+        {
+          "input": "1 2 3 4\n3 4 5 6",
+          "expected": "3 4",
+          "description": "Chung 3 và 4"
+        },
+        {
+          "input": "1 2\n3 4",
+          "expected": "KHONG",
+          "description": "Biên: không có số chung"
+        },
+        {
+          "input": "5 5 1\n1 5",
+          "expected": "1 5",
+          "description": "Có phần tử lặp"
+        }
+      ],
+      "hints": [
+        "chung = sorted(s1 & s2).",
+        "chung = sorted(s1 & s2)\nprint(*chung) if chung else print(\"KHONG\")",
+        "Phép giao & trên set cực nhanh."
+      ],
+      "solutionCode": "s1 = set(map(int, input().split()))\ns2 = set(map(int, input().split()))\nchung = sorted(s1 & s2)\nif chung:\n    print(*chung)\nelse:\n    print(\"KHONG\")",
+      "solutionExplanation": "Dùng giao hai tập hợp s1 & s2."
+    },
+    {
+      "id": "tt-54-1",
+      "level": "nang-cao",
+      "title": "Thử thách: Đếm tần suất từ trong câu",
+      "prompt": "Nhập 1 câu tiếng Anh (không phân biệt hoa–thường). Dùng dict đếm số lần xuất hiện của từng từ rồi in theo thứ tự A–Z: '<tu> <so_lan>'.",
+      "starterCode": "words = input().lower().split()\n",
+      "sampleInput": "Cat dog cat BIRD dog cat",
+      "tests": [
+        {
+          "input": "Cat dog cat BIRD dog cat",
+          "expected": "bird 1\ncat 3\ndog 2",
+          "description": "Không phân biệt hoa thường"
+        },
+        {
+          "input": "hi",
+          "expected": "hi 1",
+          "description": "Biên: 1 từ"
+        },
+        {
+          "input": "a b a b",
+          "expected": "a 2\nb 2",
+          "description": "Tần suất bằng nhau"
+        }
+      ],
+      "hints": [
+        "Dùng dict dem[w] = dem.get(w, 0) + 1 rồi duyệt sorted(dem).",
+        "dem = {}\nfor w in words:\n    dem[w] = dem.get(w, 0) + 1\nfor k in sorted(dem):\n    print(k, dem[k])",
+        "Ứng dụng dict xử lý văn bản thực tế."
+      ],
+      "solutionCode": "words = input().lower().split()\ndem = {}\nfor w in words:\n    dem[w] = dem.get(w, 0) + 1\nfor k in sorted(dem):\n    print(k, dem[k])",
+      "solutionExplanation": "Chuẩn hóa chữ thường rồi đếm tần suất bằng dict."
+    }
+  ],
+  "summary": {
+    "keyCards": [
+      {
+        "title": "Tuple ()",
+        "content": "Cố định, bất biến — dùng cho bộ giá trị không đổi."
+      },
+      {
+        "title": "Set {}",
+        "content": "Không trùng lặp, kiểm tra phần tử cực nhanh."
+      },
+      {
+        "title": "Dict {k: v}",
+        "content": "Lưu khóa–giá trị; dùng .get() để tra an toàn."
+      }
+    ],
+    "selfCheck": [
+      {
+        "question": "Cấu trúc nào KHÔNG cho sửa phần tử bên trong?",
+        "options": [
+          "list",
+          "dict",
+          "tuple",
+          "set"
+        ],
+        "answerIndex": 2,
+        "explanation": "tuple là bất biến."
+      },
+      {
+        "question": "Tra khóa không tồn tại bằng d[k] gây lỗi gì?",
+        "options": [
+          "IndexError",
+          "KeyError",
+          "NameError",
+          "ValueError"
+        ],
+        "answerIndex": 1,
+        "explanation": "Truy cập khóa thiếu gây KeyError (dùng d.get(k) sẽ không lỗi)."
+      },
+      {
+        "question": "d = {'a': 1}; d['b'] = 2 thì len(d) bằng mấy?",
+        "options": [
+          "1",
+          "2",
+          "3",
+          "Lỗi"
+        ],
+        "answerIndex": 1,
+        "explanation": "d có 2 cặp khóa–giá trị."
+      },
+      {
+        "question": "Phép giao của hai tập hợp {1, 2, 3} & {2, 3, 4} là?",
+        "options": [
+          "{2, 3}",
+          "{1, 4}",
+          "{1, 2, 3, 4}",
+          "{}"
+        ],
+        "answerIndex": 0,
+        "explanation": "Giao & lấy các phần tử chung."
+      },
+      {
+        "question": "Kiểu của x = {} là gì?",
+        "options": [
+          "set",
+          "dict",
+          "list",
+          "tuple"
+        ],
+        "answerIndex": 1,
+        "explanation": "{} là dictionary rỗng."
+      }
+    ]
+  }
+}

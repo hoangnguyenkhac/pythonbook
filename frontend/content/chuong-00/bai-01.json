@@ -1,0 +1,489 @@
+{
+  "id": "0.1",
+  "chapterId": "chuong-00",
+  "chapterTitle": "Chương 0. Làm quen với lập trình",
+  "order": 1,
+  "kind": "lesson",
+  "title": "Bài 0.1. Lập trình và thuật toán là gì",
+  "subtitle": "Hiểu máy tính nghĩ như thế nào và cách viết các bước rõ ràng",
+  "estimatedMinutes": 15,
+  "warmup": {
+    "story": "Bạn nhờ một chú robot pha giúp tô mì gói. Bạn chỉ nói ngắn gọn: 'Cho mì vào tô rồi đổ nước vào!'. Chú robot cầm nguyên cả gói mì chưa bóc thả vào tô và đổ nước lạnh!",
+    "question": "Vì sao chú robot lại làm sai ý bạn?",
+    "options": [
+      "Vì robot cố tình trêu chọc bạn",
+      "Vì máy tính chỉ làm đúng từng lệnh rõ ràng, không tự đoán ý",
+      "Vì robot không thích ăn mì gói",
+      "Vì chưa cắm điện cho robot"
+    ],
+    "answerIndex": 1,
+    "explanation": "Máy tính rất nhanh nhưng không có 'ý hiểu ngầm' như con người. Mọi bước đều phải chỉ dẫn cụ thể, đúng thứ tự và có điểm dừng!"
+  },
+  "theory": [
+    {
+      "heading": "Chương trình và Thuật toán là gì?",
+      "paragraphs": [
+        "Khi giải một việc hằng ngày như pha mì hay đánh răng, em làm theo một dãy các bước có thứ tự. Trong Tin học, dãy các bước rõ ràng và có kết thúc để giải quyết một bài toán gọi là thuật toán (algorithm).",
+        "Khi em viết thuật toán đó bằng ngôn ngữ mà máy tính hiểu được (như Python), ta có một chương trình (program). Người viết chương trình là lập trình viên."
+      ],
+      "syntax": {
+        "title": "Thuật toán pha mì gói (viết bằng lời)",
+        "code": "Bước 1: Xé vỏ gói mì và các gói gia vị.\nBước 2: Cho vắt mì và gia vị vào tô.\nBước 3: Đổ nước sôi ngập vắt mì.\nBước 4: Đậy nắp và chờ 3 phút.\nBước 5: Mở nắp, trộn đều và kết thúc.",
+        "caption": "Mỗi bước chỉ làm một việc rõ ràng và sau Bước 5 thuật toán dừng lại."
+      },
+      "remember": [
+        "Thuật toán (algorithm) gồm các bước rõ ràng, đúng thứ tự và phải có kết thúc.",
+        "Chương trình (program) là dãy lệnh viết cho máy tính thực hiện.",
+        "Máy tính luôn làm đúng theo lệnh từ trên xuống dưới, không tự suy đoán."
+      ],
+      "understand": [
+        "Cùng một bài toán có thể có nhiều thuật toán khác nhau: có cách chậm, có cách thông minh và nhanh hơn.",
+        "Nếu đảo sai thứ tự bước (ví dụ đổ nước sôi trước khi xé gói mì), kết quả sẽ sai ngay."
+      ],
+      "commonMistakes": [
+        {
+          "wrong": "Nói chung chung: 'Nấu mì cho ngon'",
+          "right": "Nêu rõ từng bước: đun nước sôi, cho mì vào, chờ 3 phút",
+          "reason": "Máy tính không hiểu từ mơ hồ như 'cho ngon' hay 'một chút'."
+        }
+      ],
+      "glossary": [
+        {
+          "term": "Program",
+          "vietnamese": "Chương trình",
+          "note": "Tập hợp các câu lệnh giao cho máy tính."
+        },
+        {
+          "term": "Algorithm",
+          "vietnamese": "Thuật toán",
+          "note": "Trình tự các bước rõ ràng, hữu hạn để giải bài toán."
+        },
+        {
+          "term": "Input / Output",
+          "vietnamese": "Đầu vào / Đầu ra",
+          "note": "Dữ liệu đưa vào và kết quả thu được."
+        }
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "id": "ex-01-1",
+      "title": "Thuật toán đổi sang lệnh Python đơn giản",
+      "description": "Máy tính in từng bước pha mì theo đúng thứ tự từ trên xuống.",
+      "code": "print(\"Bước 1: Xé gói mì\")\nprint(\"Bước 2: Cho mì vào tô\")\nprint(\"Bước 3: Rót nước sôi\")\nprint(\"Bước 4: Chờ 3 phút\")\nprint(\"Bước 5: Thưởng thức!\")",
+      "lineExplanations": [
+        {
+          "line": 1,
+          "text": "Thực hiện lệnh đầu tiên: in Bước 1."
+        },
+        {
+          "line": 2,
+          "text": "Xong dòng 1 mới chạy sang dòng 2."
+        },
+        {
+          "line": 3,
+          "text": "Tiếp tục thực hiện Bước 3."
+        },
+        {
+          "line": 4,
+          "text": "Thực hiện Bước 4."
+        },
+        {
+          "line": 5,
+          "text": "Thực hiện bước cuối rồi dừng chương trình."
+        }
+      ]
+    },
+    {
+      "id": "ex-01-2",
+      "title": "Thuật toán tìm số lớn nhất trong 3 số",
+      "description": "Giả sử số đầu tiên là lớn nhất, rồi so lần lượt với hai số còn lại.",
+      "code": "a = 7\nb = 12\nc = 9\nlon_nhat = a\nif b > lon_nhat:\n    lon_nhat = b\nif c > lon_nhat:\n    lon_nhat = c\nprint(lon_nhat)",
+      "lineExplanations": [
+        {
+          "line": 1,
+          "text": "Ba số cần so sánh là 7, 12, 9."
+        },
+        {
+          "line": 4,
+          "text": "Tạm coi a (7) là số lớn nhất."
+        },
+        {
+          "line": 5,
+          "text": "Vì 12 > 7 nên cập nhật số lớn nhất thành 12."
+        },
+        {
+          "line": 7,
+          "text": "Kiểm tra 9 > 12 (sai) nên giữ nguyên 12."
+        },
+        {
+          "line": 9,
+          "text": "In ra kết quả 12."
+        }
+      ]
+    }
+  ],
+  "scene": {
+    "type": "robotCards",
+    "variant": "cards",
+    "title": "Robot làm theo từng thẻ lệnh trên bàn",
+    "description": "Quan sát robot thực hiện từng thẻ lệnh đúng thứ tự từ trái sang phải.",
+    "syncedCode": "print(\"1. Mở gói mì\")\nprint(\"2. Cho mì vào tô\")\nprint(\"3. Rót nước sôi\")\nprint(\"4. Đậy nắp 3 phút\")\nprint(\"5. Thưởng thức!\")",
+    "customInput": {
+      "label": "Thử tự viết các thẻ lệnh (ngăn cách bằng dấu |):",
+      "placeholder": "Lấy bàn chải | Bôi kem | Chải răng | Súc miệng",
+      "defaultValue": "Mở gói mì | Cho mì vào tô | Rót nước sôi | Đậy nắp 3 phút | Thưởng thức!",
+      "hint": "Gõ 2–6 bước ngắn, ngăn cách bằng dấu | rồi bấm Thử ngay."
+    },
+    "params": {}
+  },
+  "applyExercises": [
+    {
+      "id": "ad-01-1",
+      "type": "mcq",
+      "prompt": "Thứ tự ĐÚNG nhất cho thuật toán đánh răng buổi sáng là gì?",
+      "options": [
+        "Chải răng → Bôi kem đánh răng → Súc miệng",
+        "Lấy bàn chải → Bôi kem → Chải răng → Súc miệng → Rửa bàn chải",
+        "Súc miệng → Rửa bàn chải → Bôi kem",
+        "Bôi kem → Súc miệng → Lấy bàn chải"
+      ],
+      "answerIndex": 1,
+      "hints": [
+        "Em phải có bàn chải và kem trước khi chải răng.",
+        "Sau khi chải xong mới súc miệng và rửa sạch bàn chải."
+      ],
+      "explanation": "Thứ tự các bước rất quan trọng trong thuật toán: chuẩn bị → thực hiện → kết thúc."
+    },
+    {
+      "id": "ad-01-2",
+      "type": "mcq",
+      "prompt": "Tính chất nào BẮT BUỘC phải có của một thuật toán?",
+      "options": [
+        "Phải dài hơn 100 bước",
+        "Phải có bước rõ ràng và kết thúc sau một số hữu hạn bước",
+        "Chỉ dùng được cho môn Toán",
+        "Máy tính tự nghĩ ra bước còn thiếu"
+      ],
+      "answerIndex": 1,
+      "hints": [
+        "Thuật toán chạy mãi không dừng có giải được bài toán không?"
+      ],
+      "explanation": "Thuật toán phải rõ ràng, chính xác và dừng lại sau hữu hạn bước."
+    },
+    {
+      "id": "ad-01-3",
+      "type": "fill",
+      "prompt": "Có 9 đồng xu giống hệt nhau, trong đó có 1 đồng xu nhẹ hơn. Dùng cân đĩa hai bên, ít nhất cần mấy lần cân để CHẮC CHẮN tìm ra đồng xu nhẹ? (Nhập một chữ số)",
+      "acceptedAnswers": [
+        "2"
+      ],
+      "placeholder": "Nhập số lần cân...",
+      "hints": [
+        "Đừng cân từng cặp 1-1! Hãy thử chia 9 đồng xu thành 3 nhóm bằng nhau.",
+        "Lần 1: cân nhóm 3 xu với nhóm 3 xu. Nhóm nào nhẹ hơn chứa xu giả (nếu bằng nhau thì xu giả ở nhóm 3 xu còn lại!).",
+        "Lần 2: trong nhóm 3 xu đó, cân 1 xu với 1 xu là tìm ra ngay!"
+      ],
+      "explanation": "Chỉ cần đúng 2 lần cân nhờ ý tưởng chia 3 nhóm — đây là ví dụ kinh điển về thuật toán thông minh!"
+    },
+    {
+      "id": "ad-01-4",
+      "type": "mcq",
+      "prompt": "Trong thuật toán nấu cơm, bước nào KHÔNG THỂ làm trước bước 'Vo gạo'?",
+      "options": [
+        "Đong gạo vào nồi",
+        "Bấm nút nấu chín",
+        "Lấy nồi",
+        "Rửa tay"
+      ],
+      "answerIndex": 1,
+      "hints": [
+        "Chưa vo gạo và đổ nước thì không thể bấm nấu chín."
+      ],
+      "explanation": "Thứ tự bước sai sẽ hỏng kết quả thuật toán."
+    },
+    {
+      "id": "ad-01-5",
+      "type": "mcq",
+      "prompt": "Đầu vào (Input) của thuật toán tính diện tích hình chữ nhật là gì?",
+      "options": [
+        "Diện tích",
+        "Chiều dài và chiều rộng",
+        "Tên học sinh",
+        "Màu sắc"
+      ],
+      "answerIndex": 1,
+      "hints": [
+        "Cần biết 2 kích thước nào để nhân với nhau?"
+      ],
+      "explanation": "Chiều dài và chiều rộng là dữ liệu đầu vào."
+    }
+  ],
+  "codingExercises": [
+    {
+      "id": "lt-01-1",
+      "level": "luyen-tap",
+      "title": "In 3 bước đánh răng đúng thứ tự",
+      "prompt": "Viết chương trình in ra đúng 3 dòng sau:\nBuoc 1: Boi kem\nBuoc 2: Chai rang\nBuoc 3: Suc mieng",
+      "starterCode": "# In 3 bước theo đúng thứ tự\nprint(\"Buoc 1: Boi kem\")\n",
+      "tests": [
+        {
+          "input": "",
+          "expected": "Buoc 1: Boi kem\nBuoc 2: Chai rang\nBuoc 3: Suc mieng",
+          "description": "In đúng 3 dòng không dấu"
+        },
+        {
+          "input": "",
+          "expected": "Buoc 1: Boi kem\nBuoc 2: Chai rang\nBuoc 3: Suc mieng",
+          "description": "Đúng thứ tự từ Bước 1 đến Bước 3"
+        },
+        {
+          "input": "",
+          "expected": "Buoc 1: Boi kem\nBuoc 2: Chai rang\nBuoc 3: Suc mieng",
+          "description": "Đúng chữ hoa/thường và khoảng trắng"
+        }
+      ],
+      "hints": [
+        "Mỗi dòng cần một lệnh print(\"...\").",
+        "print(\"Buoc 1: Boi kem\")\nprint(\"Buoc 2: ...\")\nprint(\"Buoc 3: ...\")",
+        "Dùng 3 lệnh print liên tiếp từ trên xuống dưới."
+      ],
+      "solutionCode": "print(\"Buoc 1: Boi kem\")\nprint(\"Buoc 2: Chai rang\")\nprint(\"Buoc 3: Suc mieng\")",
+      "solutionExplanation": "Python chạy tuần tự từng lệnh print từ dòng 1 đến dòng 3."
+    },
+    {
+      "id": "lt-01-2",
+      "level": "luyen-tap",
+      "title": "Thuật toán tìm số lớn nhất trong 3 số",
+      "prompt": "Viết chương trình nhập 3 số nguyên a, b, c (mỗi số trên 1 dòng) và in ra số lớn nhất. (Gợi ý: có thể dùng khung sẵn ở dưới).",
+      "starterCode": "a = int(input())\nb = int(input())\nc = int(input())\n# Tìm số lớn nhất trong a, b, c và in ra\n",
+      "sampleInput": "7\n12\n9",
+      "tests": [
+        {
+          "input": "7\n12\n9",
+          "expected": "12",
+          "description": "Số ở giữa lớn nhất"
+        },
+        {
+          "input": "20\n5\n5",
+          "expected": "20",
+          "description": "Số đầu lớn nhất"
+        },
+        {
+          "input": "-3\n-1\n-9",
+          "expected": "-1",
+          "description": "Trường hợp biên: cả 3 số âm"
+        }
+      ],
+      "hints": [
+        "Đặt lon_nhat = a, rồi so sánh với b và c.",
+        "lon_nhat = a\nif b > lon_nhat:\n    lon_nhat = b\nif c > lon_nhat:\n    lon_nhat = c\nprint(lon_nhat)",
+        "Giả sử số đầu lớn nhất rồi cập nhật dần giúp tìm chính xác cả với số âm."
+      ],
+      "solutionCode": "a = int(input())\nb = int(input())\nc = int(input())\nlon_nhat = a\nif b > lon_nhat:\n    lon_nhat = b\nif c > lon_nhat:\n    lon_nhat = c\nprint(lon_nhat)",
+      "solutionExplanation": "Thuật toán so sánh lần lượt từng ứng viên giúp luôn tìm đúng giá trị lớn nhất."
+    },
+    {
+      "id": "nc-01-1",
+      "level": "nang-cao",
+      "title": "Bài toán 9 đồng xu",
+      "prompt": "Nhập tổng số đồng xu n là 3, 9 hoặc 27 (trong đó có 1 đồng xu nhẹ hơn). Hãy in ra số lần cân tối thiểu bằng cân 2 đĩa: với 3 là 1, với 9 là 2, với 27 là 3.",
+      "starterCode": "n = int(input())\n# Gợi ý: chia 3 liên tiếp cho đến khi còn 1 đồng xu\n",
+      "sampleInput": "9",
+      "tests": [
+        {
+          "input": "3",
+          "expected": "1",
+          "description": "3 đồng xu → 1 lần cân"
+        },
+        {
+          "input": "9",
+          "expected": "2",
+          "description": "9 đồng xu → 2 lần cân"
+        },
+        {
+          "input": "27",
+          "expected": "3",
+          "description": "27 đồng xu → 3 lần cân"
+        }
+      ],
+      "hints": [
+        "Mỗi lần cân chia số xu nghi ngờ cho 3 (3→1, 9→3→1, 27→9→3→1).",
+        "dem = 0\nwhile n > 1:\n    n = n // 3\n    dem += 1\nprint(dem)",
+        "Chia 3 mỗi lần cân giúp loại 2/3 số xu sau mỗi bước!"
+      ],
+      "solutionCode": "n = int(input())\ndem = 0\nwhile n > 1:\n    n = n // 3\n    dem += 1\nprint(dem)",
+      "solutionExplanation": "Mỗi lần cân chia thành 3 nhóm bằng nhau nên số lần cân chính là số lần chia 3 cho tới khi còn 1."
+    },
+    {
+      "id": "sl-01-1",
+      "level": "sua-loi",
+      "title": "Sửa thứ tự thuật toán pha trà",
+      "prompt": "Đoạn code dưới đây đang in sai thứ tự các bước pha trà! Hãy sắp lại đúng thứ tự: 1. Cho tra -> 2. Rot nuoc soi -> 3. Thuong thuc.",
+      "starterCode": "print(\"2. Rot nuoc soi\")\nprint(\"3. Thuong thuc\")\nprint(\"1. Cho tra\")\n",
+      "sampleInput": "",
+      "tests": [
+        {
+          "input": "",
+          "expected": "1. Cho tra\n2. Rot nuoc soi\n3. Thuong thuc",
+          "description": "Đúng thứ tự 1 -> 2 -> 3"
+        },
+        {
+          "input": "",
+          "expected": "1. Cho tra\n2. Rot nuoc soi\n3. Thuong thuc",
+          "description": "Đủ 3 dòng"
+        },
+        {
+          "input": "",
+          "expected": "1. Cho tra\n2. Rot nuoc soi\n3. Thuong thuc",
+          "description": "Đúng chính tả"
+        }
+      ],
+      "hints": [
+        "Đưa dòng 1 lên đầu tiên.",
+        "print(\"1. Cho tra\")\nprint(\"2. Rot nuoc soi\")\nprint(\"3. Thuong thuc\")",
+        "Python chạy lệnh lần lượt từ trên xuống dưới."
+      ],
+      "solutionCode": "print(\"1. Cho tra\")\nprint(\"2. Rot nuoc soi\")\nprint(\"3. Thuong thuc\")",
+      "solutionExplanation": "Sắp xếp đúng trình tự các bước của thuật toán."
+    },
+    {
+      "id": "ht-01-1",
+      "level": "hoan-thien",
+      "title": "Hoàn thiện thuật toán tìm số nhỏ nhất trong 3 số",
+      "prompt": "Nhập 3 số nguyên a, b, c (3 dòng). Hoàn thiện phần `# TODO` để in ra số nhỏ nhất.",
+      "starterCode": "a = int(input())\nb = int(input())\nc = int(input())\nnho_nhat = a\n# TODO: so sánh nho_nhat với b và c\n\nprint(nho_nhat)\n",
+      "sampleInput": "8\n3\n5",
+      "tests": [
+        {
+          "input": "8\n3\n5",
+          "expected": "3",
+          "description": "3 nhỏ nhất"
+        },
+        {
+          "input": "-2\n-9\n0",
+          "expected": "-9",
+          "description": "Số âm"
+        },
+        {
+          "input": "4\n4\n4",
+          "expected": "4",
+          "description": "Biên: 3 số bằng nhau"
+        }
+      ],
+      "hints": [
+        "Dùng 2 lệnh if kiểm tra b < nho_nhat và c < nho_nhat.",
+        "if b < nho_nhat:\n    nho_nhat = b\nif c < nho_nhat:\n    nho_nhat = c",
+        "Cập nhật dần giá trị nhỏ nhất."
+      ],
+      "solutionCode": "a = int(input())\nb = int(input())\nc = int(input())\nnho_nhat = a\nif b < nho_nhat:\n    nho_nhat = b\nif c < nho_nhat:\n    nho_nhat = c\nprint(nho_nhat)",
+      "solutionExplanation": "Giả sử a nhỏ nhất rồi so với b và c."
+    },
+    {
+      "id": "tt-01-1",
+      "level": "nang-cao",
+      "title": "Thử thách: Đổi 2 chai nước (tư duy bước trung gian)",
+      "prompt": "Cho 2 số nguyên a, b (2 dòng). In ra 2 dòng: dòng 1 là giá trị trước khi đổi 'Truoc: a b', dòng 2 là sau khi đổi chỗ 'Sau: b a'.",
+      "starterCode": "a = int(input())\nb = int(input())\n",
+      "sampleInput": "10\n25",
+      "tests": [
+        {
+          "input": "10\n25",
+          "expected": "Truoc: 10 25\nSau: 25 10",
+          "description": "10 và 25"
+        },
+        {
+          "input": "0\n7",
+          "expected": "Truoc: 0 7\nSau: 7 0",
+          "description": "Có số 0"
+        },
+        {
+          "input": "5\n5",
+          "expected": "Truoc: 5 5\nSau: 5 5",
+          "description": "Hai số bằng nhau"
+        }
+      ],
+      "hints": [
+        "In Truoc trước, đổi chỗ a và b bằng biến tạm, rồi in Sau.",
+        "print(\"Truoc:\", a, b)\ntam = a\na = b\nb = tam\nprint(\"Sau:\", a, b)",
+        "Minh họa rõ trạng thái đầu vào và đầu ra."
+      ],
+      "solutionCode": "a = int(input())\nb = int(input())\nprint(\"Truoc:\", a, b)\ntam = a\na = b\nb = tam\nprint(\"Sau:\", a, b)",
+      "solutionExplanation": "Lưu bước trung gian bằng biến tạm."
+    }
+  ],
+  "summary": {
+    "keyCards": [
+      {
+        "title": "Thuật toán",
+        "content": "Dãy các bước rõ ràng, đúng thứ tự và có kết thúc."
+      },
+      {
+        "title": "Chương trình",
+        "content": "Bản dịch thuật toán sang ngôn ngữ máy tính như Python."
+      },
+      {
+        "title": "Nguyên tắc máy tính",
+        "content": "Làm đúng theo từng dòng lệnh, không tự suy đoán."
+      }
+    ],
+    "selfCheck": [
+      {
+        "question": "Thuật toán là gì?",
+        "options": [
+          "Một chiếc máy tính",
+          "Dãy bước rõ ràng, có kết thúc để giải bài toán",
+          "Một trò chơi điện tử",
+          "Một tệp hình ảnh"
+        ],
+        "answerIndex": 1,
+        "explanation": "Thuật toán là dãy bước cụ thể và hữu hạn."
+      },
+      {
+        "question": "Python thực hiện các lệnh cơ bản theo thứ tự nào?",
+        "options": [
+          "Ngẫu nhiên",
+          "Từ dưới lên trên",
+          "Từ trên xuống dưới",
+          "Từ phải sang trái"
+        ],
+        "answerIndex": 2,
+        "explanation": "Mặc định chương trình chạy tuần tự từ trên xuống dưới."
+      },
+      {
+        "question": "Nếu một thuật toán không bao giờ dừng lại thì sao?",
+        "options": [
+          "Không phải thuật toán tốt vì không cho ra kết quả",
+          "Càng chạy lâu càng đúng",
+          "Máy tính sẽ tự sửa",
+          "Không ảnh hưởng gì"
+        ],
+        "answerIndex": 0,
+        "explanation": "Thuật toán cần phải kết thúc sau hữu hạn bước."
+      },
+      {
+        "question": "Với 9 đồng xu (1 đồng nhẹ hơn), cần ít nhất mấy lần cân 2 đĩa?",
+        "options": [
+          "1",
+          "2",
+          "4",
+          "8"
+        ],
+        "answerIndex": 1,
+        "explanation": "Chia thành 3 nhóm (3-3-3), chỉ cần 2 lần cân."
+      },
+      {
+        "question": "Từ tiếng Anh 'Algorithm' nghĩa là gì?",
+        "options": [
+          "Biến số",
+          "Thuật toán",
+          "Màn hình",
+          "Bàn phím"
+        ],
+        "answerIndex": 1,
+        "explanation": "Algorithm là thuật toán."
+      }
+    ]
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "id": "9.2",
+  "chapterId": "chuong-09",
+  "chapterTitle": "Chương 9. Dự án cuối sách",
+  "order": 33,
+  "kind": "project",
+  "title": "Dự án 9.2. Máy tính bỏ túi lưu lịch sử",
+  "subtitle": "Kết hợp hàm, try–except chống lỗi và lưu danh sách lịch sử tính toán",
+  "estimatedMinutes": 30,
+  "theory": [
+    {
+      "heading": "Xây dựng máy tính bỏ túi bền bỉ",
+      "paragraphs": [
+        "Máy tính bỏ túi tốt phải tách từng phép tính thành hàm, xử lý an toàn chia cho 0 hoặc sai định dạng bằng try–except, và ghi lại lịch sử các phép tính hợp lệ để xem lại khi cần!"
+      ],
+      "remember": [
+        "Kiến thức sử dụng: def, try–except, list lưu lịch sử, xử lý chuỗi."
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "id": "ex-92-1",
+      "title": "Hàm tính biểu thức 2 số",
+      "description": "Tách logic tính toán ra hàm riêng.",
+      "code": "def tinh(a, op, b):\n    if op == \"+\": return a + b\n    if op == \"-\": return a - b\n    if op == \"*\": return a * b\n    if op == \"/\": return a / b\nprint(tinh(8, \"*\", 3))",
+      "lineExplanations": [
+        {
+          "line": 1,
+          "text": "Hàm nhận 2 số và ký hiệu phép toán."
+        }
+      ]
+    }
+  ],
+  "scene": {
+    "type": "cabinetMachine",
+    "variant": "function",
+    "title": "Cỗ máy tính toán & Lưu lịch sử",
+    "description": "Mỗi biểu thức đi qua hàm tính an toàn và kết quả được lưu vào lịch sử.",
+    "syncedCode": "def tinh(a, op, b):\n    ...\n    return kq",
+    "params": {
+      "r": 4
+    }
+  },
+  "applyExercises": [],
+  "codingExercises": [
+    {
+      "id": "da-92-1",
+      "level": "du-an",
+      "title": "Máy tính bỏ túi có lịch sử (HIST) và thoát (Q)",
+      "prompt": "Đọc lần lượt các dòng lệnh cho đến khi gặp 'Q':\n- Dạng 'a op b' (op là +, -, *, /): tính và in kết quả làm tròn 2 chữ số thập phân (nếu lỗi chia 0 in 'LOI CHIA 0', nếu lỗi giá trị in 'LOI'). Mỗi phép tính thành công lưu chuỗi 'a op b = kq' vào lịch sử.\n- Lệnh 'HIST': in từng dòng trong lịch sử (nếu chưa có in 'TRONG').",
+      "starterCode": "lich_su = []\nwhile True:\n    dong = input().strip()\n    if dong == 'Q':\n        break\n    # Xử lý HIST và phép tính a op b\n",
+      "sampleInput": "10 + 5\n10 / 0\n7 / 2\nHIST\nQ",
+      "tests": [
+        {
+          "input": "10 + 5\n10 / 0\n7 / 2\nHIST\nQ",
+          "expected": "15.00\nLOI CHIA 0\n3.50\n10 + 5 = 15.00\n7 / 2 = 3.50",
+          "description": "Cộng, chia 0, chia thường và xem HIST"
+        },
+        {
+          "input": "HIST\nQ",
+          "expected": "TRONG",
+          "description": "Biên: lịch sử trống"
+        },
+        {
+          "input": "abc + 2\n4 * 3\nHIST\nQ",
+          "expected": "LOI\n12.00\n4 * 3 = 12.00",
+          "description": "Bắt lỗi nhập chữ"
+        }
+      ],
+      "hints": [
+        "Tách parts = dong.split(); bọc ép float(parts[0]), float(parts[2]) trong try–except.",
+        "Khi tính thành công, định dạng kq_str = f'{kq:.2f}', in kq_str và append f'{parts[0]} {op} {parts[2]} = {kq_str}' vào lich_su.",
+        "Với lệnh HIST, duyệt in từng phần tử trong lich_su (hoặc 'TRONG' nếu rỗng)."
+      ],
+      "solutionCode": "def tinh(a, op, b):\n    if op == \"+\": return a + b\n    if op == \"-\": return a - b\n    if op == \"*\": return a * b\n    if op == \"/\": return a / b\n    raise ValueError(\"op\")\n\nlich_su = []\nwhile True:\n    dong = input().strip()\n    if dong == \"Q\":\n        break\n    if dong == \"HIST\":\n        if not lich_su:\n            print(\"TRONG\")\n        else:\n            for item in lich_su:\n                print(item)\n        continue\n    try:\n        p = dong.split()\n        a, op, b = float(p[0]), p[1], float(p[2])\n        kq = tinh(a, op, b)\n        s = f\"{kq:.2f}\"\n        print(s)\n        lich_su.append(f\"{p[0]} {op} {p[2]} = {s}\")\n    except ZeroDivisionError:\n        print(\"LOI CHIA 0\")\n    except Exception:\n        print(\"LOI\")",
+      "solutionExplanation": "Kết hợp hàm tinh(), try–except đa nhánh và list lưu lịch sử."
+    }
+  ]
+}

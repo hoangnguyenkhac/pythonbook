@@ -1,0 +1,99 @@
+{
+  "id": "PL.1",
+  "chapterId": "phu-luc",
+  "chapterTitle": "Phụ lục & 10 đề tổng hợp",
+  "order": 37,
+  "kind": "appendix",
+  "title": "Phụ lục 1. Bảng tra cú pháp Python THCS",
+  "subtitle": "Tra nhanh mọi cú pháp cốt lõi từ Chương 0 đến Chương 8",
+  "estimatedMinutes": 10,
+  "theory": [],
+  "examples": [],
+  "scene": {
+    "type": "typewriter",
+    "variant": "print",
+    "title": "Sổ tay tra cứu cú pháp nhanh",
+    "description": "Xem bảng tra cứu chi tiết ở trang trái — dùng thanh Tìm kiếm phía trên để lọc tức thì!",
+    "params": {
+      "lines": [
+        "print(), input()",
+        "if / elif / else",
+        "for / while",
+        "list / dict / def"
+      ]
+    }
+  },
+  "applyExercises": [],
+  "codingExercises": [],
+  "appendixData": {
+    "kind": "syntax",
+    "syntaxRows": [
+      {
+        "category": "Nhập / Xuất",
+        "syntax": "print(x, sep=\" \", end=\"\\n\")",
+        "meaning": "In ra màn hình",
+        "example": "print(f\"KQ: {x:.2f}\")"
+      },
+      {
+        "category": "Nhập / Xuất",
+        "syntax": "n = int(input())",
+        "meaning": "Nhập 1 số nguyên",
+        "example": "a = list(map(int, input().split()))"
+      },
+      {
+        "category": "Phép toán",
+        "syntax": "//, %, **",
+        "meaning": "Chia nguyên, chia dư, lũy thừa",
+        "example": "17 // 5 == 3; 17 % 5 == 2; 2 ** 3 == 8"
+      },
+      {
+        "category": "Rẽ nhánh",
+        "syntax": "if ...: / elif ...: / else:",
+        "meaning": "Kiểm tra điều kiện từ trên xuống",
+        "example": "if 0 <= d <= 10: ..."
+      },
+      {
+        "category": "Vòng lặp",
+        "syntax": "for i in range(a, b, k):",
+        "meaning": "Lặp từ a đến trước b bước k",
+        "example": "for i in range(1, n + 1): ..."
+      },
+      {
+        "category": "Vòng lặp",
+        "syntax": "while dieu_kien:",
+        "meaning": "Lặp khi điều kiện còn đúng",
+        "example": "while b != 0: a, b = b, a % b"
+      },
+      {
+        "category": "Chuỗi",
+        "syntax": "s[a:b:k], strip, split, join",
+        "meaning": "Cắt và xử lý chuỗi (bất biến)",
+        "example": "s[::-1]; \" \".join(s.split())"
+      },
+      {
+        "category": "Danh sách",
+        "syntax": "append, insert, remove, pop, copy",
+        "meaning": "Thao tác list (sửa được)",
+        "example": "[x*x for x in a if x > 0]"
+      },
+      {
+        "category": "Dict / Set",
+        "syntax": "d.get(k, 0); set(a)",
+        "meaning": "Tra an toàn; tập không trùng",
+        "example": "dem[x] = dem.get(x, 0) + 1"
+      },
+      {
+        "category": "Hàm",
+        "syntax": "def ten(a, b=1): return ...",
+        "meaning": "Định nghĩa hàm và trả kết quả",
+        "example": "def la_chan(x): return x % 2 == 0"
+      },
+      {
+        "category": "Lỗi & Tệp",
+        "syntax": "try: ... except ValueError:",
+        "meaning": "Bắt lỗi an toàn",
+        "example": "with open(\"a.txt\", \"r\", encoding=\"utf-8\") as f:"
+      }
+    ]
+  }
+}

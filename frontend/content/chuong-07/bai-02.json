@@ -1,0 +1,463 @@
+{
+  "id": "7.2",
+  "chapterId": "chuong-07",
+  "chapterTitle": "Chương 7. Lỗi, gỡ lỗi và tệp",
+  "order": 26,
+  "kind": "lesson",
+  "title": "Bài 7.2. try–except và chạy từng bước",
+  "subtitle": "Bắt đúng loại lỗi để chương trình không sập, dùng print và bảng theo dõi biến",
+  "estimatedMinutes": 20,
+  "warmup": {
+    "story": "Chương trình yêu cầu nhập số nguyên, nhưng người dùng lỡ gõ chữ 'abc'.",
+    "code": "try:\n    n = int(\"abc\")\n    print(\"Thanh cong\")\nexcept ValueError:\n    print(\"Hay nhap so nguyen!\")",
+    "question": "Màn hình sẽ in ra gì?",
+    "options": [
+      "Thanh cong",
+      "Hay nhap so nguyen!",
+      "Chương trình bị sập báo lỗi đỏ",
+      "In cả hai dòng"
+    ],
+    "answerIndex": 1,
+    "explanation": "Khối try–except đã 'đỡ' lấy lỗi ValueError và chuyển sang nhánh except in thông báo nhẹ nhàng thay vì làm sập chương trình!"
+  },
+  "theory": [
+    {
+      "heading": "Xử lý ngoại lệ với try–except và gỡ lỗi từng bước",
+      "paragraphs": [
+        "Khi chương trình nhận dữ liệu từ người dùng, lỗi như ValueError hay ZeroDivisionError rất dễ xảy ra. Khối try–except cho phép ta dự phòng và xử lý lịch sự.",
+        "Kinh nghiệm gỡ lỗi chuyên nghiệp: luôn bắt ĐÚNG loại lỗi (ví dụ except ValueError:, except ZeroDivisionError:) thay vì bắt chung chung, và dùng bảng theo dõi biến (trace table) hoặc lệnh print tạm để xem biến thay đổi ra sao qua từng dòng!"
+      ],
+      "syntax": {
+        "title": "Bắt đúng từng loại lỗi",
+        "code": "try:\n    x = int(input())\n    print(100 / x)\nexcept ValueError:\n    print(\"Ban chua nhap so nguyen!\")\nexcept ZeroDivisionError:\n    print(\"Khong the chia cho 0!\")",
+        "caption": "Gặp lỗi ở dòng nào trong try, Python nhảy ngay sang except tương ứng và bỏ qua các dòng còn lại trong try."
+      },
+      "remember": [
+        "Đặt đoạn code có thể phát sinh lỗi vào khối try:.",
+        "Bắt rõ từng loại lỗi: except ValueError:, except ZeroDivisionError:.",
+        "Bảng theo dõi biến giúp phát hiện lỗi logic nhanh chóng."
+      ],
+      "understand": [
+        "Kết hợp while True với try–except và break giúp tạo hàm nhập số an toàn: nhập sai thì hỏi lại cho đến khi đúng!"
+      ],
+      "commonMistakes": [
+        {
+          "wrong": "Bắt except: trống cho toàn bộ chương trình",
+          "right": "Chỉ bọc try quanh lệnh có thể lỗi và ghi rõ tên lỗi",
+          "reason": "Bắt chung chung dễ che giấu cả lỗi gõ nhầm tên biến!"
+        }
+      ],
+      "glossary": [
+        {
+          "term": "Exception",
+          "vietnamese": "Ngoại lệ / Lỗi khi chạy",
+          "note": "Lỗi xảy ra trong lúc thực thi chương trình."
+        },
+        {
+          "term": "Trace table",
+          "vietnamese": "Bảng theo dõi biến",
+          "note": "Bảng ghi giá trị từng biến sau mỗi bước chạy."
+        }
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "id": "ex-72-1",
+      "title": "Nhập lại đến khi đúng số nguyên",
+      "description": "Đọc lần lượt từng dòng input cho đến khi gặp một số hợp lệ.",
+      "code": "while True:\n    try:\n        n = int(input())\n        print(\"Da nhan so:\", n)\n        break\n    except ValueError:\n        print(\"Sai dinh dang, thu lai!\")",
+      "defaultInput": "abc\n3.5\n12",
+      "lineExplanations": [
+        {
+          "line": 3,
+          "text": "Thử chuyển chuỗi sang int."
+        },
+        {
+          "line": 5,
+          "text": "Thành công thì thoát vòng lặp bằng break."
+        },
+        {
+          "line": 7,
+          "text": "Gặp chữ sai thì báo nhẹ rồi vòng lặp đọc tiếp."
+        }
+      ]
+    },
+    {
+      "id": "ex-72-2",
+      "title": "Chống chia cho 0 an toàn",
+      "description": "Bắt cả ValueError lẫn ZeroDivisionError.",
+      "code": "try:\n    a = int(input())\n    b = int(input())\n    print(f\"{a / b:.2f}\")\nexcept ZeroDivisionError:\n    print(\"Khong chia duoc cho 0\")",
+      "defaultInput": "10\n0",
+      "lineExplanations": [
+        {
+          "line": 5,
+          "text": "Khi b == 0, nhánh except bắt gọn lỗi ZeroDivisionError."
+        }
+      ]
+    }
+  ],
+  "scene": {
+    "type": "variableBoxes",
+    "variant": "trace",
+    "title": "Bảng theo dõi biến & luồng try–except",
+    "description": "Thử nhập một số bình thường (4), số 0, hoặc chữ 'abc' để xem chương trình nhảy vào nhánh nào!",
+    "syncedCode": "try:\n    x = int(input())\n    kq = 100 / x\n    print(kq)\nexcept ValueError:\n    print(\"Loi nhap chu!\")\nexcept ZeroDivisionError:\n    print(\"Loi chia 0!\")",
+    "customInput": {
+      "label": "Thử nhập giá trị x (ví dụ: 4, 0 hoặc abc):",
+      "placeholder": "0",
+      "defaultValue": "0",
+      "hint": "Thử lần lượt 4, 0 và abc để quan sát cả 3 kịch bản!"
+    },
+    "params": {}
+  },
+  "applyExercises": [
+    {
+      "id": "ad-72-1",
+      "type": "predict",
+      "prompt": "Đoạn code dưới đây in ra chữ gì?",
+      "code": "try:\n    x = 10 // 2\n    print(\"A\")\nexcept ZeroDivisionError:\n    print(\"B\")\nprint(\"C\")",
+      "acceptedAnswers": [
+        "A\nC",
+        "A C",
+        "A và C"
+      ],
+      "placeholder": "Những chữ nào được in?",
+      "hints": [
+        "10 // 2 không lỗi nên chạy A, bỏ qua B, rồi chạy C."
+      ],
+      "explanation": "Không có lỗi nên in A rồi in C."
+    },
+    {
+      "id": "ad-72-2",
+      "type": "mcq",
+      "prompt": "Để bắt lỗi người dùng nhập chữ thay vì số nguyên trong int(input()), ta dùng nhánh nào?",
+      "options": [
+        "except NameError:",
+        "except ValueError:",
+        "except KeyError:",
+        "except IndexError:"
+      ],
+      "answerIndex": 1,
+      "hints": [
+        "int('abc') phát sinh lỗi gì?"
+      ],
+      "explanation": "int('abc') gây ValueError."
+    },
+    {
+      "id": "ad-72-3",
+      "type": "mcq",
+      "prompt": "Mục đích của bảng theo dõi biến (trace table) là gì?",
+      "options": [
+        "Làm đẹp giao diện",
+        "Theo dõi giá trị biến qua từng bước để tìm lỗi logic",
+        "Tăng tốc CPU",
+        "Thay thế vòng lặp"
+      ],
+      "answerIndex": 1,
+      "hints": [
+        "Ghi ra giấy giá trị biến ở mỗi lượt lặp."
+      ],
+      "explanation": "Bảng theo dõi biến giúp em nhìn rõ máy tính đang tính sai ở bước nào."
+    },
+    {
+      "id": "ad-72-4",
+      "type": "mcq",
+      "prompt": "Trong try–except, nếu dòng 1 trong try bị lỗi thì dòng 2 trong try có chạy không?",
+      "options": [
+        "Có",
+        "Không, nhảy ngay sang except",
+        "Chạy sau except",
+        "Lặp lại dòng 1"
+      ],
+      "answerIndex": 1,
+      "hints": [
+        "Gặp lỗi là ngắt ngay khối try."
+      ],
+      "explanation": "Python nhảy thẳng sang nhánh except tương ứng."
+    },
+    {
+      "id": "ad-72-5",
+      "type": "mcq",
+      "prompt": "Nhánh except nào bắt được lỗi truy cập a[99] vượt độ dài list?",
+      "options": [
+        "except KeyError:",
+        "except IndexError:",
+        "except ValueError:",
+        "except ZeroDivisionError:"
+      ],
+      "answerIndex": 1,
+      "hints": [
+        "Lỗi chỉ số."
+      ],
+      "explanation": "except IndexError:."
+    }
+  ],
+  "codingExercises": [
+    {
+      "id": "lt-72-1",
+      "level": "luyen-tap",
+      "title": "Phép chia an toàn chống chia cho 0",
+      "prompt": "Nhập 2 chuỗi trên 2 dòng (có thể chứa chữ sai hoặc số 0 ở mẫu). Dùng try–except in thương a / b làm tròn 2 chữ số. Nếu nhập không phải số thực in 'LOI GIA TRI', nếu b == 0 in 'LOI CHIA 0'.",
+      "starterCode": "try:\n    a = float(input())\n    b = float(input())\n    print(f'{a / b:.2f}')\nexcept ValueError:\n    pass\n",
+      "sampleInput": "10\n0",
+      "tests": [
+        {
+          "input": "10\n4",
+          "expected": "2.50",
+          "description": "Chia bình thường"
+        },
+        {
+          "input": "10\n0",
+          "expected": "LOI CHIA 0",
+          "description": "Bắt ZeroDivisionError"
+        },
+        {
+          "input": "abc\n5",
+          "expected": "LOI GIA TRI",
+          "description": "Bắt ValueError"
+        }
+      ],
+      "hints": [
+        "Bổ sung đủ 2 nhánh except ValueError và except ZeroDivisionError.",
+        "except ValueError:\n    print(\"LOI GIA TRI\")\nexcept ZeroDivisionError:\n    print(\"LOI CHIA 0\")",
+        "Chương trình không bao giờ bị sập dù người dùng nhập gì!"
+      ],
+      "solutionCode": "try:\n    a = float(input())\n    b = float(input())\n    print(f\"{a / b:.2f}\")\nexcept ValueError:\n    print(\"LOI GIA TRI\")\nexcept ZeroDivisionError:\n    print(\"LOI CHIA 0\")",
+      "solutionExplanation": "Bắt riêng từng loại ngoại lệ để đưa thông báo chính xác."
+    },
+    {
+      "id": "lt-72-2",
+      "level": "luyen-tap",
+      "title": "Tính tổng các số hợp lệ trong dòng",
+      "prompt": "Nhập 1 dòng gồm nhiều từ lẫn lộn cả số nguyên và chữ (ví dụ: '10 abc 25 ? -5'). Dùng try–except để bỏ qua các từ không phải số nguyên và in tổng các số nguyên hợp lệ.",
+      "starterCode": "cac_tu = input().split()\ntong = 0\n",
+      "sampleInput": "10 abc 25 ? -5",
+      "tests": [
+        {
+          "input": "10 abc 25 ? -5",
+          "expected": "30",
+          "description": "10 + 25 - 5 = 30"
+        },
+        {
+          "input": "xin chao",
+          "expected": "0",
+          "description": "Biên: không có số nào"
+        },
+        {
+          "input": "3 4 5",
+          "expected": "12",
+          "description": "Toàn bộ hợp lệ"
+        }
+      ],
+      "hints": [
+        "Với mỗi từ w, thử tong += int(w) trong try, nếu ValueError thì bỏ qua (pass).",
+        "for w in cac_tu:\n    try:\n        tong += int(w)\n    except ValueError:\n        pass\nprint(tong)",
+        "Cách này xử lý gọn cả số âm như '-5' (điều mà isdigit() không làm được!)."
+      ],
+      "solutionCode": "cac_tu = input().split()\ntong = 0\nfor w in cac_tu:\n    try:\n        tong += int(w)\n    except ValueError:\n        pass\nprint(tong)",
+      "solutionExplanation": "try–except chuyển được cả số nguyên âm và bỏ qua an toàn các từ chữ."
+    },
+    {
+      "id": "nc-72-1",
+      "level": "nang-cao",
+      "title": "Hàm nhập số nguyên an toàn trong đoạn [lo, hi]",
+      "prompt": "Đọc liên tiếp các dòng input cho đến khi gặp một số nguyên hợp lệ nằm trong đoạn [1, 10]. Mỗi lần gặp dòng sai định dạng hoặc ngoài [1, 10] thì bỏ qua; khi gặp số hợp lệ đầu tiên thì in số đó và dừng.",
+      "starterCode": "def nhap_so_an_toan(lo, hi):\n    while True:\n        try:\n            x = int(input())\n            if lo <= x <= hi:\n                return x\n        except ValueError:\n            pass\n\nprint(nhap_so_an_toan(1, 10))\n",
+      "sampleInput": "abc\n15\n0\n7",
+      "tests": [
+        {
+          "input": "abc\n15\n0\n7",
+          "expected": "7",
+          "description": "Bỏ chữ, >10, <1 rồi nhận 7"
+        },
+        {
+          "input": "1",
+          "expected": "1",
+          "description": "Biên dưới 1"
+        },
+        {
+          "input": "3.5\n10",
+          "expected": "10",
+          "description": "Bỏ số thực rồi nhận biên trên 10"
+        }
+      ],
+      "hints": [
+        "Trong vòng while True, dùng try: x = int(input()); nếu lo <= x <= hi thì return x.",
+        "except ValueError: pass để tiếp tục đọc dòng kế tiếp.",
+        "Hàm này rất hữu ích cho các ứng dụng thực tế và dự án cuối sách!"
+      ],
+      "solutionCode": "def nhap_so_an_toan(lo, hi):\n    while True:\n        try:\n            x = int(input())\n            if lo <= x <= hi:\n                return x\n        except ValueError:\n            pass\n\nprint(nhap_so_an_toan(1, 10))",
+      "solutionExplanation": "Kết hợp vòng lặp, try–except và kiểm tra khoảng để bảo vệ đầu vào."
+    },
+    {
+      "id": "sl-72-1",
+      "level": "sua-loi",
+      "title": "Sửa lỗi bắt nhầm loại ngoại lệ",
+      "prompt": "Code dưới bắt nhầm NameError nên khi nhập chữ 'abc' vẫn bị sập! Hãy sửa nhánh except cho đúng để in 'KHONG PHAI SO' khi nhập sai, ngược lại in n * 2.",
+      "starterCode": "try:\n    n = int(input())\n    print(n * 2)\nexcept NameError:\n    print(\"KHONG PHAI SO\")\n",
+      "sampleInput": "abc",
+      "tests": [
+        {
+          "input": "abc",
+          "expected": "KHONG PHAI SO",
+          "description": "Bắt ValueError"
+        },
+        {
+          "input": "7",
+          "expected": "14",
+          "description": "Số hợp lệ"
+        },
+        {
+          "input": "3.5",
+          "expected": "KHONG PHAI SO",
+          "description": "Biên: số thực không đổi int trực tiếp"
+        }
+      ],
+      "hints": [
+        "Đổi except NameError thành except ValueError.",
+        "except ValueError:\n    print(\"KHONG PHAI SO\")",
+        "int() phát sinh ValueError."
+      ],
+      "solutionCode": "try:\n    n = int(input())\n    print(n * 2)\nexcept ValueError:\n    print(\"KHONG PHAI SO\")",
+      "solutionExplanation": "Bắt đúng loại ngoại lệ ValueError."
+    },
+    {
+      "id": "ht-72-1",
+      "level": "hoan-thien",
+      "title": "Hoàn thiện lấy phần tử list an toàn chống IndexError",
+      "prompt": "Dòng 1 nhập danh sách số nguyên a. Dòng 2 nhập chỉ số k. Dùng try–except in a[k]; nếu vượt chỉ số in 'NGOAI PHAM VI'.",
+      "starterCode": "a = list(map(int, input().split()))\nk = int(input())\ntry:\n    print(a[k])\n# TODO: bắt IndexError\n",
+      "sampleInput": "10 20 30\n5",
+      "tests": [
+        {
+          "input": "10 20 30\n1",
+          "expected": "20",
+          "description": "Chỉ số hợp lệ"
+        },
+        {
+          "input": "10 20 30\n5",
+          "expected": "NGOAI PHAM VI",
+          "description": "Vượt chỉ số"
+        },
+        {
+          "input": "10 20 30\n-1",
+          "expected": "30",
+          "description": "Biên: chỉ số âm hợp lệ"
+        }
+      ],
+      "hints": [
+        "Thêm except IndexError: print(\"NGOAI PHAM VI\").",
+        "except IndexError:\n    print(\"NGOAI PHAM VI\")",
+        "Bảo vệ truy cập mảng bằng IndexError."
+      ],
+      "solutionCode": "a = list(map(int, input().split()))\nk = int(input())\ntry:\n    print(a[k])\nexcept IndexError:\n    print(\"NGOAI PHAM VI\")",
+      "solutionExplanation": "Bắt ngoại lệ IndexError."
+    },
+    {
+      "id": "tt-72-1",
+      "level": "nang-cao",
+      "title": "Thử thách: Chia trung bình an toàn các số hợp lệ",
+      "prompt": "Nhập 1 dòng gồm các từ lẫn chữ và số thực. Bỏ qua các từ không phải số thực, in trung bình cộng làm tròn 2 chữ số; nếu không có số hợp lệ nào in 'KHONG CO SO'.",
+      "starterCode": "tokens = input().split()\n",
+      "sampleInput": "10 abc 20 ? 30",
+      "tests": [
+        {
+          "input": "10 abc 20 ? 30",
+          "expected": "20.00",
+          "description": "(10+20+30)/3 = 20.00"
+        },
+        {
+          "input": "xin chao",
+          "expected": "KHONG CO SO",
+          "description": "Biên: tránh ZeroDivisionError!"
+        },
+        {
+          "input": "2.5 3.5",
+          "expected": "3.00",
+          "description": "Số thực"
+        }
+      ],
+      "hints": [
+        "Dùng try–except ValueError lọc số vào list nums, kiểm tra if not nums.",
+        "nums = []\nfor t in tokens:\n    try: nums.append(float(t))\n    except ValueError: pass\nprint(f\"{sum(nums)/len(nums):.2f}\" if nums else \"KHONG CO SO\")",
+        "Chống cả ValueError lẫn ZeroDivisionError!"
+      ],
+      "solutionCode": "tokens = input().split()\nnums = []\nfor t in tokens:\n    try:\n        nums.append(float(t))\n    except ValueError:\n        pass\nif nums:\n    print(f\"{sum(nums) / len(nums):.2f}\")\nelse:\n    print(\"KHONG CO SO\")",
+      "solutionExplanation": "Lọc dữ liệu sạch và tránh chia cho 0."
+    }
+  ],
+  "summary": {
+    "keyCards": [
+      {
+        "title": "try – except",
+        "content": "Đỡ lỗi khi chạy để chương trình tiếp tục an toàn."
+      },
+      {
+        "title": "Bắt đúng lỗi",
+        "content": "Ghi rõ except ValueError:, except ZeroDivisionError:."
+      },
+      {
+        "title": "Gỡ lỗi từng bước",
+        "content": "Dùng bảng theo dõi biến và lệnh print tạm để soi bug."
+      }
+    ],
+    "selfCheck": [
+      {
+        "question": "Khi không có lỗi trong khối try, nhánh except có chạy không?",
+        "options": [
+          "Có",
+          "Không",
+          "Chạy 1 nửa",
+          "Tùy phiên bản"
+        ],
+        "answerIndex": 1,
+        "explanation": "except chỉ chạy khi khối try xảy ra lỗi tương ứng."
+      },
+      {
+        "question": "Có thể có nhiều nhánh except cho một khối try không?",
+        "options": [
+          "Có",
+          "Không",
+          "Tối đa 1",
+          "Báo lỗi"
+        ],
+        "answerIndex": 0,
+        "explanation": "Mỗi nhánh except bắt một loại lỗi riêng."
+      },
+      {
+        "question": "Lệnh pass trong Python làm gì?",
+        "options": [
+          "Thoát chương trình",
+          "Không làm gì cả (giữ chỗ hợp lệ)",
+          "Báo lỗi",
+          "Nhảy lặp"
+        ],
+        "answerIndex": 1,
+        "explanation": "pass là câu lệnh rỗng giữ đúng cấu trúc thụt lề."
+      },
+      {
+        "question": "int('-5') có gây ValueError không?",
+        "options": [
+          "Có",
+          "Không, cho ra -5",
+          "Cho ra 5",
+          "Gây TypeError"
+        ],
+        "answerIndex": 1,
+        "explanation": "'-5' là chuỗi số nguyên âm hoàn toàn hợp lệ."
+      },
+      {
+        "question": "Khối finally (nếu có) chạy khi nào?",
+        "options": [
+          "Chỉ khi có lỗi",
+          "Chỉ khi không lỗi",
+          "Luôn chạy dù có lỗi hay không",
+          "Không bao giờ"
+        ],
+        "answerIndex": 2,
+        "explanation": "finally luôn được thực thi cuối cùng."
+      }
+    ]
+  }
+}

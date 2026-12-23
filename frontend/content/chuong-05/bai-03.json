@@ -1,0 +1,440 @@
+{
+  "id": "5.3",
+  "chapterId": "chuong-05",
+  "chapterTitle": "Chương 5. Danh sách và các cấu trúc dữ liệu",
+  "order": 18,
+  "kind": "lesson",
+  "title": "Bài 5.3. Danh sách hai chiều",
+  "subtitle": "Bảng a[hàng][cột], duyệt hai vòng lặp, cách tạo bảng đúng và ma phương",
+  "estimatedMinutes": 25,
+  "warmup": {
+    "story": "Bạn Khôi tạo một bảng 2×2 toàn số 0 bằng lệnh a = [[0]*2]*2 rồi gán a[0][0] = 9:",
+    "code": "a = [[0] * 2] * 2\na[0][0] = 9\nprint(a)",
+    "question": "Kết quả in ra là gì?",
+    "options": [
+      "[[9, 0], [0, 0]]",
+      "[[9, 0], [9, 0]]",
+      "[[9, 9], [9, 9]]",
+      "Báo lỗi"
+    ],
+    "answerIndex": 1,
+    "explanation": "Bẫy cực hay! [[0]*2]*2 nhân bản CÙNG 1 tham chiếu hàng, nên sửa hàng 0 làm hàng 1 đổi theo! Cách tạo bảng ĐÚNG là: a = [[0]*2 for _ in range(2)]!"
+  },
+  "theory": [
+    {
+      "heading": "Bảng dữ liệu 2 chiều — Danh sách của các danh sách",
+      "paragraphs": [
+        "Danh sách hai chiều là một list mà mỗi phần tử lại là một list (một hàng). Để lấy ô ở hàng r, cột c ta viết a[r][c] (đều đánh số từ 0).",
+        "Dùng hai vòng lặp lồng nhau để duyệt toàn bộ bảng: vòng ngoài duyệt hàng r, vòng trong duyệt cột c."
+      ],
+      "syntax": {
+        "title": "Tạo và duyệt bảng 2 chiều đúng cách",
+        "code": "bang = [\n    [8, 9, 7],\n    [10, 8, 9]\n]\nprint(bang[1][0])                    # 10 (hàng 1, cột 0)\nluoi = [[0] * 3 for _ in range(2)]   # Cách tạo bảng 2×3 ĐÚNG!",
+        "caption": "Luôn đọc chỉ số HÀNG trước, CỘT sau: a[hàng][cột]."
+      },
+      "remember": [
+        "a[r][c] là phần tử ở hàng r, cột c (tính từ 0).",
+        "Tạo bảng m×n toàn số 0 ĐÚNG: [[0] * n for _ in range(m)].",
+        "Tránh dùng [[0] * n] * m vì các hàng bị dính chung!"
+      ],
+      "understand": [
+        "Ma phương (magic square) cấp n là bảng vuông n×n có tổng mọi hàng, mọi cột và hai đường chéo chính/phụ đều bằng nhau!"
+      ],
+      "commonMistakes": [
+        {
+          "wrong": "a = [[0] * 3] * 3",
+          "right": "a = [[0] * 3 for _ in range(3)]",
+          "reason": "Nhân list tạo các hàng trỏ cùng vùng nhớ."
+        }
+      ],
+      "glossary": [
+        {
+          "term": "2D List / Matrix",
+          "vietnamese": "Danh sách hai chiều / Ma trận",
+          "note": "Bảng dữ liệu gồm các hàng và cột."
+        }
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "id": "ex-53-1",
+      "title": "Tính tổng từng hàng của bảng điểm",
+      "description": "Mỗi hàng là 1 list nên có thể gọi trực tiếp sum(hang).",
+      "code": "bang = [[8, 9, 7], [10, 8, 9], [7, 6, 8]]\nfor i in range(len(bang)):\n    print(f'Hang {i}: {sum(bang[i])}')",
+      "lineExplanations": [
+        {
+          "line": 2,
+          "text": "Duyệt từng hàng i từ 0 đến 2."
+        },
+        {
+          "line": 3,
+          "text": "sum(bang[i]) tính tổng nhanh hàng thứ i."
+        }
+      ]
+    },
+    {
+      "id": "ex-53-2",
+      "title": "Tính tổng đường chéo chính",
+      "description": "Trên đường chéo chính, chỉ số hàng luôn bằng chỉ số cột (a[i][i]).",
+      "code": "a = [[2, 7, 6], [9, 5, 1], [4, 3, 8]]\ncheo = 0\nfor i in range(3):\n    cheo += a[i][i]\nprint(cheo)",
+      "lineExplanations": [
+        {
+          "line": 4,
+          "text": "Cộng a[0][0] + a[1][1] + a[2][2] = 2 + 5 + 8 = 15."
+        }
+      ]
+    }
+  ],
+  "scene": {
+    "type": "gridCubes",
+    "variant": "matrix",
+    "title": "Lưới khối lập phương 2 chiều a[hàng][cột]",
+    "description": "Quan sát hai vòng lặp quét qua từng ô [r][c] của bảng điểm 3×3.",
+    "syncedCode": "a = [[8, 9, 7], [10, 8, 9], [7, 6, 8]]\nfor r in range(3):\n    for c in range(3):\n        tong += a[r][c]",
+    "customInput": {
+      "label": "Thử nhập 9 số cho bảng 3×3 (cách nhau dấu cách):",
+      "placeholder": "8 9 7 10 8 9 7 6 8",
+      "defaultValue": "8 9 7 10 8 9 7 6 8",
+      "hint": "Nhập 4 số cho bảng 2×2 hoặc 9 số cho bảng 3×3."
+    },
+    "params": {}
+  },
+  "applyExercises": [
+    {
+      "id": "ad-53-1",
+      "type": "predict",
+      "prompt": "Cho a = [[1, 2, 3], [4, 5, 6]]. Giá trị của a[1][2] là mấy?",
+      "acceptedAnswers": [
+        "6"
+      ],
+      "placeholder": "Nhập giá trị...",
+      "hints": [
+        "Hàng 1 là [4, 5, 6], phần tử vị trí 2 trong đó là..."
+      ],
+      "explanation": "a[1][2] là 6."
+    },
+    {
+      "id": "ad-53-2",
+      "type": "mcq",
+      "prompt": "Cách nào tạo bảng 3 hàng × 4 cột toàn số 0 ĐÚNG chuẩn?",
+      "options": [
+        "[[0]*4]*3",
+        "[[0]*4 for _ in range(3)]",
+        "[0]*12",
+        "[[0]*3]*4"
+      ],
+      "answerIndex": 1,
+      "hints": [
+        "Dùng list comprehension để mỗi hàng là một list riêng biệt."
+      ],
+      "explanation": "[[0]*4 for _ in range(3)] tạo 3 hàng độc lập, mỗi hàng 4 số 0."
+    },
+    {
+      "id": "ad-53-3",
+      "type": "fill",
+      "prompt": "Trong bảng vuông kích thước n×n, phần tử trên đường chéo phụ ở hàng i có chỉ số cột là: n - 1 - ___",
+      "acceptedAnswers": [
+        "i"
+      ],
+      "placeholder": "Điền tên biến...",
+      "hints": [
+        "Khi i = 0 cột là n - 1; khi i = 1 cột là n - 2."
+      ],
+      "explanation": "Đường chéo phụ gồm các ô a[i][n - 1 - i]."
+    },
+    {
+      "id": "ad-53-4",
+      "type": "predict",
+      "prompt": "Bảng vuông 4×4 có bao nhiêu ô tất cả?",
+      "acceptedAnswers": [
+        "16"
+      ],
+      "placeholder": "Nhập số ô...",
+      "hints": [
+        "4 × 4."
+      ],
+      "explanation": "4 × 4 = 16 ô."
+    },
+    {
+      "id": "ad-53-5",
+      "type": "predict",
+      "prompt": "Cho a = [[1, 2], [3, 4]]. Giá trị của a[0][0] + a[1][1] là mấy?",
+      "acceptedAnswers": [
+        "5"
+      ],
+      "placeholder": "Nhập tổng...",
+      "hints": [
+        "1 + 4."
+      ],
+      "explanation": "Tổng đường chéo chính = 1 + 4 = 5."
+    }
+  ],
+  "codingExercises": [
+    {
+      "id": "lt-53-1",
+      "level": "luyen-tap",
+      "title": "Tính tổng từng hàng của bảng",
+      "prompt": "Dòng 1 nhập 2 số nguyên dương m, n (số hàng, số cột). Tiếp theo m dòng, mỗi dòng n số nguyên. In ra m dòng, dòng thứ i là tổng của hàng đó.",
+      "starterCode": "m, n = map(int, input().split())\n# Đọc m hàng và in tổng từng hàng\n",
+      "sampleInput": "2 3\n1 2 3\n4 5 6",
+      "tests": [
+        {
+          "input": "2 3\n1 2 3\n4 5 6",
+          "expected": "6\n15",
+          "description": "Bảng 2×3"
+        },
+        {
+          "input": "1 1\n42",
+          "expected": "42",
+          "description": "Biên: bảng 1×1"
+        },
+        {
+          "input": "3 2\n-1 1\n0 5\n2 3",
+          "expected": "0\n5\n5",
+          "description": "Có số âm và 0"
+        }
+      ],
+      "hints": [
+        "Đọc từng hàng bằng list(map(int, input().split())) rồi in sum(hang).",
+        "for _ in range(m):\n    hang = list(map(int, input().split()))\n    print(sum(hang))",
+        "Có thể lưu cả bảng a rồi duyệt từng hàng để in tổng."
+      ],
+      "solutionCode": "m, n = map(int, input().split())\nfor _ in range(m):\n    hang = list(map(int, input().split()))\n    print(sum(hang))",
+      "solutionExplanation": "Mỗi hàng là một list số nguyên nên sum(hang) cho ngay kết quả."
+    },
+    {
+      "id": "lt-53-2",
+      "level": "luyen-tap",
+      "title": "Tìm giá trị lớn nhất trong bảng 2 chiều",
+      "prompt": "Dòng 1 nhập m, n. Tiếp theo m dòng, mỗi dòng n số nguyên. In ra giá trị lớn nhất trong toàn bộ bảng.",
+      "starterCode": "m, n = map(int, input().split())\na = [list(map(int, input().split())) for _ in range(m)]\n",
+      "sampleInput": "2 3\n3 8 1\n4 9 2",
+      "tests": [
+        {
+          "input": "2 3\n3 8 1\n4 9 2",
+          "expected": "9",
+          "description": "Bảng 2×3"
+        },
+        {
+          "input": "2 2\n-5 -2\n-8 -1",
+          "expected": "-1",
+          "description": "Biên: toàn số âm"
+        },
+        {
+          "input": "1 3\n7 7 7",
+          "expected": "7",
+          "description": "Tất cả bằng nhau"
+        }
+      ],
+      "hints": [
+        "Khởi tạo best = a[0][0], duyệt 2 vòng lặp cập nhật best.",
+        "best = a[0][0]\nfor hang in a:\n    for x in hang:\n        if x > best:\n            best = x\nprint(best)",
+        "Khởi tạo từ a[0][0] giúp đúng cả khi bảng toàn số âm!"
+      ],
+      "solutionCode": "m, n = map(int, input().split())\na = [list(map(int, input().split())) for _ in range(m)]\nbest = a[0][0]\nfor hang in a:\n    for x in hang:\n        if x > best:\n            best = x\nprint(best)",
+      "solutionExplanation": "Duyệt qua mọi phần tử trong bảng 2 chiều và cập nhật giá trị lớn nhất."
+    },
+    {
+      "id": "nc-53-1",
+      "level": "nang-cao",
+      "title": "Kiểm tra ma phương (Magic Square)",
+      "prompt": "Dòng 1 nhập n (n >= 1). Tiếp theo n dòng, mỗi dòng n số nguyên. Bảng là ma phương nếu tổng mọi hàng, mọi cột và hai đường chéo đều bằng nhau. In CO nếu là ma phương, ngược lại in KHONG.",
+      "starterCode": "n = int(input())\na = [list(map(int, input().split())) for _ in range(n)]\n",
+      "sampleInput": "3\n2 7 6\n9 5 1\n4 3 8",
+      "tests": [
+        {
+          "input": "3\n2 7 6\n9 5 1\n4 3 8",
+          "expected": "CO",
+          "description": "Ma phương 3×3 kinh điển (tổng 15)"
+        },
+        {
+          "input": "3\n1 2 3\n4 5 6\n7 8 9",
+          "expected": "KHONG",
+          "description": "Không phải ma phương"
+        },
+        {
+          "input": "1\n5",
+          "expected": "CO",
+          "description": "Biên: bảng 1×1 luôn là ma phương"
+        }
+      ],
+      "hints": [
+        "Lấy s = sum(a[0]) làm tổng chuẩn, rồi kiểm tra mọi hàng, mọi cột, đường chéo chính và đường chéo phụ.",
+        "s = sum(a[0])\nok = True\nfor i in range(n):\n    if sum(a[i]) != s or sum(a[r][i] for r in range(n)) != s:\n        ok = False\nif sum(a[i][i] for i in range(n)) != s or sum(a[i][n-1-i] for i in range(n)) != s:\n    ok = False",
+        "In CO nếu ok là True, ngược lại in KHONG."
+      ],
+      "solutionCode": "n = int(input())\na = [list(map(int, input().split())) for _ in range(n)]\ns = sum(a[0])\nok = True\nfor i in range(n):\n    if sum(a[i]) != s:\n        ok = False\n    if sum(a[r][i] for r in range(n)) != s:\n        ok = False\nif sum(a[i][i] for i in range(n)) != s:\n    ok = False\nif sum(a[i][n - 1 - i] for i in range(n)) != s:\n    ok = False\nprint(\"CO\" if ok else \"KHONG\")",
+      "solutionExplanation": "So sánh tổng từng hàng, cột và hai đường chéo với tổng chuẩn của hàng 0."
+    },
+    {
+      "id": "sl-53-1",
+      "level": "sua-loi",
+      "title": "Sửa lỗi tạo bảng 2D bị dính hàng [[0]*n]*n",
+      "prompt": "Code dưới muốn tạo bảng n×n toàn số 0 rồi đặt đường chéo chính bằng 1, nhưng lại in toàn số 1 vì lỗi [[0]*n]*n! Hãy sửa lại.",
+      "starterCode": "n = int(input())\na = [[0] * n] * n\nfor i in range(n):\n    a[i][i] = 1\nfor hang in a:\n    print(*hang)\n",
+      "sampleInput": "3",
+      "tests": [
+        {
+          "input": "3",
+          "expected": "1 0 0\n0 1 0\n0 0 1",
+          "description": "Ma trận đơn vị 3×3"
+        },
+        {
+          "input": "1",
+          "expected": "1",
+          "description": "Biên: 1×1"
+        },
+        {
+          "input": "2",
+          "expected": "1 0\n0 1",
+          "description": "2×2"
+        }
+      ],
+      "hints": [
+        "Thay [[0]*n]*n bằng [[0] * n for _ in range(n)].",
+        "a = [[0] * n for _ in range(n)]",
+        "Tạo n hàng độc lập nhau."
+      ],
+      "solutionCode": "n = int(input())\na = [[0] * n for _ in range(n)]\nfor i in range(n):\n    a[i][i] = 1\nfor hang in a:\n    print(*hang)",
+      "solutionExplanation": "Cách tạo bảng 2D chuẩn trong Python."
+    },
+    {
+      "id": "ht-53-1",
+      "level": "hoan-thien",
+      "title": "Hoàn thiện tính tổng từng CỘT của bảng",
+      "prompt": "Dòng 1 nhập m, n. Tiếp m dòng, mỗi dòng n số nguyên. Hoàn thiện để in tổng từng cột trên 1 dòng cách nhau bởi dấu cách.",
+      "starterCode": "m, n = map(int, input().split())\na = [list(map(int, input().split())) for _ in range(m)]\nkq = []\n# TODO: với mỗi cột c từ 0..n-1, tính tổng a[r][c]\n\nprint(*kq)\n",
+      "sampleInput": "2 3\n1 2 3\n4 5 6",
+      "tests": [
+        {
+          "input": "2 3\n1 2 3\n4 5 6",
+          "expected": "5 7 9",
+          "description": "Cột 0:5, Cột 1:7, Cột 2:9"
+        },
+        {
+          "input": "1 3\n7 8 9",
+          "expected": "7 8 9",
+          "description": "Biên: 1 hàng"
+        },
+        {
+          "input": "3 1\n2\n3\n5",
+          "expected": "10",
+          "description": "Biên: 1 cột"
+        }
+      ],
+      "hints": [
+        "Duyệt c in range(n), cộng sum(a[r][c] for r in range(m)).",
+        "for c in range(n):\n    kq.append(sum(a[r][c] for r in range(m)))",
+        "Cố định cột c, duyệt r từ 0 đến m-1."
+      ],
+      "solutionCode": "m, n = map(int, input().split())\na = [list(map(int, input().split())) for _ in range(m)]\nkq = []\nfor c in range(n):\n    kq.append(sum(a[r][c] for r in range(m)))\nprint(*kq)",
+      "solutionExplanation": "Duyệt theo cột của ma trận 2D."
+    },
+    {
+      "id": "tt-53-1",
+      "level": "nang-cao",
+      "title": "Thử thách: Chuyển vị ma trận (đổi hàng thành cột)",
+      "prompt": "Dòng 1 nhập m, n. Tiếp m dòng, mỗi dòng n số nguyên. In ra ma trận chuyển vị kích thước n×m (hàng r của bảng mới là cột r của bảng cũ).",
+      "starterCode": "m, n = map(int, input().split())\na = [list(map(int, input().split())) for _ in range(m)]\n",
+      "sampleInput": "2 3\n1 2 3\n4 5 6",
+      "tests": [
+        {
+          "input": "2 3\n1 2 3\n4 5 6",
+          "expected": "1 4\n2 5\n3 6",
+          "description": "2×3 -> 3×2"
+        },
+        {
+          "input": "1 2\n8 9",
+          "expected": "8\n9",
+          "description": "1×2 -> 2×1"
+        },
+        {
+          "input": "2 2\n1 2\n3 4",
+          "expected": "1 3\n2 4",
+          "description": "Bảng vuông 2×2"
+        }
+      ],
+      "hints": [
+        "Với mỗi cột c trong range(n), in [a[r][c] for r in range(m)].",
+        "for c in range(n):\n    print(*[a[r][c] for r in range(m)])",
+        "Chuyển vị ma trận rất hay gặp trong bài xử lý ảnh/bảng."
+      ],
+      "solutionCode": "m, n = map(int, input().split())\na = [list(map(int, input().split())) for _ in range(m)]\nfor c in range(n):\n    print(*[a[r][c] for r in range(m)])",
+      "solutionExplanation": "Đổi vai trò chỉ số hàng và cột."
+    }
+  ],
+  "summary": {
+    "keyCards": [
+      {
+        "title": "Truy cập ô",
+        "content": "a[hàng][cột], cả hai đều bắt đầu từ 0."
+      },
+      {
+        "title": "Tạo bảng chuẩn",
+        "content": "[[0] * n for _ in range(m)] giúp các hàng độc lập."
+      },
+      {
+        "title": "Hai đường chéo",
+        "content": "Chính: a[i][i]; Phụ: a[i][n - 1 - i]."
+      }
+    ],
+    "selfCheck": [
+      {
+        "question": "Cho a = [[5, 6], [7, 8]]. a[0][1] là số nào?",
+        "options": [
+          "5",
+          "6",
+          "7",
+          "8"
+        ],
+        "answerIndex": 1,
+        "explanation": "Hàng 0 cột 1 là 6."
+      },
+      {
+        "question": "Trong bảng a 3×4, len(a) bằng mấy?",
+        "options": [
+          "3",
+          "4",
+          "12",
+          "7"
+        ],
+        "answerIndex": 0,
+        "explanation": "len(a) là số hàng (3), len(a[0]) là số cột (4)."
+      },
+      {
+        "question": "Vì sao không nên dùng [[0]*3]*3?",
+        "options": [
+          "Báo lỗi cú pháp",
+          "Các hàng dùng chung một list nên sửa 1 hàng làm các hàng khác đổi theo",
+          "Tốn nhiều chữ hơn",
+          "Không chạy trên Python 3"
+        ],
+        "answerIndex": 1,
+        "explanation": "Phép nhân list chỉ sao chép tham chiếu."
+      },
+      {
+        "question": "Ma phương 3×3 gồm các số 1..9 có tổng mỗi hàng bằng mấy?",
+        "options": [
+          "9",
+          "12",
+          "15",
+          "18"
+        ],
+        "answerIndex": 2,
+        "explanation": "(1+...+9)/3 = 45/3 = 15."
+      },
+      {
+        "question": "Để duyệt toàn bộ bảng 2 chiều thường cần mấy vòng lặp lồng nhau?",
+        "options": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "answerIndex": 1,
+        "explanation": "Vòng ngoài duyệt hàng, vòng trong duyệt cột."
+      }
+    ]
+  }
+}

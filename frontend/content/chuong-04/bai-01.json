@@ -1,0 +1,465 @@
+{
+  "id": "4.1",
+  "chapterId": "chuong-04",
+  "chapterTitle": "Chương 4. Chuỗi",
+  "order": 14,
+  "kind": "lesson",
+  "title": "Bài 4.1. Chỉ số và cắt chuỗi",
+  "subtitle": "Chỉ số từ 0, chỉ số âm, s[a:b:k], len() và chuỗi bất biến",
+  "estimatedMinutes": 20,
+  "warmup": {
+    "story": "Cho chuỗi s = \"PYTHON\". Bạn nhớ chỉ số trong Python đếm từ 0.",
+    "code": "s = \"PYTHON\"\nprint(s[0], s[-1], s[::-1])",
+    "question": "Màn hình sẽ in ra kết quả nào?",
+    "options": [
+      "P N NOHTYP",
+      "Y N NOHTYP",
+      "P O PYTHON",
+      "Báo lỗi chỉ số âm"
+    ],
+    "answerIndex": 0,
+    "explanation": "s[0] là ký tự đầu 'P', s[-1] là ký tự cuối 'N', còn s[::-1] đảo ngược chuỗi thành 'NOHTYP'!"
+  },
+  "theory": [
+    {
+      "heading": "Đánh chỉ số và cắt lát chuỗi (Slicing)",
+      "paragraphs": [
+        "Chuỗi là một dãy các ký tự đánh chỉ số (index) từ 0 đến len(s) - 1. Python còn hỗ trợ chỉ số âm đếm ngược từ cuối: -1 là ký tự cuối cùng, -2 là ký tự áp chót.",
+        "Cú pháp cắt chuỗi s[a:b:k] lấy từ vị trí a đến TRƯỚC b (không gồm b) với bước nhảy k. Đặc biệt, s[::-1] đảo ngược toàn bộ chuỗi trong 1 nốt nhạc!"
+      ],
+      "syntax": {
+        "title": "Chỉ số, độ dài và cắt chuỗi",
+        "code": "s = \"PYTHON\"\nprint(len(s))    # 6\nprint(s[1:4])    # \"YTH\" (lấy 1, 2, 3)\nprint(s[::-1])   # \"NOHTYP\"",
+        "caption": "Chuỗi trong Python KHÔNG sửa trực tiếp được (immutable): s[0] = 'J' sẽ báo lỗi!"
+      },
+      "remember": [
+        "Chỉ số bắt đầu từ 0; chỉ số cuối là len(s) - 1 hoặc -1.",
+        "s[a:b:k] lấy từ a đến trước b (giống hệt quy tắc của range!).",
+        "Chuỗi bất biến (immutable): muốn đổi phải tạo chuỗi mới."
+      ],
+      "understand": [
+        "Kiểm tra chuỗi đối xứng (palindrome) như 'radar' hay 'abba' chỉ cần so sánh s == s[::-1]."
+      ],
+      "commonMistakes": [
+        {
+          "wrong": "s = \"cat\"\ns[0] = \"b\"",
+          "right": "s = \"b\" + s[1:]",
+          "reason": "Chuỗi không thể sửa từng ký tự trực tiếp (TypeError)."
+        }
+      ],
+      "glossary": [
+        {
+          "term": "Index",
+          "vietnamese": "Chỉ số",
+          "note": "Vị trí của ký tự trong chuỗi, bắt đầu từ 0."
+        },
+        {
+          "term": "Slicing",
+          "vietnamese": "Cắt chuỗi",
+          "note": "Trích ra một đoạn con s[a:b:k]."
+        },
+        {
+          "term": "Immutable",
+          "vietnamese": "Bất biến",
+          "note": "Không thể sửa trực tiếp nội dung bên trong."
+        }
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "id": "ex-41-1",
+      "title": "Đảo ngược chuỗi bằng s[::-1]",
+      "description": "Minh họa truy cập ký tự và cắt chuỗi.",
+      "code": "s = \"TINHOC\"\nprint(\"Dau:\", s[0], \"Cuoi:\", s[-1])\nprint(\"Cat 0..3:\", s[0:3])\nprint(\"Dao:\", s[::-1])",
+      "lineExplanations": [
+        {
+          "line": 2,
+          "text": "Lấy ký tự đầu T và ký tự cuối C."
+        },
+        {
+          "line": 3,
+          "text": "Lấy các chỉ số 0, 1, 2 → TIN."
+        },
+        {
+          "line": 4,
+          "text": "Bước nhảy -1 đảo ngược chuỗi → COHNIT."
+        }
+      ]
+    },
+    {
+      "id": "ex-41-2",
+      "title": "Kiểm tra chuỗi đối xứng",
+      "description": "So sánh chuỗi gốc với chuỗi đảo ngược.",
+      "code": "s = input()\nif s == s[::-1]:\n    print(\"DOI XUNG\")\nelse:\n    print(\"KHONG\")",
+      "defaultInput": "radar",
+      "lineExplanations": [
+        {
+          "line": 2,
+          "text": "Nếu đọc xuôi giống đọc ngược thì là chuỗi đối xứng."
+        }
+      ]
+    }
+  ],
+  "scene": {
+    "type": "arrayTape",
+    "variant": "slice",
+    "title": "Chuỗi hạt có đánh số & dao cắt đoạn",
+    "description": "Quan sát chỉ số từng ký tự, đoạn cắt s[1:4] và phép đảo chuỗi s[::-1].",
+    "syncedCode": "s = \"PYTHON\"\nprint(s[0], s[-1])\nprint(s[1:4])\nprint(s[::-1])",
+    "customInput": {
+      "label": "Thử nhập một từ khác (tối đa 10 ký tự):",
+      "placeholder": "PYTHON",
+      "defaultValue": "PYTHON",
+      "hint": "Ví dụ: TINHOC hoặc RADAR."
+    },
+    "params": {
+      "text": "PYTHON",
+      "start": 1,
+      "stop": 4
+    }
+  },
+  "applyExercises": [
+    {
+      "id": "ad-41-1",
+      "type": "predict",
+      "prompt": "Cho s = \"ABCDEF\". Kết quả của s[1:4] là gì?",
+      "code": "s = \"ABCDEF\"\nprint(s[1:4])",
+      "acceptedAnswers": [
+        "BCD"
+      ],
+      "placeholder": "Nhập chuỗi kết quả...",
+      "hints": [
+        "Chỉ số 1 là B, 2 là C, 3 là D; không lấy chỉ số 4."
+      ],
+      "explanation": "s[1:4] lấy các ký tự tại vị trí 1, 2, 3 là BCD."
+    },
+    {
+      "id": "ad-41-2",
+      "type": "predict",
+      "prompt": "Cho s = \"HELLO\". Kết quả của s[-2] là ký tự nào?",
+      "acceptedAnswers": [
+        "L"
+      ],
+      "placeholder": "Nhập 1 ký tự...",
+      "hints": [
+        "-1 là 'O', vậy -2 là ký tự đứng ngay trước 'O'."
+      ],
+      "explanation": "s[-2] là ký tự 'L'."
+    },
+    {
+      "id": "ad-41-3",
+      "type": "mcq",
+      "prompt": "Lệnh nào bị báo lỗi với s = \"abc\"?",
+      "options": [
+        "len(s)",
+        "s[0]",
+        "s[0] = \"A\"",
+        "s[::-1]"
+      ],
+      "answerIndex": 2,
+      "hints": [
+        "Chuỗi có sửa trực tiếp được không?"
+      ],
+      "explanation": "Chuỗi bất biến nên s[0] = 'A' gây TypeError."
+    },
+    {
+      "id": "ad-41-4",
+      "type": "predict",
+      "prompt": "Cho s = \"PYTHON\". Kết quả của s[:2] + s[-2:] là gì?",
+      "acceptedAnswers": [
+        "PYON"
+      ],
+      "placeholder": "Nhập chuỗi...",
+      "hints": [
+        "2 ký tự đầu + 2 ký tự cuối."
+      ],
+      "explanation": "PY + ON = PYON."
+    },
+    {
+      "id": "ad-41-5",
+      "type": "predict",
+      "prompt": "len(\"\") (chuỗi rỗng) bằng mấy?",
+      "acceptedAnswers": [
+        "0"
+      ],
+      "placeholder": "Nhập số...",
+      "hints": [
+        "Không có ký tự nào."
+      ],
+      "explanation": "Độ dài chuỗi rỗng là 0."
+    }
+  ],
+  "codingExercises": [
+    {
+      "id": "lt-41-1",
+      "level": "luyen-tap",
+      "title": "Kiểm tra chuỗi đối xứng",
+      "prompt": "Nhập một chuỗi s (không dấu cách). In CO nếu s là chuỗi đối xứng (đọc xuôi ngược giống nhau), ngược lại in KHONG.",
+      "starterCode": "s = input()\n",
+      "sampleInput": "abba",
+      "tests": [
+        {
+          "input": "abba",
+          "expected": "CO",
+          "description": "Đối xứng độ dài chẵn"
+        },
+        {
+          "input": "radar",
+          "expected": "CO",
+          "description": "Đối xứng độ dài lẻ"
+        },
+        {
+          "input": "python",
+          "expected": "KHONG",
+          "description": "Không đối xứng"
+        },
+        {
+          "input": "a",
+          "expected": "CO",
+          "description": "Biên: 1 ký tự luôn đối xứng"
+        }
+      ],
+      "hints": [
+        "So sánh s với s[::-1].",
+        "if s == s[::-1]:\n    print(\"CO\")\nelse:\n    print(\"KHONG\")",
+        "s[::-1] tạo ra chuỗi đảo ngược của s."
+      ],
+      "solutionCode": "s = input()\nif s == s[::-1]:\n    print(\"CO\")\nelse:\n    print(\"KHONG\")",
+      "solutionExplanation": "Chuỗi đối xứng khi và chỉ khi bằng chính chuỗi đảo của nó."
+    },
+    {
+      "id": "lt-41-2",
+      "level": "luyen-tap",
+      "title": "Ký tự đầu, cuối và độ dài",
+      "prompt": "Nhập một chuỗi s khác rỗng. In trên 1 dòng gồm: độ dài chuỗi, ký tự đầu tiên và ký tự cuối cùng (cách nhau bởi 1 dấu cách).",
+      "starterCode": "s = input()\n",
+      "sampleInput": "Python",
+      "tests": [
+        {
+          "input": "Python",
+          "expected": "6 P n",
+          "description": "Chuỗi 6 ký tự"
+        },
+        {
+          "input": "A",
+          "expected": "1 A A",
+          "description": "Biên: 1 ký tự"
+        },
+        {
+          "input": "Tin hoc",
+          "expected": "7 T c",
+          "description": "Chuỗi có khoảng trắng"
+        }
+      ],
+      "hints": [
+        "Dùng len(s), s[0], s[-1].",
+        "print(len(s), s[0], s[-1])",
+        "Với chuỗi 1 ký tự, s[0] và s[-1] đều là ký tự duy nhất đó."
+      ],
+      "solutionCode": "s = input()\nprint(len(s), s[0], s[-1])",
+      "solutionExplanation": "Chỉ số 0 lấy đầu, -1 lấy cuối, len() lấy độ dài."
+    },
+    {
+      "id": "nc-41-1",
+      "level": "nang-cao",
+      "title": "Chuỗi đối xứng bỏ qua hoa–thường và dấu cách",
+      "prompt": "Nhập một câu s (có thể chứa chữ hoa, chữ thường và dấu cách, ví dụ \"A man a plan a canal Panama\"). Bỏ hết dấu cách và không phân biệt hoa–thường rồi kiểm tra có đối xứng không (in CO hoặc KHONG).",
+      "starterCode": "s = input()\n# Bỏ dấu cách bằng .replace(' ', '') và đổi thường bằng .lower()\n",
+      "sampleInput": "A man a plan a canal Panama",
+      "tests": [
+        {
+          "input": "A man a plan a canal Panama",
+          "expected": "CO",
+          "description": "Câu kinh điển đối xứng"
+        },
+        {
+          "input": "Never odd or even",
+          "expected": "CO",
+          "description": "Đối xứng có chữ hoa và dấu cách"
+        },
+        {
+          "input": "Xin chao cac ban",
+          "expected": "KHONG",
+          "description": "Không đối xứng"
+        }
+      ],
+      "hints": [
+        "Chuẩn hóa: t = s.replace(' ', '').lower().",
+        "t = s.replace(\" \", \"\").lower()\nprint(\"CO\" if t == t[::-1] else \"KHONG\")",
+        "Sau khi làm sạch, chỉ cần kiểm tra t == t[::-1]."
+      ],
+      "solutionCode": "s = input()\nt = s.replace(\" \", \"\").lower()\nif t == t[::-1]:\n    print(\"CO\")\nelse:\n    print(\"KHONG\")",
+      "solutionExplanation": "Loại bỏ dấu cách và đưa về chữ thường trước khi kiểm tra đối xứng."
+    },
+    {
+      "id": "sl-41-1",
+      "level": "sua-loi",
+      "title": "Sửa lỗi sửa trực tiếp ký tự chuỗi (TypeError)",
+      "prompt": "Code dưới muốn đổi ký tự đầu của chuỗi s thành chữ 'P' nhưng báo lỗi vì chuỗi bất biến! Hãy sửa lại cho đúng.",
+      "starterCode": "s = input()\ns[0] = \"P\"\nprint(s)\n",
+      "sampleInput": "cython",
+      "tests": [
+        {
+          "input": "cython",
+          "expected": "Python",
+          "description": "cython -> Python"
+        },
+        {
+          "input": "a",
+          "expected": "P",
+          "description": "Biên: 1 ký tự"
+        },
+        {
+          "input": "jython",
+          "expected": "Python",
+          "description": "jython -> Python"
+        }
+      ],
+      "hints": [
+        "Tạo chuỗi mới bằng \"P\" + s[1:].",
+        "s = \"P\" + s[1:]\nprint(s)",
+        "Chuỗi bất biến nên phải ghép lát cắt tạo chuỗi mới."
+      ],
+      "solutionCode": "s = input()\ns = \"P\" + s[1:]\nprint(s)",
+      "solutionExplanation": "Dùng slicing s[1:] để tạo chuỗi mới."
+    },
+    {
+      "id": "ht-41-1",
+      "level": "hoan-thien",
+      "title": "Hoàn thiện trích xuất ký tự ở vị trí chẵn",
+      "prompt": "Nhập chuỗi s. Hoàn thiện bằng lát cắt s[...] để in các ký tự nằm ở chỉ số chẵn (0, 2, 4, ...).",
+      "starterCode": "s = input()\n# TODO: dùng cắt chuỗi bước nhảy 2\n",
+      "sampleInput": "ABCDEF",
+      "tests": [
+        {
+          "input": "ABCDEF",
+          "expected": "ACE",
+          "description": "0, 2, 4 -> ACE"
+        },
+        {
+          "input": "P",
+          "expected": "P",
+          "description": "Biên: 1 ký tự"
+        },
+        {
+          "input": "0123456",
+          "expected": "0246",
+          "description": "7 ký tự"
+        }
+      ],
+      "hints": [
+        "s[::2] lấy từ đầu đến cuối với bước nhảy 2.",
+        "print(s[::2])",
+        "Cú pháp s[::k] rất ngắn gọn."
+      ],
+      "solutionCode": "s = input()\nprint(s[::2])",
+      "solutionExplanation": "Cắt lát chuỗi với bước nhảy 2."
+    },
+    {
+      "id": "tt-41-1",
+      "level": "luyen-tap",
+      "title": "Thử thách: Lấy 3 ký tự giữa hoặc đảo nửa sau",
+      "prompt": "Nhập chuỗi s có độ dài chẵn (>= 2). Cắt chuỗi làm 2 nửa bằng nhau rồi in nửa sau ghép trước nửa đầu (ví dụ 'PYTHON' -> 'HONPYT').",
+      "starterCode": "s = input()\n",
+      "sampleInput": "PYTHON",
+      "tests": [
+        {
+          "input": "PYTHON",
+          "expected": "HONPYT",
+          "description": "PYT | HON -> HONPYT"
+        },
+        {
+          "input": "AB",
+          "expected": "BA",
+          "description": "Biên: 2 ký tự"
+        },
+        {
+          "input": "12345678",
+          "expected": "56781234",
+          "description": "8 ký tự"
+        }
+      ],
+      "hints": [
+        "mid = len(s) // 2; in s[mid:] + s[:mid].",
+        "mid = len(s) // 2\nprint(s[mid:] + s[:mid])",
+        "Cắt đôi chuỗi bằng // 2."
+      ],
+      "solutionCode": "s = input()\nmid = len(s) // 2\nprint(s[mid:] + s[:mid])",
+      "solutionExplanation": "Luyện thành thạo slicing s[mid:] và s[:mid]."
+    }
+  ],
+  "summary": {
+    "keyCards": [
+      {
+        "title": "Chỉ số",
+        "content": "Đầu là 0, cuối là -1, độ dài là len(s)."
+      },
+      {
+        "title": "Cắt lát",
+        "content": "s[a:b:k] lấy từ a đến trước b; s[::-1] đảo chuỗi."
+      },
+      {
+        "title": "Bất biến",
+        "content": "Không gán trực tiếp s[i] = ... được."
+      }
+    ],
+    "selfCheck": [
+      {
+        "question": "len(\"Python\") bằng mấy?",
+        "options": [
+          "5",
+          "6",
+          "7",
+          "0"
+        ],
+        "answerIndex": 1,
+        "explanation": "Python có 6 chữ cái."
+      },
+      {
+        "question": "\"abcdef\"[::2] cho chuỗi nào?",
+        "options": [
+          "ace",
+          "bdf",
+          "ab",
+          "fedcba"
+        ],
+        "answerIndex": 0,
+        "explanation": "Bước nhảy 2 lấy vị trí 0, 2, 4 → ace."
+      },
+      {
+        "question": "Chỉ số của ký tự đầu tiên trong chuỗi luôn là?",
+        "options": [
+          "1",
+          "0",
+          "-1",
+          "len(s)"
+        ],
+        "answerIndex": 1,
+        "explanation": "Python đánh số từ 0."
+      },
+      {
+        "question": "\"abc\"[10] gây lỗi gì?",
+        "options": [
+          "IndexError",
+          "TypeError",
+          "ValueError",
+          "KeyError"
+        ],
+        "answerIndex": 0,
+        "explanation": "Truy cập vượt quá độ dài gây IndexError."
+      },
+      {
+        "question": "\"hello\"[-1] là ký tự nào?",
+        "options": [
+          "h",
+          "e",
+          "o",
+          "l"
+        ],
+        "answerIndex": 2,
+        "explanation": "Chỉ số -1 là ký tự cuối cùng."
+      }
+    ]
+  }
+}

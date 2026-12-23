@@ -1,0 +1,484 @@
+{
+  "id": "2.1",
+  "chapterId": "chuong-02",
+  "chapterTitle": "Chương 2. Rẽ nhánh",
+  "order": 7,
+  "kind": "lesson",
+  "title": "Bài 2.1. So sánh và logic",
+  "subtitle": "Các phép == != < > <= >=, toán tử and, or, not và bảng chân trị",
+  "estimatedMinutes": 20,
+  "warmup": {
+    "story": "Để được vào rạp xem phim đặc biệt, bạn cần CÓ VÉ và ĐI ĐÚNG GIỜ. Hôm nay bạn Minh có vé (True) nhưng đến trễ (False).",
+    "code": "co_ve = True\ndung_gio = False\nprint(co_ve and dung_gio)\nprint(co_ve or dung_gio)",
+    "question": "Hai dòng print in ra lần lượt là gì?",
+    "options": [
+      "True và True",
+      "False và True",
+      "True và False",
+      "False và False"
+    ],
+    "answerIndex": 1,
+    "explanation": "and yêu cầu CẢ HAI đều True nên ra False. Còn or chỉ cần ÍT NHẤT MỘT điều kiện True nên ra True!"
+  },
+  "theory": [
+    {
+      "heading": "Phép so sánh và toán tử logic",
+      "paragraphs": [
+        "Phép so sánh luôn trả về True hoặc False: == (bằng), != (khác), <, >, <=, >=. Python còn cho phép viết so sánh liên tiếp rất tự nhiên như 0 <= diem <= 10.",
+        "Để ghép nhiều điều kiện, ta dùng 3 toán tử logic: and (và — cả hai cùng đúng), or (hoặc — ít nhất một đúng), not (phủ định — đảo ngược đúng thành sai)."
+      ],
+      "syntax": {
+        "title": "Bảng chân trị & so sánh kép",
+        "code": "diem = 8.5\nprint(0 <= diem <= 10)   # True\nprint(True and False)    # False\nprint(True or False)     # True\nprint(not True)          # False",
+        "caption": "Nhớ phân biệt: = là gán, còn == mới là so sánh bằng!"
+      },
+      "remember": [
+        "== là so sánh bằng, != là so sánh khác.",
+        "and: chỉ True khi CẢ HAI đều True.",
+        "or: chỉ False khi CẢ HAI đều False.",
+        "not: đảo True ↔ False."
+      ],
+      "understand": [
+        "Một số n chia hết cho 2 khi n % 2 == 0.",
+        "Năm nhuận: chia hết cho 400 HOẶC (chia hết cho 4 VÀ không chia hết cho 100)."
+      ],
+      "commonMistakes": [
+        {
+          "wrong": "if a = 5:",
+          "right": "if a == 5:",
+          "reason": "Dùng một dấu = là gán, không phải so sánh!"
+        },
+        {
+          "wrong": "n % 2 == 0 and 3 == 0",
+          "right": "n % 2 == 0 and n % 3 == 0",
+          "reason": "Mỗi vế của and phải là một điều kiện đầy đủ."
+        }
+      ],
+      "glossary": [
+        {
+          "term": "Comparison",
+          "vietnamese": "Phép so sánh",
+          "note": "So sánh hai giá trị, trả về True/False."
+        },
+        {
+          "term": "Logical operator",
+          "vietnamese": "Toán tử logic",
+          "note": "Gồm and, or, not."
+        },
+        {
+          "term": "Truth table",
+          "vietnamese": "Bảng chân trị",
+          "note": "Bảng liệt kê mọi trường hợp True/False."
+        }
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "id": "ex-21-1",
+      "title": "Kiểm tra điểm hợp lệ",
+      "description": "So sánh kép 0 <= diem <= 10 cực gọn của Python.",
+      "code": "diem = 8.5\nhop_le = 0 <= diem <= 10\nprint(hop_le)",
+      "lineExplanations": [
+        {
+          "line": 1,
+          "text": "Gán điểm 8.5."
+        },
+        {
+          "line": 2,
+          "text": "Kiểm tra đồng thời 0 <= diem và diem <= 10."
+        },
+        {
+          "line": 3,
+          "text": "In ra True."
+        }
+      ]
+    },
+    {
+      "id": "ex-21-2",
+      "title": "Điều kiện năm nhuận",
+      "description": "Kết hợp %, ==, !=, and và or.",
+      "code": "nam = 2024\nnhuan = (nam % 400 == 0) or (nam % 4 == 0 and nam % 100 != 0)\nprint(nhuan)",
+      "lineExplanations": [
+        {
+          "line": 1,
+          "text": "Xét năm 2024."
+        },
+        {
+          "line": 2,
+          "text": "2024 chia hết cho 4 và không chia hết cho 100 → True."
+        },
+        {
+          "line": 3,
+          "text": "In ra True."
+        }
+      ]
+    }
+  ],
+  "scene": {
+    "type": "branchTrack",
+    "variant": "circuit",
+    "title": "Mạch đèn với hai công tắc A và B",
+    "description": "Thử đóng/mở công tắc A và B để xem đèn sáng hay tắt với and, or, not.",
+    "syncedCode": "A = True\nB = False\nprint(A and B)\nprint(A or B)\nprint(not A)",
+    "customInput": {
+      "label": "Thử hai công tắc A B (True/False hoặc 1/0):",
+      "placeholder": "True False",
+      "defaultValue": "True False",
+      "hint": "Ví dụ: True True hoặc False False."
+    },
+    "params": {}
+  },
+  "applyExercises": [
+    {
+      "id": "ad-21-1",
+      "type": "predict",
+      "prompt": "Kết quả của (5 > 3) and (2 == 4) là True hay False?",
+      "acceptedAnswers": [
+        "False"
+      ],
+      "placeholder": "True hoặc False",
+      "hints": [
+        "5 > 3 là True, còn 2 == 4 là False. True and False cho gì?"
+      ],
+      "explanation": "Phép and cần cả hai vế cùng True nên kết quả là False."
+    },
+    {
+      "id": "ad-21-2",
+      "type": "predict",
+      "prompt": "Kết quả của not (10 < 5) là True hay False?",
+      "acceptedAnswers": [
+        "True"
+      ],
+      "placeholder": "True hoặc False",
+      "hints": [
+        "10 < 5 là False, phủ định của False là..."
+      ],
+      "explanation": "not False bằng True."
+    },
+    {
+      "id": "ad-21-3",
+      "type": "mcq",
+      "prompt": "Biểu thức nào kiểm tra n là số chẵn?",
+      "options": [
+        "n / 2 == 0",
+        "n % 2 == 0",
+        "n // 2 == 0",
+        "n % 2 != 0"
+      ],
+      "answerIndex": 1,
+      "hints": [
+        "Số chẵn chia 2 có số dư bằng 0."
+      ],
+      "explanation": "n % 2 == 0 đúng khi và chỉ khi n chia hết cho 2."
+    },
+    {
+      "id": "ad-21-4",
+      "type": "predict",
+      "prompt": "Kết quả của (3 <= 3) and (4 != 5) là gì?",
+      "acceptedAnswers": [
+        "True"
+      ],
+      "placeholder": "True hoặc False",
+      "hints": [
+        "Cả hai vế đều Đúng."
+      ],
+      "explanation": "True and True -> True."
+    },
+    {
+      "id": "ad-21-5",
+      "type": "predict",
+      "prompt": "Kết quả của (7 % 2 == 0) or (7 > 5) là gì?",
+      "acceptedAnswers": [
+        "True"
+      ],
+      "placeholder": "True hoặc False",
+      "hints": [
+        "False or True bằng gì?"
+      ],
+      "explanation": "Chỉ cần 1 vế True thì phép or là True."
+    }
+  ],
+  "codingExercises": [
+    {
+      "id": "lt-21-1",
+      "level": "luyen-tap",
+      "title": "Số chẵn và chia hết cho 3",
+      "prompt": "Nhập một số nguyên n. In ra True nếu n vừa là số chẵn vừa chia hết cho 3, ngược lại in False.",
+      "starterCode": "n = int(input())\n# In True hoặc False\n",
+      "sampleInput": "12",
+      "tests": [
+        {
+          "input": "12",
+          "expected": "True",
+          "description": "12 chia hết cho cả 2 và 3"
+        },
+        {
+          "input": "8",
+          "expected": "False",
+          "description": "Chẵn nhưng không chia hết cho 3"
+        },
+        {
+          "input": "0",
+          "expected": "True",
+          "description": "Biên: 0 chia hết cho cả 2 và 3"
+        },
+        {
+          "input": "9",
+          "expected": "False",
+          "description": "Chia hết cho 3 nhưng lẻ"
+        }
+      ],
+      "hints": [
+        "Ghép hai điều kiện n % 2 == 0 và n % 3 == 0 bằng and.",
+        "print(n % 2 == 0 and n % 3 == 0)",
+        "Kết quả của biểu thức logic tự động là True hoặc False."
+      ],
+      "solutionCode": "n = int(input())\nprint(n % 2 == 0 and n % 3 == 0)",
+      "solutionExplanation": "Phép and kiểm tra cả hai điều kiện chia hết cùng đúng."
+    },
+    {
+      "id": "lt-21-2",
+      "level": "luyen-tap",
+      "title": "Kiểm tra tuổi học sinh THCS",
+      "prompt": "Nhập tuổi t (số nguyên). In True nếu tuổi nằm trong đoạn từ 11 đến 15 (gồm cả 11 và 15), ngược lại in False.",
+      "starterCode": "t = int(input())\n",
+      "sampleInput": "12",
+      "tests": [
+        {
+          "input": "12",
+          "expected": "True",
+          "description": "Tuổi 12 hợp lệ"
+        },
+        {
+          "input": "11",
+          "expected": "True",
+          "description": "Biên dưới 11"
+        },
+        {
+          "input": "15",
+          "expected": "True",
+          "description": "Biên trên 15"
+        },
+        {
+          "input": "10",
+          "expected": "False",
+          "description": "Ngoài khoảng"
+        }
+      ],
+      "hints": [
+        "Dùng so sánh kép 11 <= t <= 15.",
+        "print(11 <= t <= 15)",
+        "Python hỗ trợ trực tiếp dạng a <= x <= b."
+      ],
+      "solutionCode": "t = int(input())\nprint(11 <= t <= 15)",
+      "solutionExplanation": "11 <= t <= 15 kiểm tra đồng thời t >= 11 và t <= 15."
+    },
+    {
+      "id": "nc-21-1",
+      "level": "nang-cao",
+      "title": "Kiểm tra năm nhuận",
+      "prompt": "Nhập một năm dương lịch y (số nguyên dương). In True nếu là năm nhuận, ngược lại in False. (Gợi ý: năm 1900 KHÔNG nhuận, năm 2000 nhuận!).",
+      "starterCode": "y = int(input())\n# Viết biểu thức kiểm tra năm nhuận\n",
+      "sampleInput": "2024",
+      "tests": [
+        {
+          "input": "2024",
+          "expected": "True",
+          "description": "Chia hết 4, không chia hết 100"
+        },
+        {
+          "input": "1900",
+          "expected": "False",
+          "description": "Biên thế kỷ: 1900 không nhuận"
+        },
+        {
+          "input": "2000",
+          "expected": "True",
+          "description": "Biên 400 năm: 2000 nhuận"
+        },
+        {
+          "input": "2023",
+          "expected": "False",
+          "description": "Năm thường"
+        }
+      ],
+      "hints": [
+        "Chia hết cho 400 luôn nhuận; hoặc chia hết cho 4 nhưng không chia hết cho 100.",
+        "print((y % 400 == 0) or (y % 4 == 0 and y % 100 != 0))",
+        "Dùng ngoặc tròn để ghép nhóm điều kiện cho rõ ràng."
+      ],
+      "solutionCode": "y = int(input())\nprint((y % 400 == 0) or (y % 4 == 0 and y % 100 != 0))",
+      "solutionExplanation": "Công thức chuẩn lịch Gregory xử lý chính xác cả năm 1900 và 2000."
+    },
+    {
+      "id": "sl-21-1",
+      "level": "sua-loi",
+      "title": "Sửa lỗi dùng dấu = thay cho == và thiếu vế and",
+      "prompt": "Sửa đoạn code dưới để kiểm tra số nguyên n chia hết cho cả 2 và 5 (in True hoặc False).",
+      "starterCode": "n = int(input())\nprint(n % 2 = 0 and 5 == 0)\n",
+      "sampleInput": "20",
+      "tests": [
+        {
+          "input": "20",
+          "expected": "True",
+          "description": "20 chia hết cả 2 và 5"
+        },
+        {
+          "input": "15",
+          "expected": "False",
+          "description": "Chỉ chia hết 5"
+        },
+        {
+          "input": "0",
+          "expected": "True",
+          "description": "Biên: 0"
+        }
+      ],
+      "hints": [
+        "Dùng == và viết đủ n % 5 == 0.",
+        "print(n % 2 == 0 and n % 5 == 0)",
+        "Mỗi vế của and phải là một điều kiện hoàn chỉnh."
+      ],
+      "solutionCode": "n = int(input())\nprint(n % 2 == 0 and n % 5 == 0)",
+      "solutionExplanation": "Sửa dấu == và viết đủ điều kiện thứ hai."
+    },
+    {
+      "id": "ht-21-1",
+      "level": "hoan-thien",
+      "title": "Hoàn thiện điều kiện vé miễn phí",
+      "prompt": "Khách được miễn vé vào bảo tàng nếu tuổi < 6 HOẶC tuổi >= 65. Nhập tuổi t, in True nếu được miễn, ngược lại False.",
+      "starterCode": "t = int(input())\n# TODO: dùng toán tử or\n",
+      "sampleInput": "5",
+      "tests": [
+        {
+          "input": "5",
+          "expected": "True",
+          "description": "Trẻ em dưới 6 tuổi"
+        },
+        {
+          "input": "65",
+          "expected": "True",
+          "description": "Biên: đúng 65 tuổi"
+        },
+        {
+          "input": "20",
+          "expected": "False",
+          "description": "Tuổi 20 không miễn"
+        }
+      ],
+      "hints": [
+        "Ghép t < 6 và t >= 65 bằng or.",
+        "print(t < 6 or t >= 65)",
+        "Dùng or cho điều kiện 'hoặc'."
+      ],
+      "solutionCode": "t = int(input())\nprint(t < 6 or t >= 65)",
+      "solutionExplanation": "Sử dụng toán tử logic or."
+    },
+    {
+      "id": "tt-21-1",
+      "level": "nang-cao",
+      "title": "Thử thách: Kiểm tra 3 số lập thành cấp số cộng",
+      "prompt": "Nhập 3 số nguyên a, b, c (3 dòng). In True nếu a, b, c theo đúng thứ tự lập thành cấp số cộng (tức b - a == c - b), ngược lại in False.",
+      "starterCode": "a = int(input())\nb = int(input())\nc = int(input())\n",
+      "sampleInput": "3\n6\n9",
+      "tests": [
+        {
+          "input": "3\n6\n9",
+          "expected": "True",
+          "description": "3, 6, 9 bước +3"
+        },
+        {
+          "input": "10\n5\n0",
+          "expected": "True",
+          "description": "Bước âm -5"
+        },
+        {
+          "input": "1\n2\n4",
+          "expected": "False",
+          "description": "Không đều"
+        }
+      ],
+      "hints": [
+        "Kiểm tra b - a == c - b.",
+        "print(b - a == c - b)",
+        "Khoảng cách liên tiếp bằng nhau."
+      ],
+      "solutionCode": "a = int(input())\nb = int(input())\nc = int(input())\nprint(b - a == c - b)",
+      "solutionExplanation": "Biểu thức so sánh hiệu hai cặp liên tiếp."
+    }
+  ],
+  "summary": {
+    "keyCards": [
+      {
+        "title": "So sánh",
+        "content": "==, !=, <, >, <=, >= luôn trả về True hoặc False."
+      },
+      {
+        "title": "Logic",
+        "content": "and (cả hai đúng), or (ít nhất một đúng), not (đảo ngược)."
+      },
+      {
+        "title": "So sánh kép",
+        "content": "Viết ngắn gọn 0 <= x <= 10 trong Python."
+      }
+    ],
+    "selfCheck": [
+      {
+        "question": "5 != 5 trả về gì?",
+        "options": [
+          "True",
+          "False",
+          "0",
+          "Lỗi"
+        ],
+        "answerIndex": 1,
+        "explanation": "5 bằng 5 nên phép khác != là False."
+      },
+      {
+        "question": "False or True trả về gì?",
+        "options": [
+          "True",
+          "False",
+          "None",
+          "Lỗi"
+        ],
+        "answerIndex": 0,
+        "explanation": "or chỉ cần 1 vế True."
+      },
+      {
+        "question": "Năm 1900 có phải năm nhuận không?",
+        "options": [
+          "Có",
+          "Không",
+          "Tùy năm",
+          "Không xác định"
+        ],
+        "answerIndex": 1,
+        "explanation": "1900 chia hết cho 100 nhưng không chia hết cho 400 nên không nhuận."
+      },
+      {
+        "question": "Dấu nào dùng để so sánh bằng?",
+        "options": [
+          "=",
+          "==",
+          "===",
+          ":="
+        ],
+        "answerIndex": 1,
+        "explanation": "So sánh bằng dùng hai dấu bằng ==."
+      },
+      {
+        "question": "not (True and False) bằng gì?",
+        "options": [
+          "True",
+          "False",
+          "Lỗi",
+          "0"
+        ],
+        "answerIndex": 0,
+        "explanation": "True and False là False, not False là True."
+      }
+    ]
+  }
+}

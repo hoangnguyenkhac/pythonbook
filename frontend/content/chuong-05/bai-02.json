@@ -1,0 +1,450 @@
+{
+  "id": "5.2",
+  "chapterId": "chuong-05",
+  "chapterTitle": "Chương 5. Danh sách và các cấu trúc dữ liệu",
+  "order": 17,
+  "kind": "lesson",
+  "title": "Bài 5.2. Duyệt và xử lý danh sách",
+  "subtitle": "sum, max, min, sorted vs sort, bẫy b = a và list comprehension cơ bản",
+  "estimatedMinutes": 25,
+  "warmup": {
+    "story": "Bạn Lan muốn tạo bản sao b của danh sách a rồi sửa b[0]:",
+    "code": "a = [1, 2, 3]\nb = a\nb[0] = 99\nprint(a)",
+    "question": "Màn hình in ra danh sách a như thế nào?",
+    "options": [
+      "[1, 2, 3]",
+      "[99, 2, 3]",
+      "[99, 99, 99]",
+      "Báo lỗi"
+    ],
+    "answerIndex": 1,
+    "explanation": "Cẩn thận cái bẫy kinh điển! b = a KHÔNG tạo bản sao mới mà chỉ dán thêm nhãn b vào CÙNG chiếc hộp a! Muốn sao chép độc lập phải viết b = a.copy() hoặc b = a[:]!"
+  },
+  "theory": [
+    {
+      "heading": "Nhập dãy số, hàm thống kê và List Comprehension",
+      "paragraphs": [
+        "Cách nhập nhanh 1 dòng số nguyên cực phổ biến khi đi thi: a = list(map(int, input().split())).",
+        "Python có sẵn sum(a), max(a), min(a). Để sắp xếp: a.sort() sửa trực tiếp list a, còn b = sorted(a) tạo ra list mới đã sắp xếp mà giữ nguyên a.",
+        "List comprehension giúp tạo hoặc lọc list cực gọn trên 1 dòng: chan = [x for x in a if x % 2 == 0]."
+      ],
+      "syntax": {
+        "title": "Duyệt, sao chép đúng và list comprehension",
+        "code": "a = list(map(int, input().split()))\nb = a.copy()                    # Bản sao độc lập!\nprint(sum(a), max(a), min(a))\nbinh_phuong = [x * x for x in a]\nso_chan = [x for x in a if x % 2 == 0]",
+        "caption": "Phân biệt: for x in a (duyệt theo giá trị) và for i in range(len(a)) (duyệt theo chỉ số)."
+      },
+      "remember": [
+        "b = a không tạo bản sao; hãy dùng b = a.copy() hoặc b = a[:].",
+        "sorted(a) trả về list mới; a.sort() sửa trực tiếp a và trả về None.",
+        "sum(), max(), min() dùng trực tiếp cho danh sách số."
+      ],
+      "understand": [
+        "Muốn tìm số lớn thứ hai (khác số lớn nhất): tìm m1 = max(a), lọc các số < m1 rồi lấy max lần nữa!"
+      ],
+      "commonMistakes": [
+        {
+          "wrong": "b = a.sort()",
+          "right": "b = sorted(a)",
+          "reason": "a.sort() trả về None!"
+        }
+      ],
+      "glossary": [
+        {
+          "term": "Alias / Reference",
+          "vietnamese": "Cùng tham chiếu",
+          "note": "Hai biến cùng trỏ tới một danh sách trong bộ nhớ."
+        },
+        {
+          "term": "List comprehension",
+          "vietnamese": "Biểu thức tạo danh sách",
+          "note": "Cú pháp [biểu_thức for x in dãy if điều_kiện]."
+        }
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "id": "ex-52-1",
+      "title": "Nhập dãy số và tính thống kê",
+      "description": "Tính tổng, lớn nhất, trung bình và đếm số chẵn.",
+      "code": "a = list(map(int, input().split()))\nprint('Max:', max(a))\nprint(f'TB: {sum(a)/len(a):.2f}')\nchan = [x for x in a if x % 2 == 0]\nprint('So chan:', len(chan))",
+      "defaultInput": "4 9 2 7 6",
+      "lineExplanations": [
+        {
+          "line": 1,
+          "text": "Tách dòng nhập và đổi từng từ thành int."
+        },
+        {
+          "line": 4,
+          "text": "List comprehension lọc tất cả các số chẵn."
+        }
+      ]
+    },
+    {
+      "id": "ex-52-2",
+      "title": "So sánh b = a và b = a.copy()",
+      "description": "Thấy rõ sự khác nhau giữa cùng trỏ và bản sao thật.",
+      "code": "a = [1, 2, 3]\nc = a.copy()\nc[0] = 99\nprint('a van la:', a)\nprint('c thanh:', c)",
+      "lineExplanations": [
+        {
+          "line": 2,
+          "text": "copy() tạo vùng nhớ mới hoàn toàn độc lập."
+        }
+      ]
+    }
+  ],
+  "scene": {
+    "type": "arrayTape",
+    "variant": "scanAlias",
+    "title": "Tia quét qua từng phần tử & hai nhãn cùng trỏ một hộp",
+    "description": "Xem tia quét tìm phần tử lớn nhất, sau đó quan sát hiện tượng b = a cùng trỏ một danh sách.",
+    "syncedCode": "a = [4, 9, 2, 7, 5]\nbest = a[0]\nfor x in a:\n    if x > best: best = x\nb = a   # Hai nhãn cùng trỏ!",
+    "customInput": {
+      "label": "Thử nhập dãy số (tối đa 8 số):",
+      "placeholder": "4 9 2 7 5",
+      "defaultValue": "4 9 2 7 5",
+      "hint": "Ví dụ: 3 12 6 15 8."
+    },
+    "params": {}
+  },
+  "applyExercises": [
+    {
+      "id": "ad-52-1",
+      "type": "mcq",
+      "prompt": "Cách nào tạo bản sao ĐỘC LẬP của danh sách a?",
+      "options": [
+        "b = a",
+        "b = a.copy()",
+        "b = a.sort()",
+        "b = print(a)"
+      ],
+      "answerIndex": 1,
+      "hints": [
+        "Cần phương thức sao chép hoặc lát cắt a[:]."
+      ],
+      "explanation": "a.copy() (hoặc a[:]) tạo một danh sách mới độc lập."
+    },
+    {
+      "id": "ad-52-2",
+      "type": "predict",
+      "prompt": "Kết quả của [x * 2 for x in [1, 2, 3]] là gì?",
+      "acceptedAnswers": [
+        "[2, 4, 6]"
+      ],
+      "placeholder": "[...]",
+      "hints": [
+        "Nhân đôi từng phần tử 1, 2, 3."
+      ],
+      "explanation": "List comprehension tạo ra [2, 4, 6]."
+    },
+    {
+      "id": "ad-52-3",
+      "type": "fill",
+      "prompt": "Điền hàm để lấy danh sách đã sắp xếp MÀ KHÔNG làm thay đổi danh sách a gốc: b = ______(a)",
+      "acceptedAnswers": [
+        "sorted"
+      ],
+      "placeholder": "Tên hàm...",
+      "hints": [
+        "Giống sort nhưng thêm đuôi -ed."
+      ],
+      "explanation": "sorted(a) trả về bản sao đã sắp xếp."
+    },
+    {
+      "id": "ad-52-4",
+      "type": "predict",
+      "prompt": "Kết quả của [x for x in [1, 2, 3, 4] if x > 2] là gì?",
+      "acceptedAnswers": [
+        "[3, 4]"
+      ],
+      "placeholder": "[...]",
+      "hints": [
+        "Chỉ giữ các phần tử lớn hơn 2."
+      ],
+      "explanation": "[3, 4]."
+    },
+    {
+      "id": "ad-52-5",
+      "type": "mcq",
+      "prompt": "Hàm nào trả về giá trị NHỎ NHẤT trong danh sách số a?",
+      "options": [
+        "min(a)",
+        "small(a)",
+        "low(a)",
+        "first(a)"
+      ],
+      "answerIndex": 0,
+      "hints": [
+        "Đối ngược với max(a)."
+      ],
+      "explanation": "min(a)."
+    }
+  ],
+  "codingExercises": [
+    {
+      "id": "lt-52-1",
+      "level": "luyen-tap",
+      "title": "Max, trung bình và đếm số chẵn",
+      "prompt": "Nhập 1 dòng gồm các số nguyên (ít nhất 1 số). In ra 3 dòng:\nDòng 1: số lớn nhất\nDòng 2: trung bình cộng (làm tròn 2 chữ số thập phân)\nDòng 3: số lượng số chẵn",
+      "starterCode": "a = list(map(int, input().split()))\n",
+      "sampleInput": "4 9 2 7 6",
+      "tests": [
+        {
+          "input": "4 9 2 7 6",
+          "expected": "9\n5.60\n3",
+          "description": "5 số hỗn hợp"
+        },
+        {
+          "input": "5",
+          "expected": "5\n5.00\n0",
+          "description": "Biên: 1 số lẻ"
+        },
+        {
+          "input": "-4 -2 -6",
+          "expected": "-2\n-4.00\n3",
+          "description": "Toàn số âm chẵn"
+        }
+      ],
+      "hints": [
+        "Dùng max(a), sum(a) / len(a) và list comprehension đếm số chẵn.",
+        "print(max(a))\nprint(f\"{sum(a)/len(a):.2f}\")\nprint(len([x for x in a if x % 2 == 0]))",
+        "Làm tròn trung bình bằng :.2f."
+      ],
+      "solutionCode": "a = list(map(int, input().split()))\nprint(max(a))\nprint(f\"{sum(a) / len(a):.2f}\")\nprint(len([x for x in a if x % 2 == 0]))",
+      "solutionExplanation": "Kết hợp các hàm tích hợp sẵn của Python rất ngắn gọn và chính xác."
+    },
+    {
+      "id": "lt-52-2",
+      "level": "luyen-tap",
+      "title": "Lọc bình phương các số dương",
+      "prompt": "Nhập 1 dòng các số nguyên. In ra bình phương của các số LỚN HƠN 0 (theo thứ tự xuất hiện, cách nhau bởi dấu cách). Nếu không có số dương nào, in KHONG.",
+      "starterCode": "a = list(map(int, input().split()))\n",
+      "sampleInput": "-3 0 2 5 -1",
+      "tests": [
+        {
+          "input": "-3 0 2 5 -1",
+          "expected": "4 25",
+          "description": "2^2=4, 5^2=25"
+        },
+        {
+          "input": "-5 0 -2",
+          "expected": "KHONG",
+          "description": "Biên: không có số dương"
+        },
+        {
+          "input": "1 3 4",
+          "expected": "1 9 16",
+          "description": "Toàn số dương"
+        }
+      ],
+      "hints": [
+        "Dùng list comprehension: kq = [x * x for x in a if x > 0].",
+        "kq = [x * x for x in a if x > 0]\nif kq:\n    print(*kq)\nelse:\n    print(\"KHONG\")",
+        "Kiểm tra if kq để xử lý trường hợp rỗng."
+      ],
+      "solutionCode": "a = list(map(int, input().split()))\nkq = [x * x for x in a if x > 0]\nif kq:\n    print(*kq)\nelse:\n    print(\"KHONG\")",
+      "solutionExplanation": "List comprehension lọc và biến đổi cùng lúc chỉ trong 1 dòng."
+    },
+    {
+      "id": "nc-52-1",
+      "level": "nang-cao",
+      "title": "Tìm số lớn thứ hai (nghiêm ngặt)",
+      "prompt": "Nhập 1 dòng các số nguyên. Tìm số lớn thứ hai (phải NHỎ HƠN số lớn nhất). Nếu mọi số đều bằng nhau (không tồn tại số lớn thứ hai), in KHONG.",
+      "starterCode": "a = list(map(int, input().split()))\n",
+      "sampleInput": "5 9 3 9 7",
+      "tests": [
+        {
+          "input": "5 9 3 9 7",
+          "expected": "7",
+          "description": "Số lớn nhất 9 lặp 2 lần → lớn nhì là 7"
+        },
+        {
+          "input": "4 4 4",
+          "expected": "KHONG",
+          "description": "Biên: tất cả bằng nhau"
+        },
+        {
+          "input": "-10 -2 -5",
+          "expected": "-5",
+          "description": "Toàn số âm"
+        }
+      ],
+      "hints": [
+        "Tìm m = max(a), tạo danh sách nho_hon = [x for x in a if x < m].",
+        "m = max(a)\ncon_lai = [x for x in a if x < m]\nif con_lai:\n    print(max(con_lai))\nelse:\n    print(\"KHONG\")",
+        "Cách này đúng kể cả khi số lớn nhất xuất hiện nhiều lần hoặc có số âm!"
+      ],
+      "solutionCode": "a = list(map(int, input().split()))\nm = max(a)\ncon_lai = [x for x in a if x < m]\nif con_lai:\n    print(max(con_lai))\nelse:\n    print(\"KHONG\")",
+      "solutionExplanation": "Loại bỏ tất cả các phần tử bằng max rồi lấy max của phần còn lại."
+    },
+    {
+      "id": "sl-52-1",
+      "level": "sua-loi",
+      "title": "Sửa lỗi b = a.sort() và dính tham chiếu",
+      "prompt": "Code dưới muốn giữ nguyên dãy gốc a, đồng thời tạo dãy b tăng dần rồi in dòng 1 là a gốc, dòng 2 là b tăng dần — nhưng đang bị lỗi None! Hãy sửa lại.",
+      "starterCode": "a = list(map(int, input().split()))\nb = a.sort()\nprint(*a)\nprint(*b)\n",
+      "sampleInput": "4 1 3 2",
+      "tests": [
+        {
+          "input": "4 1 3 2",
+          "expected": "4 1 3 2\n1 2 3 4",
+          "description": "Giữ nguyên a, b đã xếp"
+        },
+        {
+          "input": "5",
+          "expected": "5\n5",
+          "description": "Biên: 1 số"
+        },
+        {
+          "input": "3 2 1",
+          "expected": "3 2 1\n1 2 3",
+          "description": "Đảo ngược"
+        }
+      ],
+      "hints": [
+        "Dùng b = sorted(a) thay cho b = a.sort()!",
+        "b = sorted(a)",
+        "sorted(a) tạo list mới không làm đổi a."
+      ],
+      "solutionCode": "a = list(map(int, input().split()))\nb = sorted(a)\nprint(*a)\nprint(*b)",
+      "solutionExplanation": "sorted(a) giữ nguyên danh sách gốc."
+    },
+    {
+      "id": "ht-52-1",
+      "level": "hoan-thien",
+      "title": "Hoàn thiện nhân đôi mọi phần tử bằng list comprehension",
+      "prompt": "Nhập 1 dòng số nguyên a. Hoàn thiện 1 dòng list comprehension tạo dãy mới gấp đôi từng phần tử và in ra.",
+      "starterCode": "a = list(map(int, input().split()))\n# TODO: kq = [...]\n",
+      "sampleInput": "1 3 5",
+      "tests": [
+        {
+          "input": "1 3 5",
+          "expected": "2 6 10",
+          "description": "Gấp đôi 1, 3, 5"
+        },
+        {
+          "input": "0 -2",
+          "expected": "0 -4",
+          "description": "Có 0 và số âm"
+        },
+        {
+          "input": "7",
+          "expected": "14",
+          "description": "1 phần tử"
+        }
+      ],
+      "hints": [
+        "kq = [x * 2 for x in a].",
+        "kq = [x * 2 for x in a]\nprint(*kq)",
+        "Cú pháp list comprehension siêu gọn."
+      ],
+      "solutionCode": "a = list(map(int, input().split()))\nkq = [x * 2 for x in a]\nprint(*kq)",
+      "solutionExplanation": "Biến đổi danh sách trong 1 dòng."
+    },
+    {
+      "id": "tt-52-1",
+      "level": "nang-cao",
+      "title": "Thử thách: Đếm số phần tử lớn hơn trung bình cộng",
+      "prompt": "Nhập 1 dòng số nguyên (ít nhất 1 số). Tính trung bình cộng cả dãy rồi đếm xem có bao nhiêu phần tử LỚN HƠN NGHIÊM NGẶT trung bình cộng đó.",
+      "starterCode": "a = list(map(int, input().split()))\n",
+      "sampleInput": "2 4 6 8",
+      "tests": [
+        {
+          "input": "2 4 6 8",
+          "expected": "2",
+          "description": "TB=5 -> 6, 8 lớn hơn TB"
+        },
+        {
+          "input": "5 5 5",
+          "expected": "0",
+          "description": "Biên: tất cả bằng TB -> 0"
+        },
+        {
+          "input": "1 1 10",
+          "expected": "1",
+          "description": "TB=4 -> chỉ có 10"
+        }
+      ],
+      "hints": [
+        "tb = sum(a) / len(a), đếm len([x for x in a if x > tb]).",
+        "tb = sum(a) / len(a)\nprint(len([x for x in a if x > tb]))",
+        "Kết hợp sum(), len() và list comprehension."
+      ],
+      "solutionCode": "a = list(map(int, input().split()))\ntb = sum(a) / len(a)\nprint(len([x for x in a if x > tb]))",
+      "solutionExplanation": "Lọc và đếm phần tử vượt trung bình."
+    }
+  ],
+  "summary": {
+    "keyCards": [
+      {
+        "title": "Nhập nhanh",
+        "content": "list(map(int, input().split())) đọc cả dòng số nguyên."
+      },
+      {
+        "title": "Bản sao thật",
+        "content": "Dùng a.copy() hoặc a[:], tránh b = a."
+      },
+      {
+        "title": "List comprehension",
+        "content": "[x*2 for x in a if x > 0] tạo list gọn và nhanh."
+      }
+    ],
+    "selfCheck": [
+      {
+        "question": "sorted([3, 1, 2]) trả về gì?",
+        "options": [
+          "[1, 2, 3]",
+          "None",
+          "[3, 2, 1]",
+          "3"
+        ],
+        "answerIndex": 0,
+        "explanation": "sorted() trả về danh sách mới đã tăng dần."
+      },
+      {
+        "question": "sum([2, 4, 6]) bằng mấy?",
+        "options": [
+          "3",
+          "6",
+          "12",
+          "24"
+        ],
+        "answerIndex": 2,
+        "explanation": "2 + 4 + 6 = 12."
+      },
+      {
+        "question": "Để sắp xếp giảm dần với sorted(a), thêm tham số nào?",
+        "options": [
+          "reverse=True",
+          "desc=True",
+          "down=True",
+          "minus=True"
+        ],
+        "answerIndex": 0,
+        "explanation": "sorted(a, reverse=True) sắp giảm dần."
+      },
+      {
+        "question": "b = a[:]; b.append(9) có làm thay đổi a không?",
+        "options": [
+          "Có",
+          "Không",
+          "Chỉ khi a rỗng",
+          "Báo lỗi"
+        ],
+        "answerIndex": 1,
+        "explanation": "a[:] tạo bản sao độc lập nên a giữ nguyên."
+      },
+      {
+        "question": "for i in range(len(a)): thích hợp khi nào?",
+        "options": [
+          "Khi cần biết cả chỉ số i lẫn giá trị a[i]",
+          "Khi muốn xóa hết list",
+          "Khi a không phải list",
+          "Không bao giờ"
+        ],
+        "answerIndex": 0,
+        "explanation": "Duyệt theo chỉ số giúp đọc hoặc sửa trực tiếp a[i]."
+      }
+    ]
+  }
+}

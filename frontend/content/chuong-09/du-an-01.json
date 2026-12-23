@@ -1,0 +1,82 @@
+{
+  "id": "9.1",
+  "chapterId": "chuong-09",
+  "chapterTitle": "Chương 9. Dự án cuối sách",
+  "order": 32,
+  "kind": "project",
+  "title": "Dự án 9.1. Game Đoán số có giới hạn lượt & chấm điểm",
+  "subtitle": "Kết hợp vòng lặp, rẽ nhánh và thư viện random",
+  "estimatedMinutes": 30,
+  "theory": [
+    {
+      "heading": "Thiết kế trò chơi Đoán số hoàn chỉnh",
+      "paragraphs": [
+        "Chào mừng em đến với Dự án 1! Em sẽ xây dựng trò chơi Đoán số có giới hạn tối đa M lượt và tự động chấm điểm thưởng dựa trên số lượt còn dư.",
+        "Quy tắc: Máy chọn (hoặc nhận) số bí mật S và số lượt tối đa M. Mỗi lần đoán: nếu sai và còn lượt thì báo 'Lon hon' hoặc 'Nho hon'; nếu đoán đúng ở lượt thứ k thì in 'THANG' và điểm = (M - k + 1) * 10; nếu hết M lượt vẫn chưa đúng thì in 'THUA'."
+      ],
+      "remember": [
+        "Kiến thức sử dụng: vòng lặp for/while, rẽ nhánh if–elif–else, random, break.",
+        "Mở rộng tự do: sinh số ngẫu nhiên bằng random.randint(1, 100) và chơi nhiều ván!"
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "id": "ex-91-1",
+      "title": "Bản mẫu game Đoán số ngẫu nhiên",
+      "description": "Minh họa cách sinh số ngẫu nhiên với random.randint.",
+      "code": "import random\nrandom.seed(7)\nbi_mat = random.randint(1, 20)\nprint(\"So bi mat (an khi choi):\", bi_mat)",
+      "lineExplanations": [
+        {
+          "line": 3,
+          "text": "Sinh ngẫu nhiên số nguyên từ 1 đến 20."
+        }
+      ]
+    }
+  ],
+  "scene": {
+    "type": "numberLine",
+    "variant": "wheel",
+    "title": "Vòng quay lượt chơi Đoán số",
+    "description": "Mỗi lượt đoán sai giảm số lượt còn lại; khi đoán đúng hoặc hết lượt vòng chơi kết thúc!",
+    "syncedCode": "for luot in range(1, M + 1):\n    d = int(input())\n    if d == S: break",
+    "params": {
+      "start": 5
+    }
+  },
+  "applyExercises": [],
+  "codingExercises": [
+    {
+      "id": "da-91-1",
+      "level": "du-an",
+      "title": "Hoàn thiện bộ xử lý Game Đoán số",
+      "prompt": "Dòng 1 nhập S và M (số bí mật và số lượt tối đa, cách nhau dấu cách). Các dòng tiếp theo là các số người chơi đoán (tối đa M số). Với mỗi số đoán d:\n- Nếu d < S: in 'Lon hon'\n- Nếu d > S: in 'Nho hon'\n- Nếu d == S: in 'THANG <diem>' với diem = (M - luot + 1) * 10 rồi dừng ngay.\nNếu dùng hết M lượt vẫn sai, in dòng cuối 'THUA 0'.",
+      "starterCode": "S, M = map(int, input().split())\nthang = False\nfor luot in range(1, M + 1):\n    d = int(input())\n    # Kiểm tra d với S\n",
+      "sampleInput": "15 4\n10\n20\n15",
+      "tests": [
+        {
+          "input": "15 4\n10\n20\n15",
+          "expected": "Lon hon\nNho hon\nTHANG 20",
+          "description": "Đúng ở lượt 3/4 → (4-3+1)*10 = 20 điểm"
+        },
+        {
+          "input": "7 3\n7",
+          "expected": "THANG 30",
+          "description": "Đúng ngay lượt 1 → điểm tối đa 30"
+        },
+        {
+          "input": "50 2\n10\n90",
+          "expected": "Lon hon\nNho hon\nTHUA 0",
+          "description": "Hết 2 lượt → THUA 0"
+        }
+      ],
+      "hints": [
+        "Dùng cờ thang = False; khi d == S in THANG + điểm, đặt thang = True rồi break.",
+        "if d == S:\n    print(\"THANG\", (M - luot + 1) * 10)\n    thang = True\n    break",
+        "Sau vòng lặp, nếu not thang thì in 'THUA 0'."
+      ],
+      "solutionCode": "S, M = map(int, input().split())\nthang = False\nfor luot in range(1, M + 1):\n    d = int(input())\n    if d == S:\n        print(\"THANG\", (M - luot + 1) * 10)\n        thang = True\n        break\n    elif d < S:\n        print(\"Lon hon\")\n    else:\n        print(\"Nho hon\")\nif not thang:\n    print(\"THUA 0\")",
+      "solutionExplanation": "Kết hợp vòng for đếm lượt, if–elif–else, cờ trạng thái và công thức tính điểm."
+    }
+  ]
+}
